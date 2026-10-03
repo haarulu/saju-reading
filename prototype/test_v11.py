@@ -66,7 +66,7 @@ class LackTests(unittest.TestCase):
         self.assertTrue(check_lack('가'*150)['passed'])
         self.assertTrue(check_lack('가'*450)['passed'])
         self.assertFalse(check_lack('가'*451)['passed'])
-        for suffix in (' 질문?',' 맞나요.',' 10년',' 운이 좋아진다',' 운이 트인다',' 운이 막힌다',' 용신',' 희신',' 기신',' 필요한 기운'):
+        for suffix in (' 질문?',' 맞나요?',' 10년',' 운이 좋아진다',' 운이 트인다',' 운이 막힌다',' 용신',' 희신',' 기신',' 필요한 기운'):
             self.assertFalse(check_lack('가'*150+suffix)['passed'],suffix)
 
     def unknown_pair(self):

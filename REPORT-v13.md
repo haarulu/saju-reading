@@ -1,6 +1,6 @@
 # v13 — 생활 카드 반영 및 흐름 풀이
 
-최신 후속(v0.4.0): 표시 6건·엔진 보류 3건·검사 보류 3건. 아래 마지막 후속 절에 전문과 미해결 질문을 기록했다. 과거 B 기록은 당시 버전의 결과다.
+최신 마무리(v0.4.1): 표시 9건·엔진 보류 3건·검사 실패 0건. 아래 마지막 절에 전문과 검증을 기록했다. 과거 B/v0.4.0 기록은 당시 버전의 결과다.
 
 받은 지시: [A] 생활 카드 v0.1.3 반영 후 별도 로컬 커밋, [B] 흐름 카드 v0.3.1의 올해·내년·이번 달 구현을 별도 커밋하며, 애매한 점은 구현 전에 질문한다.
 날짜: 2026-10-03. [A] 완료(커밋 fdc93f7). [B] 승인된 생략 정책까지 구현·회귀검사 완료. 단, 골든 표시 4건/보류 8건이며 카드 검사 미통과 5건은 문구를 수정하지 않고 보류한다. 아래 사전 점검은 당시 기록이며 후속 B 결과에서 갱신한다.
@@ -786,3 +786,305 @@ $env:SAJU_ENGINE_PATH = (Resolve-Path 'restored-20260924/dhsm/work/saju-kr-engin
 - 종료 해시 재확인: 승인 흐름 해시 및 기본·생활·빈자리·기질 카드 기존 해시 모두 일치. 엔진 Git 상태 무변경.
 - 보관소 검사: 68개 사본, 12개 오류 기록, 204개 로컬 링크 검사 통과. 질문 오탐 E-014는 미해결 상태이며 이번 회귀 통과를 수정 완료로 올리지 않았다.
 - 개인 입력 실행/저장 없음, push 없음. 엔진 원문 출처 및 운영 판정 승인 상태 변경 없음.
+
+
+## v13 마무리 — 흐름 카드 v0.4.1 (2026-10-03)
+
+받은 지시: 승인 해시 확인, 질문 판별을 문장 끝 물음표 기준으로 변경, '지기 쉬워요'만 금지 패턴에서 제외, 골든 12건 재생성 및 9건 표시 확인, 카드 무수정·테스트 후 로컬 커밋(push 없음).
+
+### 적용 결과
+
+- 카드 version 0.4.1 / SHA-256 `dd9d5ebf0d37f009ff41682f197cd9fa70fb02dad75b151f3d0e03c8550a7e1a` 일치. 사용자 수정 4문장 및 작성 규칙/변경 이력을 그대로 사용하며 카드 파일을 편집하지 않았다.
+- 질문 판별: 어미 기반 정규식을 제거하고 `[?？](?=\\s|$)`만 사용한다. 물음표 뒤 공백·개행·문서 끝을 문장 끝으로 본다. 기존 전각 물음표 지원은 유지한다. '늘어나요/빛나요/만나요/끝나요'는 물음표 없으면 질문이 아니다. 물음표 없는 의문형 문장도 사용자 승인 정책에 따라 질문으로 추정하지 않는다.
+- 기본 풀이의 승인된 질문 최대 한 개 규칙은 기존 물음표 개수 검사 그대로다. 주제의 질문 금지 규칙은 새 물음표 판별을 공유한다. 금지어·길이·끝맺음·숫자·용어 등 나머지 검사는 유지한다.
+- 공통 FORBIDDEN에서 '지기 쉬워요'만 제외했다. '일이 생길 수', '필요해지', '자리에 설', '할 일이 생기기 쉬워' 네 패턴은 기본·기질·생활·빈자리·흐름 모두 유지한다.
+- 생활 money.peer_link[2]: 파일/문구는 그대로이며 금지 패턴 충돌 해소. 해당 조각을 포함하는 합성 검사 본문이 통과한다. 출력용 카드 전수 스캔에서 남은 네 패턴 충돌 0건. 흐름 style_rules의 금지 예시 인용은 출력이 아니므로 제외한다.
+- **골든 12건 중 표시 9건, 엔진 보류 3건, 검사 실패 0건.** 시각 미상 unknown_classified는 일간 후보가 달라 기존 엔진 보류를 유지한다. 엔진 보류를 표시로 승격하지 않았다.
+- 과거 v0.3.1/v0.4.0 실패 보고와 해시 기대값은 보존한다. 현재 기대값은 `prototype/goldens-v13-flow-v041-hashes.json`이며 전문이 아닌 상태/해시만 저장했다. 새 전문은 이 절에만 기록한다.
+
+|합성 사례|흐름|상태|본문 글자 수|연간 일반 글자 수|사유|
+|---|---|---|---:|---:|---|
+|ordinary|year|ok|238|109|통과|
+|ordinary|next_year|ok|218|102|통과|
+|ordinary|month|ok|111|—|통과|
+|unknown_classified|year|abstain|—|—|upstream_unavailable_or_abstained|
+|unknown_classified|next_year|abstain|—|—|upstream_unavailable_or_abstained|
+|unknown_classified|month|abstain|—|—|upstream_unavailable_or_abstained|
+|ipchun_before|year|ok|292|163|통과|
+|ipchun_before|next_year|ok|242|113|통과|
+|ipchun_before|month|ok|73|—|통과|
+|lunar_1940|year|ok|224|122|통과|
+|lunar_1940|next_year|ok|210|108|통과|
+|lunar_1940|month|ok|59|—|통과|
+
+### v0.4.1 골든 전문
+
+모든 사례는 기존 합성 픽스처다. 개인 입력은 실행하거나 저장하지 않았다. 월간 주제 무시 정책과 기간 메타데이터 처리는 그대로다.
+
+#### v0.4.1 ordinary / year
+
+- 상태: ok; 사유: 없음; 엔진 사유: [].
+- 갈래: power|output; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"1999-02-04T15:57:01.981650+09:00","end_exclusive":"2000-02-04T21:40:22.675138+09:00","start_date":"1999-02-04","end_date":"2000-02-04","solar_year":1999,"reference_date":"2000-01-01","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: `year.summary.power|output.headline`, `year.summary.power|output.text`, `year.topic.love.power`, `year.topic.money.power`, `year.topic.work.power`, `year.practice.power`.
+
+```text
+### 올해 · 책임과 하고 싶은 말 사이
+
+맡은 역할은 커지는데, 하고 싶은 말도 많아지는 해예요. 할 말은 하되, 상황에 맞게 다듬어서 말하는 게 좋아요.
+
+**연애**
+연애에서는 가벼운 만남보다 오래 갈 수 있는 관계에 마음이 가요.
+
+**돈**
+돈에서는 꼭 필요한 곳에 써야 하는 돈이 늘어날 수 있어요.
+
+**일**
+일에서는 팀을 이끌거나 책임자 역할을 맡게 될 수 있어요. 그만큼 내 결과를 지켜보는 사람도 많아져요.
+
+**이렇게 해 보세요**
+지금 맡은 일을 적어 보고, 그중 줄이거나 넘길 수 있는 것 하나를 골라 보세요.
+```
+
+#### v0.4.1 ordinary / next_year
+
+- 상태: ok; 사유: 없음; 엔진 사유: [].
+- 갈래: resource|power; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2000-02-04T21:40:22.675138+09:00","end_exclusive":"2001-02-04T03:28:49.641353+09:00","start_date":"2000-02-04","end_date":"2001-02-04","solar_year":2000,"reference_date":"2000-02-05","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root","requested_reference_date":"2000-01-01"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: `year.summary.resource|power.headline`, `year.summary.resource|power.text`, `year.topic.love.resource`, `year.topic.money.resource`, `year.topic.work.resource`, `year.practice.resource`.
+
+```text
+### 내년 · 준비하며 책임을 맡는 해
+
+배우고 준비하고 싶은 마음에, 맡은 일까지 늘어나요. 자격이나 실력을 갖추라는 말을 들을 수 있어요.
+
+**연애**
+연애에서는 설레는 사람보다 편하게 기댈 수 있는 사람이 더 그리워져요.
+
+**돈**
+돈에서는 버는 것보다 배우거나 나를 위해 쓰는 돈이 늘어요.
+
+**일**
+일에서는 새 기술이나 자격을 배우고 싶어져요. 준비하는 해로 삼아 보세요.
+
+**이렇게 해 보세요**
+배우고 싶던 것 하나를 골라, 이번 달 안에 첫 수업이나 첫 장을 시작해 보세요.
+```
+
+#### v0.4.1 ordinary / month
+
+- 상태: ok; 사유: 없음; 엔진 사유: [].
+- 갈래: wealth|peer; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"1999-12-07T22:47:27.620892+09:00","end_exclusive":"2000-01-06T10:00:40.881045+09:00","start_date":"1999-12-07","end_date":"2000-01-06","solar_year":1999,"reference_date":"2000-01-01","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `["love","money","work"]`; 이유: month_has_no_topic_cards.
+- 선택 관계: `[{"kind":"clash_day_branch","positions":["day"]}]`.
+- 사용 조각: `month.headline.wealth`, `month.opener.wealth`, `month.relations.clash_day_branch`, `year.practice.wealth`.
+
+```text
+### 이번 달 · 돈 계산이 많은 달
+
+이번 달은 돈 계산할 일이 눈앞에 많아지기 쉬운 달이에요. 일상의 리듬이 흔들려서 다시 맞춰야 할 때가 올 수 있어요.
+
+**이렇게 해 보세요**
+휴대폰 메모장이나 가계부 앱에 한 달 동안 들어온 돈과 나간 돈을 적어 보세요.
+```
+
+#### v0.4.1 unknown_classified / year
+
+- 상태: abstain; 사유: upstream_unavailable_or_abstained; 엔진 사유: ["natal_day_stem_candidates_differ"].
+- 갈래: 없음; basis: 없음.
+- 기간 메타데이터: `null`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: 없음.
+
+```text
+(엔진 보류: 표시 본문 없음)
+```
+
+#### v0.4.1 unknown_classified / next_year
+
+- 상태: abstain; 사유: upstream_unavailable_or_abstained; 엔진 사유: ["natal_day_stem_candidates_differ"].
+- 갈래: 없음; basis: 없음.
+- 기간 메타데이터: `null`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: 없음.
+
+```text
+(엔진 보류: 표시 본문 없음)
+```
+
+#### v0.4.1 unknown_classified / month
+
+- 상태: abstain; 사유: upstream_unavailable_or_abstained; 엔진 사유: ["natal_day_stem_candidates_differ"].
+- 갈래: 없음; basis: 없음.
+- 기간 메타데이터: `null`.
+- 무시된 주제: `["love","money","work"]`; 이유: month_has_no_topic_cards.
+- 선택 관계: `[]`.
+- 사용 조각: 없음.
+
+```text
+(엔진 보류: 표시 본문 없음)
+```
+
+#### v0.4.1 ipchun_before / year
+
+- 상태: ok; 사유: 없음; 엔진 사유: [].
+- 갈래: power|peer; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2024-02-04T17:27:07.586468+09:00","end_exclusive":"2025-02-03T23:10:28.141027+09:00","start_date":"2024-02-04","end_date":"2025-02-03","solar_year":2024,"reference_date":"2024-06-15","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[{"kind":"clash_day_branch","positions":["day"]}]`.
+- 사용 조각: `year.summary.power|peer.headline`, `year.summary.power|peer.text`, `year.relations.clash_day_branch`, `year.topic.love.power`, `year.topic.money.power`, `year.topic.work.power`, `year.practice.power`.
+
+```text
+### 올해 · 책임 속에서 내 자리를 지키는 해
+
+맡은 일과 책임은 무거워지는데, 내 방식도 지키고 싶어요. 역할과 내 뜻이 부딪칠 때 어디에 선을 그을지 고민하게 돼요.
+
+**눈여겨볼 점**
+- 익숙한 생활 방식을 바꿔야 할 때가 올 수 있어요. 일상의 리듬을 새로 짜게 되는 거죠.
+
+**연애**
+연애에서는 가벼운 만남보다 오래 갈 수 있는 관계에 마음이 가요.
+
+**돈**
+돈에서는 꼭 필요한 곳에 써야 하는 돈이 늘어날 수 있어요.
+
+**일**
+일에서는 팀을 이끌거나 책임자 역할을 맡게 될 수 있어요. 그만큼 내 결과를 지켜보는 사람도 많아져요.
+
+**이렇게 해 보세요**
+지금 맡은 일을 적어 보고, 그중 줄이거나 넘길 수 있는 것 하나를 골라 보세요.
+```
+
+#### v0.4.1 ipchun_before / next_year
+
+- 상태: ok; 사유: 없음; 엔진 사유: [].
+- 갈래: power|resource; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2025-02-03T23:10:28.141027+09:00","end_exclusive":"2026-02-04T05:02:07.996240+09:00","start_date":"2025-02-03","end_date":"2026-02-04","solar_year":2025,"reference_date":"2025-02-04","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root","requested_reference_date":"2024-06-15"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: `year.summary.power|resource.headline`, `year.summary.power|resource.text`, `year.topic.love.power`, `year.topic.money.power`, `year.topic.work.power`, `year.practice.power`.
+
+```text
+### 내년 · 배우며 책임을 감당하는 해
+
+맡은 일이 늘어나는 만큼, 그 일을 잘하려고 배우고 준비하게 돼요. 혼자 버티기보다 도움받을 곳을 찾아 두는 게 좋아요.
+
+**연애**
+연애에서는 가벼운 만남보다 오래 갈 수 있는 관계에 마음이 가요.
+
+**돈**
+돈에서는 꼭 필요한 곳에 써야 하는 돈이 늘어날 수 있어요.
+
+**일**
+일에서는 팀을 이끌거나 책임자 역할을 맡게 될 수 있어요. 그만큼 내 결과를 지켜보는 사람도 많아져요.
+
+**이렇게 해 보세요**
+지금 맡은 일을 적어 보고, 그중 줄이거나 넘길 수 있는 것 하나를 골라 보세요.
+```
+
+#### v0.4.1 ipchun_before / month
+
+- 상태: ok; 사유: 없음; 엔진 사유: [].
+- 갈래: output|resource; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2024-06-05T13:09:53.503477+09:00","end_exclusive":"2024-07-06T23:20:03.079549+09:00","start_date":"2024-06-05","end_date":"2024-07-06","solar_year":2024,"reference_date":"2024-06-15","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `["love","money","work"]`; 이유: month_has_no_topic_cards.
+- 선택 관계: `[]`.
+- 사용 조각: `month.headline.output`, `month.opener.output`, `year.practice.output`.
+
+```text
+### 이번 달 · 말과 일이 많아지는 달
+
+이번 달은 하고 싶은 말이나 일이 많아지는 달이에요.
+
+**이렇게 해 보세요**
+하고 싶은 일을 쭉 적어 보고, 그중 끝까지 해낼 것 하나에만 표시해 보세요.
+```
+
+#### v0.4.1 lunar_1940 / year
+
+- 상태: ok; 사유: 없음; 엔진 사유: [].
+- 갈래: wealth|resource; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2024-02-04T17:27:07.586468+09:00","end_exclusive":"2025-02-03T23:10:28.141027+09:00","start_date":"2024-02-04","end_date":"2025-02-03","solar_year":2024,"reference_date":"2024-06-15","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: `year.summary.wealth|resource.headline`, `year.summary.wealth|resource.text`, `year.topic.love.wealth`, `year.topic.money.wealth`, `year.topic.work.wealth`, `year.practice.wealth`.
+
+```text
+### 올해 · 벌기와 채우기 사이에서 고민하는 해
+
+현실적인 결과를 챙기고 싶은 마음과, 잠시 쉬며 배우고 싶은 마음이 함께 와요. 지금 벌 것인지, 나중을 위해 배울 것인지 고민하게 돼요.
+
+**연애**
+연애에서도 마음만큼 현실적인 조건이 눈에 들어와요.
+
+**돈**
+돈에서는 들어오고 나가는 돈에 자꾸 눈이 가요.
+
+**일**
+일에서는 새로 벌이기보다, 해 둔 일을 마무리하고 결과를 챙기는 데 힘을 쏟아요.
+
+**이렇게 해 보세요**
+휴대폰 메모장이나 가계부 앱에 한 달 동안 들어온 돈과 나간 돈을 적어 보세요.
+```
+
+#### v0.4.1 lunar_1940 / next_year
+
+- 상태: ok; 사유: 없음; 엔진 사유: [].
+- 갈래: wealth|power; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2025-02-03T23:10:28.141027+09:00","end_exclusive":"2026-02-04T05:02:07.996240+09:00","start_date":"2025-02-03","end_date":"2026-02-04","solar_year":2025,"reference_date":"2025-02-04","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root","requested_reference_date":"2024-06-15"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: `year.summary.wealth|power.headline`, `year.summary.wealth|power.text`, `year.topic.love.wealth`, `year.topic.money.wealth`, `year.topic.work.wealth`, `year.practice.wealth`.
+
+```text
+### 내년 · 결과와 책임을 함께 챙기는 해
+
+돈과 결과를 따지는 동시에, 마감과 규칙도 신경 써야 해요. 할 일도 늘고, 돈 관리에 쓰는 신경도 함께 늘어요.
+
+**연애**
+연애에서도 마음만큼 현실적인 조건이 눈에 들어와요.
+
+**돈**
+돈에서는 들어오고 나가는 돈에 자꾸 눈이 가요.
+
+**일**
+일에서는 새로 벌이기보다, 해 둔 일을 마무리하고 결과를 챙기는 데 힘을 쏟아요.
+
+**이렇게 해 보세요**
+휴대폰 메모장이나 가계부 앱에 한 달 동안 들어온 돈과 나간 돈을 적어 보세요.
+```
+
+#### v0.4.1 lunar_1940 / month
+
+- 상태: ok; 사유: 없음; 엔진 사유: [].
+- 갈래: peer|power; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2024-06-05T13:09:53.503477+09:00","end_exclusive":"2024-07-06T23:20:03.079549+09:00","start_date":"2024-06-05","end_date":"2024-07-06","solar_year":2024,"reference_date":"2024-06-15","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `["love","money","work"]`; 이유: month_has_no_topic_cards.
+- 선택 관계: `[]`.
+- 사용 조각: `month.headline.peer`, `month.opener.peer`, `year.practice.peer`.
+
+```text
+### 이번 달 · 내 속도를 챙기는 달
+
+이번 달은 내 속도를 챙기고 싶어지는 달이에요.
+
+**이렇게 해 보세요**
+달력에 내 일정만 있는 날을 한 달에 하루씩 정해 두세요.
+```
+
+### v0.4.1 검증 및 미해결 항목
+
+- 먼저 수정 정책에 맞춘 회귀 테스트 실행: 10개 테스트 중 14개 하위 실패. `tests-v13-v041-red.log` 보존. 질문 오탐과 생활 패턴 충돌을 재현한 후 코드를 수정했다.
+- 중간 검사: 202개 중 193개 통과, 엔진 환경 변수 미설정으로 통합 9개 생략. `tests-v13-v041-unit.log`.
+- 전체 검사: **224건 통과, 생략 0건, 287.752초**. `tests-v13-v041-all.log`. 실제 CLI·12건 골든 재현·절기 경계·기존 풀이 회귀를 포함한다. 골든은 9건 표시/엔진 보류 3건을 재확인했다.
+- 보관소 검사 통과: 68개 사본, 12개 오류 기록, 211개 로컬 링크. E-014 수정 근거를 갱신하고 과거 실패는 보존했다. 엔진 Git 상태 무변경, 종료 카드 해시도 승인값과 일치.
+- 기존 질문 어미로 차단하던 v08/v10/v11의 부정 예시를 '맞나요?'로 갱신했다. 새 회귀는 평서형/물음표 의문형/본문 중간 물음표/전각 물음표/모든 주제 검사기 전파를 함께 확인한다.
+- 카드·엔진 직접 수정, 개인 입력 저장, push 없음. 새 UI 구현은 이번 요청에 포함하지 않았다.
+- 현재 골든 실패 항목 없음. 이번 검사는 합성 사례의 결정적 재현과 표시 게이트 확인이며 모든 사주 조합의 통과나 미래 예측 정확도를 의미하지 않는다.

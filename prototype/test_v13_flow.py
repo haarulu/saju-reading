@@ -19,7 +19,7 @@ class FlowTests(unittest.TestCase):
                          solar_year=1999,reference_date='2000-01-01')
 
     def test_hash_pin(self):
-        self.assertEqual(load_flow_cards()['version'],'0.4.0')
+        self.assertEqual(load_flow_cards()['version'],'0.4.1')
         self.assertEqual(load_flow_cards()['assembly']['length'],
                          'year_general 본문(제목 제외) 80~450자, 주제 포함 최대 650자, month 50~250자')
         with patch('flow_topics.FLOW_HASH','wrong'),self.assertRaises(ValueError): load_flow_cards()
@@ -214,19 +214,15 @@ class FlowEngineTests(unittest.TestCase):
 
     def test_twelve_flow_goldens_replay(self):
         from check_flow_goldens import collect, fingerprints
-        expected=json.loads(Path(__file__).with_name('goldens-v13-flow-v040-hashes.json').read_text(encoding='utf-8'))
+        expected=json.loads(Path(__file__).with_name('goldens-v13-flow-v041-hashes.json').read_text(encoding='utf-8'))
         cases=collect()
         self.assertEqual(fingerprints(cases),expected)
-        # Preserve observed checker abstentions; nine displays are not yet achieved.
-        self.assertEqual(sum(c['status']=='ok' for c in cases),6)
+        self.assertEqual(sum(c['status']=='ok' for c in cases),9)
         self.assertEqual([(c['fixture'],c['mode']) for c in cases
                           if c['reasons']==['upstream_unavailable_or_abstained']],
                          [('unknown_classified',mode) for mode in ('year','next_year','month')])
         rejected=[c for c in cases if c['reasons']==['flow_checker_failed']]
-        self.assertEqual([(c['fixture'],c['mode']) for c in rejected],
-                         [('ordinary','next_year'),('lunar_1940','year'),('lunar_1940','next_year')])
-        self.assertFalse(rejected[0]['validation']['questions_passed'])
-        self.assertTrue(all(not c['validation']['endings_passed'] for c in rejected[1:]))
+        self.assertEqual(rejected,[])
         self.assertTrue(all(c['body']=='' for c in cases if c['status']=='abstain'))
 
     def test_engine_solar_term_boundaries_and_january_next_year(self):

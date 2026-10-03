@@ -46,7 +46,7 @@ class LifeTests(unittest.TestCase):
         self.assertFalse(check_life(text,[dict(f,text=text+' changed')],cards)['no_numeric_score'])
 
     def test_question_forbidden_and_length(self):
-        for text in ('짧아요.','가'*451,'가'*150+' 건강','가'*150+' 질문?','가'*150+' 맞나요.'):
+        for text in ('짧아요.','가'*451,'가'*150+' 건강','가'*150+' 질문?','가'*150+' 맞나요?'):
             self.assertFalse(check_life(text,[],load_life_cards())['passed'])
 
     def test_missing_branch_no_false_zero_claim(self):

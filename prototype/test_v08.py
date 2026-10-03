@@ -121,7 +121,7 @@ class V08Tests(unittest.TestCase):
 
     def test_checks_reject_forbidden_terms_questions_endings_and_length(self):
         body = assemble_topic(self.sources['ordinary'], 'temperament')['body']
-        for suffix in (' 건강', ' 일간 일간 일간', ' 질문?', ' 질문？', ' 맞나요.',
+        for suffix in (' 건강', ' 일간 일간 일간', ' 질문?', ' 질문？', ' 맞나요?',
                        ' 똑같아요. 똑같아요. 똑같아요.', ' 다만 다만', ' 01:02:03', ' 甲', ' (추가)'):
             self.assertFalse(check_topic(body + suffix)['passed'], suffix)
         self.assertFalse(check_topic('짧아요.')['passed'])

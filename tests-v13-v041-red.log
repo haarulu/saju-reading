@@ -1,0 +1,146 @@
+test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) ... ok
+test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) ... ok
+test_card_scan_has_no_remaining_pattern_collisions (test_v13_style.StyleTests.test_card_scan_has_no_remaining_pattern_collisions) ... ok
+test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) ... 
+  test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='일이 늘어나요.') ... FAIL
+  test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='빛나요.') ... FAIL
+  test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='만나요.') ... FAIL
+  test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='끝나요.') ... FAIL
+  test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='그렇게 하나요.') ... FAIL
+  test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='해 볼까요') ... FAIL
+  test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='괜찮습니까') ... FAIL
+test_existing_life_card_collision_resolved_without_rewriting (test_v13_style.StyleTests.test_existing_life_card_collision_resolved_without_rewriting) ... FAIL
+test_flow_headings_are_not_exempt (test_v13_style.StyleTests.test_flow_headings_are_not_exempt) ... ok
+test_internal_question_mark_is_not_a_sentence_ending (test_v13_style.StyleTests.test_internal_question_mark_is_not_a_sentence_ending) ... FAIL
+test_question_mark_sentence_endings_are_rejected (test_v13_style.StyleTests.test_question_mark_sentence_endings_are_rejected) ... ok
+test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) ... 
+  test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) (check=<function check_topic at 0x000001BBAA51FBA0>, ending='늘어나요.') ... FAIL
+  test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) (check=<function StyleTests.test_question_policy_reaches_all_topic_checkers.<locals>.<lambda> at 0x000001BBAA5FC0E0>, ending='늘어나요.') ... FAIL
+  test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) (check=<function check_lack at 0x000001BBAA5A0720>, ending='늘어나요.') ... FAIL
+  test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) (check=<function StyleTests.test_question_policy_reaches_all_topic_checkers.<locals>.<lambda> at 0x000001BBAA5FC180>, ending='늘어나요.') ... FAIL
+  test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) (check=<function StyleTests.test_question_policy_reaches_all_topic_checkers.<locals>.<lambda> at 0x000001BBAA5FC220>, ending='늘어나요.') ... FAIL
+test_similar_approved_phrases_are_not_banned (test_v13_style.StyleTests.test_similar_approved_phrases_are_not_banned) ... ok
+
+======================================================================
+FAIL: test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='일이 늘어나요.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 79, in test_declarative_endings_are_not_questions
+    self.assertTrue(check_topic(body,0,250)['questions_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='빛나요.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 79, in test_declarative_endings_are_not_questions
+    self.assertTrue(check_topic(body,0,250)['questions_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='만나요.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 79, in test_declarative_endings_are_not_questions
+    self.assertTrue(check_topic(body,0,250)['questions_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='끝나요.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 79, in test_declarative_endings_are_not_questions
+    self.assertTrue(check_topic(body,0,250)['questions_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='그렇게 하나요.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 79, in test_declarative_endings_are_not_questions
+    self.assertTrue(check_topic(body,0,250)['questions_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='해 볼까요')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 79, in test_declarative_endings_are_not_questions
+    self.assertTrue(check_topic(body,0,250)['questions_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) (body='괜찮습니까')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 79, in test_declarative_endings_are_not_questions
+    self.assertTrue(check_topic(body,0,250)['questions_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_existing_life_card_collision_resolved_without_rewriting (test_v13_style.StyleTests.test_existing_life_card_collision_resolved_without_rewriting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 54, in test_existing_life_card_collision_resolved_without_rewriting
+    self.assertEqual(result['forbidden_matches'],[])
+AssertionError: Lists differ: ['지기 쉬워요'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'지기 쉬워요'
+
+- ['지기 쉬워요']
++ []
+
+======================================================================
+FAIL: test_internal_question_mark_is_not_a_sentence_ending (test_v13_style.StyleTests.test_internal_question_mark_is_not_a_sentence_ending)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 88, in test_internal_question_mark_is_not_a_sentence_ending
+    self.assertTrue(check_topic('가?나라는 표시예요.',0,250)['questions_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) (check=<function check_topic at 0x000001BBAA51FBA0>, ending='늘어나요.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 97, in test_question_policy_reaches_all_topic_checkers
+    self.assertEqual(check('가'*160+' '+ending)['questions_passed'],want)
+AssertionError: False != True
+
+======================================================================
+FAIL: test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) (check=<function StyleTests.test_question_policy_reaches_all_topic_checkers.<locals>.<lambda> at 0x000001BBAA5FC0E0>, ending='늘어나요.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 97, in test_question_policy_reaches_all_topic_checkers
+    self.assertEqual(check('가'*160+' '+ending)['questions_passed'],want)
+AssertionError: False != True
+
+======================================================================
+FAIL: test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) (check=<function check_lack at 0x000001BBAA5A0720>, ending='늘어나요.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 97, in test_question_policy_reaches_all_topic_checkers
+    self.assertEqual(check('가'*160+' '+ending)['questions_passed'],want)
+AssertionError: False != True
+
+======================================================================
+FAIL: test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) (check=<function StyleTests.test_question_policy_reaches_all_topic_checkers.<locals>.<lambda> at 0x000001BBAA5FC180>, ending='늘어나요.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 97, in test_question_policy_reaches_all_topic_checkers
+    self.assertEqual(check('가'*160+' '+ending)['questions_passed'],want)
+AssertionError: False != True
+
+======================================================================
+FAIL: test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) (check=<function StyleTests.test_question_policy_reaches_all_topic_checkers.<locals>.<lambda> at 0x000001BBAA5FC220>, ending='늘어나요.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 97, in test_question_policy_reaches_all_topic_checkers
+    self.assertEqual(check('가'*160+' '+ending)['questions_passed'],want)
+AssertionError: False != True
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.061s
+
+FAILED (failures=14)
