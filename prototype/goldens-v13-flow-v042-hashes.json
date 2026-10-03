@@ -1,0 +1,74 @@
+[
+  {
+    "fixture": "ordinary",
+    "mode": "year",
+    "status": "ok",
+    "sha256": "3f0e8dd2937b636de809f8bcfb99f1fd22d3f45490ac67c0e589d88427a6726c"
+  },
+  {
+    "fixture": "ordinary",
+    "mode": "next_year",
+    "status": "ok",
+    "sha256": "6cac2b82b8e0ea9131efb3f4e1787a2d5bf287e328b5d98db5945ffd5c7f0423"
+  },
+  {
+    "fixture": "ordinary",
+    "mode": "month",
+    "status": "ok",
+    "sha256": "010555af39c4193e2d37ca727dbf1bc91022a46c507d00b0957052a7387bc369"
+  },
+  {
+    "fixture": "unknown_classified",
+    "mode": "year",
+    "status": "abstain",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "fixture": "unknown_classified",
+    "mode": "next_year",
+    "status": "abstain",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "fixture": "unknown_classified",
+    "mode": "month",
+    "status": "abstain",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "fixture": "ipchun_before",
+    "mode": "year",
+    "status": "ok",
+    "sha256": "ad9c876c7ae3e947004dac7ea79bc122e6cd9f4f97e6073dadf5e333a9fd8cc9"
+  },
+  {
+    "fixture": "ipchun_before",
+    "mode": "next_year",
+    "status": "ok",
+    "sha256": "24bdc5c0c3b42b303c6d0785e2ac6d23d8187cea05a5056cd77d251ca2ae4334"
+  },
+  {
+    "fixture": "ipchun_before",
+    "mode": "month",
+    "status": "ok",
+    "sha256": "bcf223395b1834e5c6e0101cd488c66f6d179f87004db5958d262a131af53a9d"
+  },
+  {
+    "fixture": "lunar_1940",
+    "mode": "year",
+    "status": "ok",
+    "sha256": "7a5c1acc5161e57a50783dc9bf06688fa50da18ce4f34f419a1848ac94ccf83a"
+  },
+  {
+    "fixture": "lunar_1940",
+    "mode": "next_year",
+    "status": "ok",
+    "sha256": "9ce37e902a8401b1cf65804647d9ab90a2c02e40505a7a0e39c8c78b0a4101b4"
+  },
+  {
+    "fixture": "lunar_1940",
+    "mode": "month",
+    "status": "ok",
+    "sha256": "d2c53b3c6831b1111fb3afb6bd2a92226cd1731856988660e67f10f031674b56"
+  }
+]
