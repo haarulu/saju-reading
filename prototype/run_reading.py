@@ -129,39 +129,47 @@ def unavailable_message(payload):
     return '현재 입력 또는 로컬 계산 자료로 풀이를 제공할 수 없습니다.'
 
 
+def evaluate(request, selected_topics=(), selected_flows=(), *, all_sections=False, calculate=None):
+    """One shared CLI/UI orchestration path; return values live in memory only."""
+    with contextlib.redirect_stdout(Discard()), contextlib.redirect_stderr(Discard()):
+        calculate_mvp = calculate or load_engine()
+        payload = calculate_mvp(request)
+        output = dict(payload=payload, reading=None, checks=None, sections=[], code=1)
+        if payload.get('calculation', {}).get('status') != 'ok':
+            return dict(output, message=unavailable_message(payload))
+        result = assemble(payload)
+        checks = validate(payload, result)
+        output.update(reading=result, checks=checks)
+        if not checks['passed']:
+            return dict(output, message='사용 가능한 풀이가 표현·분량 검사를 통과하지 못해 표시를 보류합니다.')
+        parts = [result['body']]
+        if selected_topics and (not selected_flows or all_sections):
+            from topics import assemble_topic
+            for topic in selected_topics:
+                if topic == 'temperament':
+                    section = assemble_topic(payload, topic)
+                elif topic == 'lack':
+                    from lack_topics import assemble_lack
+                    section = assemble_lack(payload)
+                else:
+                    from life_topics import assemble_life
+                    section = assemble_life(payload, topic)
+                output['sections'].append(dict(section, key=topic))
+                if section['status'] == 'ok':
+                    parts.append(section['label'] + '\n' + section['body'])
+        if selected_flows:
+            from flow_source import build_flows
+            sections = build_flows(request,payload,selected_flows,selected_topics,calculate_mvp)
+            output['sections'].extend(dict(section, key=section['mode']) for section in sections)
+            parts.extend(section['body'] for section in sections if section['status']=='ok')
+        return dict(output, message='\n\n'.join(parts + [result['disclaimer']]), code=0)
+
+
 def main(argv=None):
     try:
         request, selected_topics, selected_flows = parse_request(argv, include_flows=True)
-        with contextlib.redirect_stdout(Discard()), contextlib.redirect_stderr(Discard()):
-            calculate_mvp = load_engine()
-            payload = calculate_mvp(request)
-            if payload.get('calculation', {}).get('status') != 'ok':
-                message, code = unavailable_message(payload), 1
-            else:
-                result = assemble(payload)
-                checks = validate(payload, result)
-                if checks['passed']:
-                    parts = [result['body']]
-                    if selected_flows:
-                        from flow_source import build_flows
-                        sections=build_flows(request,payload,selected_flows,selected_topics,calculate_mvp)
-                        parts.extend(section['body'] for section in sections if section['status']=='ok')
-                    elif selected_topics:
-                        from topics import assemble_topic
-                        for topic in selected_topics:
-                            if topic == 'temperament':
-                                section = assemble_topic(payload, topic)
-                            elif topic == 'lack':
-                                from lack_topics import assemble_lack
-                                section = assemble_lack(payload)
-                            else:
-                                from life_topics import assemble_life
-                                section = assemble_life(payload, topic)
-                            if section['status'] == 'ok':
-                                parts.append(section['label'] + '\n' + section['body'])
-                    message, code = '\n\n'.join(parts + [result['disclaimer']]), 0
-                else:
-                    message, code = '사용 가능한 풀이가 표현·분량 검사를 통과하지 못해 표시를 보류합니다.', 1
+        output = evaluate(request, selected_topics, selected_flows)
+        message, code = output['message'], output['code']
         print(message)
         return code
     except InputError as error:

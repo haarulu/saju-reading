@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>새벽 세 시 · 사주 문장 검토실</title>
+<style nonce="__TOKEN__">
+:root {
+  color-scheme: dark;
+  --night:#171918; --night-soft:#232622; --paper:#eee5d3; --paper-soft:#e5dac4;
+  --ink:#302b24; --muted:#655e50; --light:#d7d2c6; --gold:#d9b979; --line:#766849;
+  --paper-line:#b5a58a; --field:#f7f0e2; --error:#883c30; --focus:#806023;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --small:.875rem; --normal:1rem; --body:1.125rem; --sub:1.5rem; --title:2.5rem;
+  --reading:'Gowun Batang','Nanum Myeongjo','Batang','바탕',serif;
+  --ui:system-ui,-apple-system,'Malgun Gothic',sans-serif;
+  --wide:1088px; --read:760px; --target:48px; --radius:4px; --stroke:1px; --outline:4px; --button-wide:240px;
+  --regular:400; --medium:500; --strong:600; --label:650;
+  --leading:1.7; --reading-leading:1.75; --heading-leading:1.5; --tracking:-.01em; --heading-tracking:-.02em;
+}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--night);color:var(--light);font-family:var(--ui);font-size:var(--normal);line-height:var(--leading);overflow-wrap:anywhere}
+button,input,select{font:inherit} button,input,select{min-height:var(--target)}
+button{cursor:pointer}button:disabled{cursor:wait;opacity:.65}
+:focus-visible{outline:var(--outline) solid var(--gold);outline-offset:var(--s1)}
+.paper :focus-visible{outline-color:var(--focus)}
+.shell{max-width:var(--wide);padding:var(--s5);margin:auto}
+.masthead{display:flex;justify-content:space-between;gap:var(--s4);align-items:center;padding:var(--s5) 0;border-bottom:var(--stroke) solid var(--line)}
+.wordmark{color:var(--gold);font-family:var(--reading);font-size:var(--sub)}
+.local{font-size:var(--small);color:var(--light)}
+.hero{padding:var(--s7) 0 var(--s6)}
+.eyebrow{color:var(--gold);font-size:var(--small);margin:0 0 var(--s3)}
+h1,h2,h3,h4{font-family:var(--reading);font-weight:var(--strong);line-height:var(--heading-leading);letter-spacing:var(--heading-tracking)}
+h1{font-size:var(--title);margin:0 0 var(--s4)}h2{font-size:var(--sub);margin:0 0 var(--s5)}
+h3{font-size:var(--sub);margin:0 0 var(--s5)}h4{font-size:var(--body);margin:var(--s5) 0 var(--s2)}
+p{margin:0 0 var(--s4)}.hero p:last-child{max-width:var(--read);margin:0}
+.paper{background:var(--paper);color:var(--ink);border:var(--stroke) solid var(--paper-line);border-radius:var(--radius);padding:var(--s5);margin-bottom:var(--s5);color-scheme:light}
+.section-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)}
+.chapter{color:var(--muted);font-size:var(--small)}
+.form-grid{display:grid;grid-template-columns:1fr;gap:var(--s5)}
+.field{display:flex;flex-direction:column;gap:var(--s2)}
+label,.field-title{font-size:var(--small);font-weight:var(--label)}input,select{width:100%;border:var(--stroke) solid var(--paper-line);border-radius:var(--radius);background:var(--field);color:var(--ink);padding:var(--s3)}
+input:disabled,select:disabled{background:var(--paper-soft);color:var(--muted)}
+.check{display:flex;align-items:center;gap:var(--s2);min-height:var(--target);font-weight:var(--regular)}
+.check input{width:var(--s5);height:var(--s5);min-height:0;accent-color:var(--focus)}
+.hint{color:var(--muted);font-size:var(--small);margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
+.primary,.secondary{border:var(--stroke) solid var(--line);border-radius:var(--radius);padding:var(--s3) var(--s5);font-weight:var(--strong)}
+.primary{background:var(--ink);color:var(--paper);flex:1}.secondary{background:transparent;color:inherit}
+.empty{border:var(--stroke) solid var(--line);padding:var(--s7) var(--s5);text-align:center;margin:var(--s6) 0;color:var(--light)}
+.empty h2{color:var(--gold);margin-bottom:var(--s3)}
+.seal{width:var(--s7);height:var(--s7);border:var(--stroke) solid var(--gold);border-radius:50%;margin:0 auto var(--s5);display:grid;place-items:center;color:var(--gold);font-family:var(--reading)}
+#status{min-height:var(--s5);margin:var(--s4) 0;color:var(--gold)}
+.error{border-color:var(--error)}.error p{color:var(--error)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
+caption{text-align:left;font-size:var(--small);color:var(--muted);margin-bottom:var(--s3)}
+th,td{padding:var(--s3) var(--s1);border-bottom:var(--stroke) solid var(--paper-line);font-size:var(--small)}
+thead th{font-weight:var(--medium);color:var(--muted)}th:first-child{width:20%}
+.glyph{font-family:var(--reading);font-size:var(--sub)}
+.facts{display:grid;grid-template-columns:1fr;gap:var(--s5);margin-top:var(--s5)}
+.facts h3{font:var(--strong) var(--small)/var(--leading) var(--ui);margin-bottom:var(--s2)}.facts p{margin:0}
+.element-list{display:flex;flex-wrap:wrap;gap:var(--s2);padding:0;margin:0;list-style:none}
+.element-list li{background:var(--paper-soft);padding:var(--s2) var(--s3);border-radius:var(--radius)}
+.corrections{font-size:var(--small);color:var(--muted);border-top:var(--stroke) solid var(--paper-line);padding-top:var(--s4);margin-top:var(--s5)}
+.prose{font-family:var(--reading);font-size:var(--body);line-height:var(--reading-leading);letter-spacing:var(--tracking);white-space:pre-wrap;max-width:var(--read);margin:auto}
+.prose p:last-child{margin-bottom:0}.prose ul{padding-left:var(--s5)}
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s6) 0 var(--s4)}
+.tabs button{flex:1 0 auto;border:var(--stroke) solid var(--line);background:var(--night-soft);color:var(--light);padding:var(--s2) var(--s4);border-radius:var(--radius)}
+.tabs button[aria-selected="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.tab-title{display:flex;flex-direction:column;align-items:baseline;justify-content:space-between;gap:var(--s2)}
+.tab-title span{font:var(--regular) var(--small)/var(--leading) var(--ui);color:var(--muted)}
+.tab-title .topic-label{font:inherit;color:var(--ink)}
+footer{font-size:var(--small);color:var(--light);border-top:var(--stroke) solid var(--line);padding:var(--s5) 0 var(--s7);margin-top:var(--s7)}
+@media(min-width:640px){.shell{padding:var(--s6)}.paper{padding:var(--s6)}.form-grid{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.tab-title{flex-direction:row;gap:var(--s4)}.primary{flex:0 1 auto;min-width:var(--button-wide)}}
+@media(min-width:960px){.hero{padding:var(--s8) 0 var(--s7)}.form-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead"><div class="wordmark">새벽 세 시</div><div class="local">나만의 문장 검토실 · LOCAL</div></header>
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">03:00 — 조용히, 나를 읽는 시간</p>
+    <h1 id="page-title">사주, 천천히 읽는 밤.</h1>
+    <p>태어난 순간의 구성을 살펴보고, 지금의 나와 닮은 문장을 찾아보세요.<br>입력과 결과는 이 화면에만 머물며 저장하지 않습니다.</p>
+  </section>
+  <section class="paper" aria-labelledby="input-title">
+    <div class="section-top"><h2 id="input-title">태어난 순간</h2><span class="chapter">01 / 입력</span></div>
+    <form id="birth-form" autocomplete="off">
+      <div class="form-grid">
+        <div class="field"><label for="birth-date">생년월일</label><input id="birth-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" maxlength="10" required aria-describedby="date-hint"><p class="hint" id="date-hint">선택한 양력 또는 음력 날짜를 적어 주세요.</p></div>
+        <div class="field"><label for="calendar">양력 · 음력</label><select id="calendar"><option value="solar">양력</option><option value="lunar">음력</option></select><label class="check"><input type="checkbox" id="leap" disabled>음력 윤달</label><p class="hint">체크하지 않으면 기존 엔진의 윤달 미지정 판정을 사용합니다.</p></div>
+        <div class="field"><label for="birth-time">태어난 시각</label><input id="birth-time" type="time" step="1" required><label class="check"><input id="unknown-time" type="checkbox">태어난 시각을 몰라요</label></div>
+        <div class="field"><label for="gender">성별</label><select id="gender" required><option value="">선택해 주세요</option><option value="female">여성</option><option value="male">남성</option></select><p class="hint">전통 대운 방향 계산에만 사용합니다.</p></div>
+        <div class="field"><label for="city">출생지 · 대한민국 기준</label><select id="city" required><option value="">도시를 선택해 주세요</option>__CITIES__<option value="custom">경도 직접 입력</option></select><div id="longitude-field" hidden><label for="longitude">출생지 경도 (동경 °)</label><input id="longitude" type="number" min="-180" max="180" step="any" placeholder="예: 126.98" disabled></div><p class="hint">도시 대표 경도는 근사값입니다. 해외 출생은 지원하지 않습니다.</p></div>
+        <div class="field"><label for="reference-date">흐름을 살펴볼 기준일</label><input id="reference-date" type="date" value="__TODAY__" required><p class="hint">올해·내년은 입춘, 이번 달은 절기를 기준으로 봅니다.</p></div>
+      </div>
+      <div class="actions"><button class="primary" id="submit" type="submit">내 사주 펼쳐 보기</button><button class="secondary" id="clear" type="button">입력과 결과 지우기</button></div>
+    </form>
+  </section>
+  <div id="status" role="status" aria-live="polite"></div>
+  <section id="error" class="paper error" role="alert" hidden><p id="error-message"></p><div class="actions"><button class="secondary" id="retry" type="button">다시 시도</button><button class="secondary" id="reload" type="button">화면 새로 열기</button></div><p class="hint">서버를 다시 켰다면 화면을 새로 열어 주세요. 입력은 지워집니다.</p></section>
+  <section id="empty" class="empty"><div class="seal" aria-hidden="true">夜</div><h2>아직 펼치지 않은 이야기</h2><p>위의 정보를 입력하면 만세력과 풀이가 여기에 나타납니다.</p></section>
+  <div id="results" hidden>
+    <section class="paper" aria-labelledby="summary-title"><div class="section-top"><h2 id="summary-title">나의 만세력</h2><span class="chapter">02 / 구성</span></div><div id="summary"></div></section>
+    <section class="paper" aria-labelledby="base-title"><div class="section-top"><h2 id="base-title">나를 읽는 첫 문장</h2><span class="chapter">03 / 기본 풀이</span></div><div id="base" class="prose"></div></section>
+    <div class="tabs" id="tabs" role="tablist" aria-label="주제별 풀이"></div>
+    <section class="paper" id="panel" role="tabpanel" tabindex="0"><h2 id="topic-title" class="tab-title"></h2><div id="topic-body" class="prose"></div></section>
+  </div>
+  <footer><p id="disclaimer" hidden></p><p>127.0.0.1 전용 · 외부 전송 없음 · 입력 및 결과 저장 없음</p></footer>
+</main>
+<script nonce="__TOKEN__">
+'use strict';
+const $=id=>document.getElementById(id), form=$('birth-form');
+let requestId=0, controller=null, sections=[];
+function node(tag,text,parent,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;if(parent)parent.append(e);return e;}
+function syncFields(){const unknown=$('unknown-time').checked;$('birth-time').disabled=unknown;$('birth-time').required=!unknown;const lunar=$('calendar').value==='lunar';$('leap').disabled=!lunar;if(!lunar)$('leap').checked=false;const custom=$('city').value==='custom';$('longitude-field').hidden=!custom;$('longitude').disabled=!custom;$('longitude').required=custom;}
+['unknown-time','calendar','city'].forEach(id=>$(id).addEventListener('change',syncFields));
+function clearResults(){sections=[];$('results').hidden=true;$('summary').replaceChildren();$('base').replaceChildren();$('tabs').replaceChildren();$('topic-body').replaceChildren();$('topic-title').replaceChildren();$('disclaimer').textContent='';$('disclaimer').hidden=true;}
+function clearAll(){requestId++;if(controller)controller.abort();controller=null;form.reset();syncFields();clearResults();$('empty').hidden=false;$('error').hidden=true;$('status').textContent='';$('submit').disabled=false;}
+$('clear').addEventListener('click',()=>{clearAll();$('birth-date').focus();});
+window.addEventListener('pagehide',clearAll);window.addEventListener('pageshow',e=>{if(e.persisted)clearAll();});
+function prose(parent,body,flow=false){parent.replaceChildren();if(!flow){parent.textContent=body;return;}let list=null;for(const line of body.split('\n')){if(!line){list=null;continue;}if(line.startsWith('### ')){node('h3',line.slice(4),parent);list=null;}else if(line.startsWith('**')&&line.endsWith('**')){node('h4',line.slice(2,-2),parent);list=null;}else if(line.startsWith('- ')){if(!list)list=node('ul',undefined,parent);node('li',line.slice(2),list);}else{node('p',line,parent);list=null;}}}
+function renderSummary(s){const box=$('summary');box.replaceChildren();const hold='이 부분은 지금 정보로는 판단하지 않아요';if(!s.pillars.length){node('p',hold,box);return;}
+ const wrap=node('div',undefined,box,'table-wrap'), table=node('table',undefined,wrap);node('caption',s.unknown_time?'시각 미상 · 후보에 공통으로 확정된 값만 표시합니다.':'시 · 일 · 월 · 년 순서로 읽는 네 기둥',table);
+ const head=node('tr',undefined,node('thead',undefined,table));node('th','구분',head).scope='col';for(const p of s.pillars)node('th',p.label,head).scope='col';
+ const tbody=node('tbody',undefined,table);for(const [label,index] of [['천간',0],['지지',1],['천간 십신',2]]){const row=node('tr',undefined,tbody);node('th',label,row).scope='row';for(const p of s.pillars){const value=index===2?p.ten_god:p.ko&&p.hanja?p.ko[index]+' '+p.hanja[index]:null;node('td',value||'판단 보류',row,index===2?'':'glyph');}}
+ const facts=node('div',undefined,box,'facts');const elements=node('div',undefined,facts);node('h3','오행 · 개수 기준',elements);if(s.elements){const list=node('ul',undefined,elements,'element-list');for(const [key,label] of [['wood','목'],['fire','화'],['earth','토'],['metal','금'],['water','수']])node('li',label+' '+s.elements[key]+'개',list);}else node('p',hold,elements);
+ const strength=node('div',undefined,facts);node('h3',s.strength_method,strength);node('p',s.strength||hold,strength);const luck=node('div',undefined,facts);node('h3','현재 대운',luck);node('p',s.current_luck?s.current_luck.ko+' '+s.current_luck.hanja+' · '+s.current_luck.ordinal+'번째':hold,luck);
+ const info=node('div',undefined,box,'corrections');for(const text of s.corrections)node('div',text,info);node('div','개수는 세력이나 용신 판정이 아닙니다. 날짜 경계는 엔진 정책을 따릅니다.',info);
+}
+function activate(index,focus=false){const buttons=[...$('tabs').children];buttons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1;});const s=sections[index];$('topic-title').replaceChildren();node('span',s.label,$('topic-title'),'topic-label');node('span',s.status==='ok'?'천천히 읽어 보세요':'판단 보류',$('topic-title'));$('panel').setAttribute('aria-labelledby',buttons[index].id);prose($('topic-body'),s.body,['year','next_year','month'].includes(s.key));if(focus)buttons[index].focus();}
+function show(result){clearResults();renderSummary(result.summary);prose($('base'),result.base.body);sections=result.sections;sections.forEach((s,i)=>{const b=node('button',s.tab_label,$('tabs'));b.type='button';b.id='tab-'+s.key;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.addEventListener('click',()=>activate(i));b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%sections.length;if(e.key==='ArrowLeft')next=(i+sections.length-1)%sections.length;if(e.key==='Home')next=0;if(e.key==='End')next=sections.length-1;if(next!==undefined){e.preventDefault();activate(next,true);}});});activate(0);$('disclaimer').textContent=result.disclaimer;$('disclaimer').hidden=false;$('empty').hidden=true;$('results').hidden=false;$('status').textContent=result.status==='empty'?'현재 정보로 풀이를 판단하기 어려워요. 입력을 확인해 주세요.':'풀이를 펼쳤어요. 주제 탭에서 이어서 읽어 보세요.';}
+form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const id=++requestId;if(controller)controller.abort();controller=new AbortController();clearResults();$('error').hidden=true;$('empty').hidden=true;$('submit').disabled=true;$('status').textContent='태어난 순간을 계산하고 문장을 고르고 있어요. 잠시 기다려 주세요.';
+ const input={date:$('birth-date').value,time:$('birth-time').value,unknown_time:$('unknown-time').checked,calendar:$('calendar').value,leap:$('leap').checked,gender:$('gender').value,city:$('city').value,longitude:$('longitude').value,reference_date:$('reference-date').value};
+ try{const response=await fetch('/api/reading',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json','X-Local-Token':'__TOKEN__'},body:JSON.stringify(input),signal:controller.signal});const result=await response.json();if(!response.ok)throw new Error('request_failed');if(id===requestId)show(result);}catch(error){if(id!==requestId||error.name==='AbortError')return;$('status').textContent='';$('error-message').textContent='풀이를 불러오지 못했어요. 입력과 로컬 서버 연결을 확인한 뒤 다시 시도해 주세요.';$('error').hidden=false;}finally{if(id===requestId)$('submit').disabled=false;}
+});
+$('retry').addEventListener('click',()=>form.requestSubmit());$('reload').addEventListener('click',()=>location.reload());syncFields();
+</script>
+</body>
+</html>

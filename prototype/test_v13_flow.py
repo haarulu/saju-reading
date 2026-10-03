@@ -155,7 +155,7 @@ class FlowTests(unittest.TestCase):
         self.assertEqual((topics,modes),(['love'],['month']))
         self.assertNotIn('flow',request)
         with patch.object(cli,'load_engine',return_value=lambda req:self.p), \
-             patch('flow_source.build_flows',return_value=[{'status':'ok','body':'MONTH_SENTINEL'}]), \
+             patch('flow_source.build_flows',return_value=[{'mode':'month','status':'ok','body':'MONTH_SENTINEL'}]), \
              patch('life_topics.assemble_life',side_effect=AssertionError('life topic should be ignored')), \
              contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(cli.main(args),0)

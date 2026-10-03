@@ -1,0 +1,25 @@
+{
+  "note": "검사 출력 요약. 합성 전문은 REPORT-v14.md에만 기록.",
+  "cases": [
+    {
+      "fixture": "ordinary",
+      "passed": true,
+      "characters": 589
+    },
+    {
+      "fixture": "unknown_classified",
+      "passed": true,
+      "characters": 311
+    },
+    {
+      "fixture": "ipchun_before",
+      "passed": true,
+      "characters": 523
+    },
+    {
+      "fixture": "lunar_1940",
+      "passed": true,
+      "characters": 504
+    }
+  ]
+}

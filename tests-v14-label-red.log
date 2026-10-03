@@ -1,0 +1,15 @@
+test_body_and_heading_match_cli_without_real_engine (test_v14_web.WebTests.test_body_and_heading_match_cli_without_real_engine) ... FAIL
+
+======================================================================
+FAIL: test_body_and_heading_match_cli_without_real_engine (test_v14_web.WebTests.test_body_and_heading_match_cli_without_real_engine)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v14_web.py", line 54, in test_body_and_heading_match_cli_without_real_engine
+    self.assertEqual('\n\n'.join(parts+[result['disclaimer']])+'\n',output.getvalue())
+AssertionError: '볕이 무[592 chars].\n\n기질\n조금 더 깊이 들어가 볼게요. 눈앞의 현실을 정확하게 읽는 사람이에[1117 chars]다.\n' != '볕이 무[592 chars].\n\n내 기질 더 깊이\n조금 더 깊이 들어가 볼게요. 눈앞의 현실을 정확하게 [1133 chars]다.\n'
+Diff is 1821 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.067s
+
+FAILED (failures=1)

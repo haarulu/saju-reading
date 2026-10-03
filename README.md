@@ -96,6 +96,12 @@ python -B -s -X utf8 prototype/compare_goldens.py
 reading/checks to standard output. Do not persist personal birth inputs or readings
 in the repository. The bundled fixtures are synthetic regression inputs only.
 
+## Local review screen (v14)
+
+저장소 폴더에서 실행합니다. 이 이동 작업공간의 기존 Python·엔진을 사용하며 외부에 공개하지 않습니다.
+`..\..\portable-runtime\python.exe -B -s -X utf8 prototype/local_web.py`
+접속: http://127.0.0.1:8765/ · 종료: Ctrl+C · 입력과 결과를 저장하지 않습니다.
+
 ## Layout and history
 
 - `cards/`: original draft card versions and source contract/voice guide; v0.3 file
