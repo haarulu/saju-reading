@@ -31,6 +31,25 @@ pinned dependencies; do not install or download data implicitly.
 - `--reference-date`: today in Korea by default; `none` disables this optional
   calculation for exact historical fixture replay. An unavailable reference must
   not discard the natal reading.
+- `--topic temperament relationship work`: append any selected topics in input
+  order after the basic reading, with one final disclaimer. The option can repeat;
+  duplicates are removed. Omit it for exactly the v07 output. No topics are sent
+  to the engine, and no LLM is called.
+
+Topic selection uses explicit visible stem ten gods (year/month/hour, excluding
+the day master). The current engine does **not** label principal-qi branch ten gods,
+so metadata records `basis=stems_only`; hidden-stem order is never used to invent
+that field. Without month principal qi, count ties use peer/output/wealth/power/
+resource priority from the approved topic card. For unknown time, disagreeing
+candidates are recounted without the hour; continued disagreement omits the topic.
+The family is a card-selection count, not a strength or useful-god verdict.
+
+Each topic has its own 100..250-character/no-question check plus the existing
+forbidden vocabulary, terminology and ending rules. The base reading keeps its
+original separate length budget; combined output may exceed 800 characters.
+Rejected/ambiguous topics are omitted without discarding a valid base reading.
+Structured selection/count/reason metadata is available from `topics.assemble_topic`;
+the CLI prints text only and does not save metadata or personal data.
 
 Only the body and disclaimer go to stdout, or a short non-personal error message.
 Exit codes: 0 reading passed, 1 unavailable/abstained/checker failed, 2 input/setup
@@ -63,6 +82,7 @@ in the repository. The bundled fixtures are synthetic regression inputs only.
 - `prototype/fixtures/`: two engine-generated synthetic fixtures and `SOURCE.md`.
 - `REPORT-repo-setup.md`: setup scope, verification and remaining historical paths.
 - `REPORT-v07.md`: engine invocation, approved wording changes and end-to-end checks.
+- `REPORT-v08.md`: topic selection, twelve complete synthetic examples and checks.
 
 Start with this README. Copied historical reports and instructions retain their
 original workspace paths as evidence, not as current executable setup commands.

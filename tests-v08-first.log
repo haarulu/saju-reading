@@ -1,0 +1,30 @@
+test_all_cards_both_openings_are_safe (test_v08.V08Tests.test_all_cards_both_openings_are_safe) ... FAIL
+test_cards_only_and_deterministic (test_v08.V08Tests.test_cards_only_and_deterministic) ... ok
+test_checks_reject_forbidden_terms_questions_endings_and_length (test_v08.V08Tests.test_checks_reject_forbidden_terms_questions_endings_and_length) ... ok
+test_cli_topics_never_forwarded_to_engine (test_v08.V08Tests.test_cli_topics_never_forwarded_to_engine) ... ok
+test_day_stem_mismatch_abstains (test_v08.V08Tests.test_day_stem_mismatch_abstains) ... ok
+test_failed_topic_keeps_base_reading (test_v08.V08Tests.test_failed_topic_keeps_base_reading) ... ok
+test_hash_gate (test_v08.V08Tests.test_hash_gate) ... ok
+test_hidden_stems_never_inferred_as_principal (test_v08.V08Tests.test_hidden_stems_never_inferred_as_principal) ... ok
+test_known_time_disagreement_does_not_drop_hour (test_v08.V08Tests.test_known_time_disagreement_does_not_drop_hour) ... ok
+test_missing_or_unapproved_ten_god_abstains (test_v08.V08Tests.test_missing_or_unapproved_ten_god_abstains) ... ok
+test_parent_and_missing_data_abstain (test_v08.V08Tests.test_parent_and_missing_data_abstain) ... ok
+test_selection_does_not_mutate_engine_output (test_v08.V08Tests.test_selection_does_not_mutate_engine_output) ... ok
+test_stems_only_majority_no_day_count (test_v08.V08Tests.test_stems_only_majority_no_day_count) ... ok
+test_tie_uses_pinned_family_order_without_month_principal (test_v08.V08Tests.test_tie_uses_pinned_family_order_without_month_principal) ... ok
+test_unknown_retry_excludes_hour (test_v08.V08Tests.test_unknown_retry_excludes_hour) ... ok
+test_unknown_same_winner_retains_hour (test_v08.V08Tests.test_unknown_same_winner_retains_hour) ... ok
+test_unknown_still_disagrees_abstains (test_v08.V08Tests.test_unknown_still_disagrees_abstains) ... ok
+
+======================================================================
+FAIL: test_all_cards_both_openings_are_safe (test_v08.V08Tests.test_all_cards_both_openings_are_safe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v08.py", line 113, in test_all_cards_both_openings_are_safe
+    self.assertTrue(check_topic(body)['passed'], (family, topic, check_topic(body)))
+AssertionError: False is not true : ('peer', 'work', {'passed': False, 'character_count': 137, 'forbidden_matches': [], 'term_count': 0, 'length_passed': True, 'forbidden_passed': True, 'terms_passed': True, 'questions_passed': False, 'no_hanja': True, 'no_parentheses': True, 'no_numeric_score': True, 'daman_passed': True, 'minute_time_passed': True, 'connector_passed': True, 'endings_passed': True, 'repeated_endings': {}, 'consecutive_endings': [], 'limitation': 'Lexical/template checks, not personality truth or semantic safety proof'})
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.077s
+
+FAILED (failures=1)

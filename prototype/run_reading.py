@@ -40,7 +40,7 @@ def today_korea():
     return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
 
 
-def parse_request(argv=None):
+def parse_request(argv=None, *, include_topics=False):
     parser = PrivateParser(description=__doc__)
     parser.add_argument('--date', required=True, help='YYYY-MM-DD, selected calendar')
     parser.add_argument('--time', help='HH:MM or HH:MM:SS; omit when unknown')
@@ -52,6 +52,8 @@ def parse_request(argv=None):
     parser.add_argument('--place', required=True,
                         help='Birth longitude in degrees east; numeric only, no city default; Korea only')
     parser.add_argument('--reference-date', default=None, help='YYYY-MM-DD; default today in Korea; none disables')
+    parser.add_argument('--topic', nargs='+', action='extend', default=[],
+                        choices=('temperament', 'relationship', 'work'), help='Optional topics; may repeat')
     args = parser.parse_args(argv)
     if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', args.date):
         raise InputError('날짜는 YYYY-MM-DD 형식으로 입력하세요.')
@@ -80,7 +82,7 @@ def parse_request(argv=None):
     if reference != 'none':
         # Optional-date failures belong to the engine's isolated optional blocks.
         request['reference_date'] = reference
-    return request
+    return (request, list(dict.fromkeys(args.topic))) if include_topics else request
 
 
 def load_engine():
@@ -126,7 +128,7 @@ def unavailable_message(payload):
 
 def main(argv=None):
     try:
-        request = parse_request(argv)
+        request, selected_topics = parse_request(argv, include_topics=True)
         with contextlib.redirect_stdout(Discard()), contextlib.redirect_stderr(Discard()):
             calculate_mvp = load_engine()
             payload = calculate_mvp(request)
@@ -136,7 +138,14 @@ def main(argv=None):
                 result = assemble(payload)
                 checks = validate(payload, result)
                 if checks['passed']:
-                    message, code = result['body'] + '\n\n' + result['disclaimer'], 0
+                    parts = [result['body']]
+                    if selected_topics:
+                        from topics import assemble_topic
+                        for topic in selected_topics:
+                            section = assemble_topic(payload, topic)
+                            if section['status'] == 'ok':
+                                parts.append(section['label'] + '\n' + section['body'])
+                    message, code = '\n\n'.join(parts + [result['disclaimer']]), 0
                 else:
                     message, code = '사용 가능한 풀이가 표현·분량 검사를 통과하지 못해 표시를 보류합니다.', 1
         print(message)
