@@ -190,16 +190,18 @@ class V08EngineTests(unittest.TestCase):
         base = json.loads((folder / 'goldens-v07.json').read_text(encoding='utf-8'))['cases']
         saved = json.loads((folder / 'goldens-v09-topics.json').read_text(encoding='utf-8'))['cases']
         life = json.loads((folder / 'goldens-v10-life.json').read_text(encoding='utf-8'))['cases']
+        lack = json.loads((folder / 'goldens-v11-lack.json').read_text(encoding='utf-8'))['cases']
         for case in base:
             key = case['fixture']
             with self.subTest(fixture=key):
                 run = subprocess.run([sys.executable, '-B', '-s', '-X', 'utf8', str(folder / 'run_reading.py'),
-                                      *arguments(requests[key]), '--topic', 'temperament', 'love', 'money', 'work'],
+                                      *arguments(requests[key]), '--topic', 'temperament', 'love', 'money', 'work', 'lack'],
                                      capture_output=True, text=True, encoding='utf-8', timeout=240)
                 parts = [case['reading']['body']]
                 parts += [c['label'] + '\n' + c['body'] for c in saved if c['fixture'] == key
                           and c['topic']=='temperament' and c['status'] == 'ok']
                 parts += [c['label'] + '\n' + c['body'] for c in life if c['fixture']==key and c['status']=='ok']
+                parts += [c['label'] + '\n' + c['body'] for c in lack if c['fixture']==key and c['status']=='ok']
                 parts += [case['reading']['disclaimer']]
                 self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
                 self.assertEqual(run.stderr, '')

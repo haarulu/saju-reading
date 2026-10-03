@@ -31,7 +31,7 @@ pinned dependencies; do not install or download data implicitly.
 - `--reference-date`: today in Korea by default; `none` disables this optional
   calculation for exact historical fixture replay. An unavailable reference must
   not discard the natal reading.
-- `--topic temperament love money work`: append any selected topics in input
+- `--topic temperament love money work lack`: append any selected topics in input
   order after the basic reading, with one final disclaimer. The option can repeat;
   duplicates are removed. Omit it for exactly the v07 output. No topics are sent
   to the engine, and no LLM is called.
@@ -55,6 +55,11 @@ Rejected/ambiguous topics are omitted without discarding a valid base reading.
 Only exact approved life flow fragments permit the duration `10년`; other digits
 and numeric scores are rejected. The old relationship/work cards remain as
 historical data, not active CLI topics. Health is not a topic.
+The `lack` topic uses a separate 150..450-character/no-digit budget. It describes
+unweighted count absences, not needed energy or fortune effects. Its family part
+requires complete branch-main counts. Unknown-time retry can exclude the hour:
+metadata then explicitly distinguishes six-character elements/five-item families
+from full-chart counts. Inspect that scope when consuming structured results.
 Structured selection/count/reason metadata is available from `topics.assemble_topic`;
 the CLI prints text only and does not save metadata or personal data.
 
@@ -92,6 +97,7 @@ in the repository. The bundled fixtures are synthetic regression inputs only.
 - `REPORT-v08.md`: topic selection, twelve complete synthetic examples and checks.
 - `REPORT-v09.md`: approved main table and family-selection changes.
 - `REPORT-v10.md`: life-topic rules, twelve complete examples and checks.
+- `REPORT-v11.md`: absence rules, four complete examples and checks.
 
 Start with this README. Copied historical reports and instructions retain their
 original workspace paths as evidence, not as current executable setup commands.

@@ -1,0 +1,21 @@
+test_v11 (unittest.loader._FailedTest.test_v11) ... ERROR
+
+======================================================================
+ERROR: test_v11 (unittest.loader._FailedTest.test_v11)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_v11
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v11.py", line 6, in <module>
+    from lack_topics import assemble_lack, load_lack_cards, choose, check_lack
+ModuleNotFoundError: No module named 'lack_topics'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

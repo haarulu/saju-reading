@@ -53,7 +53,7 @@ def parse_request(argv=None, *, include_topics=False):
                         help='Birth longitude in degrees east; numeric only, no city default; Korea only')
     parser.add_argument('--reference-date', default=None, help='YYYY-MM-DD; default today in Korea; none disables')
     parser.add_argument('--topic', nargs='+', action='extend', default=[],
-                        choices=('temperament', 'love', 'money', 'work'), help='Optional topics; may repeat')
+                        choices=('temperament', 'love', 'money', 'work', 'lack'), help='Optional topics; may repeat')
     args = parser.parse_args(argv)
     if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', args.date):
         raise InputError('날짜는 YYYY-MM-DD 형식으로 입력하세요.')
@@ -144,6 +144,9 @@ def main(argv=None):
                         for topic in selected_topics:
                             if topic == 'temperament':
                                 section = assemble_topic(payload, topic)
+                            elif topic == 'lack':
+                                from lack_topics import assemble_lack
+                                section = assemble_lack(payload)
                             else:
                                 from life_topics import assemble_life
                                 section = assemble_life(payload, topic)

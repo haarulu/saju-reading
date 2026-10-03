@@ -1,0 +1,15 @@
+test_abstained_parent_no_text (test_v11.LackTests.test_abstained_parent_no_text) ... ok
+test_checker_boundaries_and_prohibited_effect (test_v11.LackTests.test_checker_boundaries_and_prohibited_effect) ... ok
+test_deterministic_nonmutating_closed_body (test_v11.LackTests.test_deterministic_nonmutating_closed_body) ... ok
+test_invalid_element_counts_omitted (test_v11.LackTests.test_invalid_element_counts_omitted) ... ok
+test_missing_main_omits_family (test_v11.LackTests.test_missing_main_omits_family) ... ok
+test_missing_two_only_one_symbol (test_v11.LackTests.test_missing_two_only_one_symbol) ... ok
+test_no_missing_uses_correct_symbol (test_v11.LackTests.test_no_missing_uses_correct_symbol) ... ok
+test_pin_and_version (test_v11.LackTests.test_pin_and_version) ... ok
+test_priority_zero_and_minimum (test_v11.LackTests.test_priority_zero_and_minimum) ... ok
+test_stems_only_omits_family (test_v11.LackTests.test_stems_only_omits_family) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.172s
+
+OK
