@@ -1,6 +1,7 @@
 """Read-only adapter to the installed engine's solar terms and flow layer."""
 from datetime import date, datetime, time, timedelta
 from flow_topics import assemble_flow, LABELS, FLOW_HASH
+from kasi_flow import KasiPeriods, FlowUnavailable
 
 
 class EnginePeriods:
@@ -67,45 +68,27 @@ def unavailable(mode,topics,reason):
 def build_flows(request,payload,modes,topics,calculate,periods=None):
     """No persistence. Optional failures must not discard natal/life readings."""
     from flow_topics import load_flow_cards
-    load_flow_cards()
     modes=list(dict.fromkeys(modes))
     if any(m not in LABELS for m in modes): raise ValueError('Unsupported flow mode')
-    if payload.get('flow',{}).get('status')!='ok':
-        results=[]
-        for mode in modes:
-            r=unavailable(mode,topics,'upstream_unavailable_or_abstained')
-            r['upstream_reasons']=payload.get('flow',{}).get('reasons',[])
-            results.append(r)
-        return results
+    if payload.get('calculation',{}).get('status')!='ok':
+        return [unavailable(m,topics,'natal_unavailable_or_abstained') for m in modes]
     try:
-        reference=request['reference_date']
-        if payload['flow']['data']['reference_date']!=reference: raise ValueError('reference_mismatch')
-        periods=EnginePeriods() if periods is None else periods
+        load_flow_cards()
+        reference=request.get('reference_date')
+        KasiPeriods.supported(reference)
+        periods=KasiPeriods() if periods is None else periods
+    except FlowUnavailable as exc:
+        return [unavailable(m,topics,str(exc)) for m in modes]
     except Exception:
         return [unavailable(m,topics,'period_source_unavailable') for m in modes]
     results=[]
     for mode in modes:
         try:
-            target=payload
-            if mode=='next_year':
-                current=periods.period(reference,'year')
-                # Use a whole civil day inside the next Ipchun year, never a boundary-day sample.
-                probe=(date.fromisoformat(current['end_exclusive'][:10])+timedelta(days=1)).isoformat()
-                if not '1940-01-01'<=probe<='2050-12-30':
-                    results.append(unavailable(mode,topics,'next_reference_outside_engine_range'))
-                    continue
-                target=calculate(dict(request,reference_date=probe))
-                if target.get('flow',{}).get('status')!='ok':
-                    r=unavailable(mode,topics,'next_period_engine_abstained')
-                    r['upstream_reasons']=target.get('flow',{}).get('reasons',[])
-                    results.append(r)
-                    continue
-                if target['flow']['data']['reference_date']!=probe: raise ValueError('next_reference_mismatch')
-                period=periods.period(probe,'year')
-                if period['solar_year']!=current['solar_year']+1: raise ValueError('next_year_mismatch')
-                period['requested_reference_date']=reference
-            else: period=periods.period(reference,mode)
-            results.append(assemble_flow(target,mode,period,topics))
+            period=periods.period(reference,mode)
+            source=periods.inputs(payload,mode,period)
+            results.append(assemble_flow(payload,mode,period,topics,annual_monthly=source))
+        except FlowUnavailable as exc:
+            results.append(unavailable(mode,topics,str(exc)))
         except Exception:
             # Do not leak exception strings containing input dates/paths.
             results.append(unavailable(mode,topics,'flow_source_or_boundary_unavailable'))

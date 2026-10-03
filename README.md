@@ -84,10 +84,11 @@ history, process argument inspection, terminal transcripts and explicit output
 redirection are outside this application guarantee: do not use logging/transcripts
 or redirect a personal run. The engine path must be a trusted local checkout.
 
-Run the full suite with `SAJU_ENGINE_PATH` set (otherwise real-engine tests skip):
+Run the full suite with `SAJU_ENGINE_PATH` set to the trusted engine checkout.
+The runner fails if the path is missing or any test is skipped:
 
 ```powershell
-python -B -s -X utf8 -m unittest discover -s prototype -p "test_*.py" -v
+python -B -s -X utf8 prototype/run_tests.py
 python -B -s -X utf8 prototype/check_goldens.py
 python -B -s -X utf8 prototype/compare_goldens.py
 ```

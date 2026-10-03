@@ -1,0 +1,30 @@
+test_seam_and_extrapolation_preserve_engine_payload (test_v14c.PublishedFlowEngineTests.test_seam_and_extrapolation_preserve_engine_payload) ... C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "dtf2d" yielded 1 of "dubious year (Note 6)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "dat" yielded 1 of "dubious year (Note 1)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "utcut1" yielded 1 of "dubious year (Note 3)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "utctai" yielded 1 of "dubious year (Note 3)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "taiutc" yielded 1 of "dubious year (Note 4)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+ok
+test_all_twelve_jie_before_on_after_and_all_middle_terms (test_v14c.PublishedFlowTests.test_all_twelve_jie_before_on_after_and_all_middle_terms) ... ok
+test_boundary_rules_reach_sections_not_only_period_provider (test_v14c.PublishedFlowTests.test_boundary_rules_reach_sections_not_only_period_provider) ... ok
+test_candidate_relation_disagreement_is_not_intersected_away (test_v14c.PublishedFlowTests.test_candidate_relation_disagreement_is_not_intersected_away) ... ok
+test_checker_failure_still_hides_body (test_v14c.PublishedFlowTests.test_checker_failure_still_hides_body) ... ok
+test_engine_functions_reused_and_no_daily_pillars (test_v14c.PublishedFlowTests.test_engine_functions_reused_and_no_daily_pillars) ... ok
+test_fixed_web_hold_messages_have_no_exception_or_input (test_v14c.PublishedFlowTests.test_fixed_web_hold_messages_have_no_exception_or_input) ... ok
+test_full_runner_rejects_skips_and_missing_engine_path (test_v14c.PublishedFlowTests.test_full_runner_rejects_skips_and_missing_engine_path) ... ok
+test_future_parent_is_preserved_while_three_flows_show (test_v14c.PublishedFlowTests.test_future_parent_is_preserved_while_three_flows_show) ... ok
+test_january_next_year_and_supported_range (test_v14c.PublishedFlowTests.test_january_next_year_and_supported_range) ... ok
+test_missing_and_bad_hash_data_fail_closed_without_echo (test_v14c.PublishedFlowTests.test_missing_and_bad_hash_data_fail_closed_without_echo) ... ok
+test_natal_hold_and_unknown_day_master_are_not_rescued (test_v14c.PublishedFlowTests.test_natal_hold_and_unknown_day_master_are_not_rescued) ... ok
+test_new_contract_keeps_old_parent_guard_and_rejects_malformed_inputs (test_v14c.PublishedFlowTests.test_new_contract_keeps_old_parent_guard_and_rejects_malformed_inputs) ... ok
+test_original_and_normalized_24_hour_jie_and_ipchun_dates (test_v14c.PublishedFlowTests.test_original_and_normalized_24_hour_jie_and_ipchun_dates) ... ok
+test_real_2030_middle_term_24_hour_does_not_block (test_v14c.PublishedFlowTests.test_real_2030_middle_term_24_hour_does_not_block) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 20.736s
+
+OK

@@ -1,0 +1,17 @@
+test_abstained_drafts_are_not_returned (test_v14_web.WebTests.test_abstained_drafts_are_not_returned) ... FAIL
+
+======================================================================
+FAIL: test_abstained_drafts_are_not_returned (test_v14_web.WebTests.test_abstained_drafts_are_not_returned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v14_web.py", line 154, in test_abstained_drafts_are_not_returned
+    self.assertEqual(s['body'],FLOW_HOLDS['natal'] if s['key'] in ('year','next_year','month') else HOLD)
+AssertionError: '이 부분은 지금 정보로는 판단하지 않아요' != '원국 계산이 보류되어 이 흐름도 판단하지 않아요.'
+- 이 부분은 지금 정보로는 판단하지 않아요
++ 원국 계산이 보류되어 이 흐름도 판단하지 않아요.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.019s
+
+FAILED (failures=1)

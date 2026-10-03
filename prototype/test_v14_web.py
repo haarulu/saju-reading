@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 import run_reading as cli
 from test_reading import fixtures
-from local_web import create_server, input_argv, build_response, summary, HOLD, CITIES
+from local_web import create_server, input_argv, build_response, summary, HOLD, CITIES, FLOW_HOLDS
 
 
 FORM=dict(date='1990-05-17',time='12:00:00',unknown_time=False,calendar='solar',
@@ -150,14 +150,15 @@ class WebTests(unittest.TestCase):
         p=copy.deepcopy(fixtures()['ordinary']); p['calculation']['status']='abstain'
         r=build_response(FORM,calculate=lambda req:p)
         self.assertEqual(r['base']['body'],HOLD)
-        self.assertTrue(all(s['body']==HOLD for s in r['sections']))
+        for s in r['sections']:
+            self.assertEqual(s['body'],FLOW_HOLDS['natal'] if s['key'] in ('year','next_year','month') else HOLD)
         self.assertNotIn('payload',r)
         self.assertNotIn('draft_body',json.dumps(r))
 
 
 @unittest.skipUnless(os.environ.get('SAJU_ENGINE_PATH'),'Set SAJU_ENGINE_PATH for HTTP/CLI integration')
 class WebEngineTests(unittest.TestCase):
-    def test_current_reference_predicted_time_abstains_without_hiding_topics(self):
+    def test_current_reference_parent_abstains_but_published_flows_show(self):
         # Synthetic ordinary fixture, not a person's input. Preserve engine policy.
         form=dict(FORM,reference_date='2026-10-03')
         payload=cli.load_engine()(cli.parse_request(input_argv(form)))
@@ -168,8 +169,8 @@ class WebEngineTests(unittest.TestCase):
         for section in result['sections']:
             with self.subTest(section=section['key']):
                 if section['key'] in ('year','next_year','month'):
-                    self.assertEqual(section['body'],HOLD)
-                    self.assertNotEqual(section['status'],'ok')
+                    self.assertNotEqual(section['body'],HOLD)
+                    self.assertEqual(section['status'],'ok')
                 else:self.assertEqual(section['status'],'ok')
 
     def test_four_golden_inputs_http_equal_cli(self):

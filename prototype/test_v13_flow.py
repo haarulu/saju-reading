@@ -219,7 +219,7 @@ class FlowEngineTests(unittest.TestCase):
         self.assertEqual(fingerprints(cases),expected)
         self.assertEqual(sum(c['status']=='ok' for c in cases),9)
         self.assertEqual([(c['fixture'],c['mode']) for c in cases
-                          if c['reasons']==['upstream_unavailable_or_abstained']],
+                          if c['reasons']==['natal_day_stem_candidates_differ']],
                          [('unknown_classified',mode) for mode in ('year','next_year','month')])
         rejected=[c for c in cases if c['reasons']==['flow_checker_failed']]
         self.assertEqual(rejected,[])

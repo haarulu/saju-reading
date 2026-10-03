@@ -19,6 +19,29 @@ import run_reading as cli
 from reading import active_ten, LEE_METHOD, load_cards
 
 HOLD='이 부분은 지금 정보로는 판단하지 않아요'
+FLOW_HOLDS={
+    'ipchun_boundary_day':'입춘이 바뀌는 날이라 연·월 풀이를 잠시 보류해요. 경계일이 지난 뒤 다시 확인해 주세요.',
+    'jie_boundary_day':'절기가 바뀌는 날이라 이번 달 풀이를 잠시 보류해요. 경계일이 지난 뒤 다시 확인해 주세요.',
+    'range':'지원하는 기준일 범위 밖이라 이 기간의 풀이는 보여 드리지 않아요. 기준일을 확인해 주세요.',
+    'source':'절기 자료나 계산 근거를 확인할 수 없어 이 풀이를 보류해요.',
+    'candidate':'가능한 사주 후보의 풀이 근거가 달라 이 부분은 판단하지 않아요.',
+    'checker':'문장 검사를 통과하지 못해 이 풀이를 보여 드리지 않아요.',
+    'natal':'원국 계산이 보류되어 이 흐름도 판단하지 않아요.',
+}
+
+
+def hold_message(section):
+    if section.get('key') not in ('year','next_year','month'): return HOLD
+    reasons=section.get('reasons') or []
+    if 'ipchun_boundary_day' in reasons: return FLOW_HOLDS['ipchun_boundary_day']
+    if 'jie_boundary_day' in reasons: return FLOW_HOLDS['jie_boundary_day']
+    if 'flow_checker_failed' in reasons: return FLOW_HOLDS['checker']
+    if 'natal_unavailable_or_abstained' in reasons: return FLOW_HOLDS['natal']
+    if any(r in ('reference_outside_supported_range','next_reference_outside_engine_range') for r in reasons):
+        return FLOW_HOLDS['range']
+    if any(r in ('natal_day_stem_candidates_differ','period_or_family_candidates_differ',
+                 'relation_candidates_differ') for r in reasons): return FLOW_HOLDS['candidate']
+    return FLOW_HOLDS['source'] if reasons else HOLD
 TOPICS=('temperament','love','money','work','lack')
 FLOWS=('year','next_year','month')
 LABELS=dict(zip(TOPICS+FLOWS,('기질','연애','돈','일','빈자리','올해','내년','이번 달')))
@@ -148,12 +171,18 @@ def build_response(form,calculate=None):
     output=cli.evaluate(request,TOPICS,FLOWS,all_sections=True,calculate=calculate)
     ok=output['code']==0
     sections={s['key']:s for s in output['sections']}
+    if not ok:
+        reason=('natal_unavailable_or_abstained' if output['payload'].get('calculation',{}).get('status')!='ok'
+                else 'flow_checker_failed')
+        for key in FLOWS:
+            sections.setdefault(key,dict(key=key,status='abstain',reasons=[reason]))
     # Send no drafts, provenance, input dates, raw traces, or engine exception strings.
     return dict(status='ok' if ok else 'empty',summary=summary(output['payload'],form['unknown_time']),
                 base=dict(status='ok' if ok else 'abstain',body=output['reading']['body'] if ok else HOLD),
                 sections=[dict(key=k,label=sections.get(k,{}).get('label',LABELS[k]),tab_label=LABELS[k],
                                status=sections.get(k,{}).get('status','abstain'),
-                               body=sections[k]['body'] if sections.get(k,{}).get('status')=='ok' else HOLD)
+                               body=sections[k]['body'] if sections.get(k,{}).get('status')=='ok'
+                               else hold_message(sections.get(k,{})))
                           for k in TOPICS+FLOWS],disclaimer=load_cards()['required_disclaimer'])
 
 

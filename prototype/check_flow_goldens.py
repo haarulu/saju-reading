@@ -3,12 +3,12 @@ import hashlib
 import json
 from pathlib import Path
 from run_reading import load_engine, install_readonly_guard
-from flow_source import build_flows, EnginePeriods
+from flow_source import build_flows, KasiPeriods
 
 
 def collect():
     calculate=load_engine()
-    periods=EnginePeriods()
+    periods=KasiPeriods()
     inputs={}
     for name in ('MVP-v1.json','MVP-historical-v1.json'):
         for c in json.loads((Path(__file__).parent/'fixtures'/name).read_text(encoding='utf-8'))['cases']:

@@ -44,7 +44,7 @@ def check_flow(body, mode, with_topics):
     return checks
 
 
-def assemble_flow(payload, mode, period=None, topics=()):
+def assemble_flow(payload, mode, period=None, topics=(), *, annual_monthly=None):
     cards=load_flow_cards()
     if mode not in LABELS: raise ValueError('Unsupported flow mode')
     topics=list(dict.fromkeys(topics))
@@ -58,12 +58,27 @@ def assemble_flow(payload, mode, period=None, topics=()):
     def stop(reason):
         r['reasons'].append(reason)
         return r
-    if any(payload.get(k,{}).get('status')!='ok' for k in ('calculation','flow','reference_observations')):
+    parents=('calculation',) if annual_monthly is not None else ('calculation','flow','reference_observations')
+    if any(payload.get(k,{}).get('status')!='ok' for k in parents):
         r['upstream_reasons']={k:payload.get(k,{}).get('reasons',[]) for k in ('calculation','flow','reference_observations')}
         return stop('upstream_unavailable_or_abstained')
     natal=payload['calculation']['data']['candidates']
-    refs=payload['reference_observations']['data']['candidates']
-    rows=payload['flow']['data']['candidate_results']
+    if annual_monthly is not None:
+        from kasi_flow import AnnualMonthlyInput
+        if (not isinstance(annual_monthly,AnnualMonthlyInput) or annual_monthly.mode!=mode
+                or annual_monthly.period!=period or period.get('time_basis')!='kasi_published_term'):
+            return stop('invalid_annual_monthly_contract')
+        if len({c['pillars']['day']['stem_index0'] for c in natal})!=1:
+            return stop('natal_day_stem_candidates_differ')
+        refs,rows=annual_monthly.references,annual_monthly.rows
+        r['annual_monthly']=dict(references=refs,rows=rows)
+        row_root='/annual_monthly/rows'
+        ref_root='/annual_monthly/references'
+    else:
+        refs=payload['reference_observations']['data']['candidates']
+        rows=payload['flow']['data']['candidate_results']
+        row_root='/flow/data/candidate_results'
+        ref_root='/reference_observations/data/candidates'
     key,relation_key=('month','monthly') if mode=='month' else ('year','annual')
     if not rows or not natal or not refs: return stop('missing_candidates')
     nmap={c['candidate_id']:(i,c) for i,c in enumerate(natal)}
@@ -95,7 +110,7 @@ def assemble_flow(payload, mode, period=None, topics=()):
         if rel.get('day_stem_id')!=STEMS[d]: return stop('day_stem_mismatch')
         families.append(tuple(mapping[t['ten_god_id']] for t in tens))
         signatures.append((s,b))
-        prefix=f'/flow/data/candidate_results/{index}'
+        prefix=f'{row_root}/{index}'
         evidence.extend([prefix+'/pillars/'+key,prefix+'/relations/'+relation_key])
         observations=[(j,o) for j,o in enumerate(ref['observations'])
                       if o.get('natal_candidate_id')==row['natal_candidate_id'] and o.get('reference_pillar')==key]
@@ -106,7 +121,7 @@ def assemble_flow(payload, mode, period=None, topics=()):
             pos=o['natal_pillar']; br=o['branch_relations']
             if br.get('rule_status')!='active' or br.get('production_eligible') is not True:
                 return stop('unapproved_branch_relations')
-            path=f'/reference_observations/data/candidates/{ri}/observations/{j}'
+            path=f'{ref_root}/{ri}/observations/{j}'
             kinds={v['relation'] for v in br['relations']}
             def hit(name): found[(name,pos)]=[path]
             if pos=='day':
@@ -126,6 +141,8 @@ def assemble_flow(payload, mode, period=None, topics=()):
                     f'/calculation/data/candidates/{ni}/pillars/{z}']
         relation_sets.append(found)
     if len(set(signatures))!=1 or len(set(families))!=1: return stop('period_or_family_candidates_differ')
+    if annual_monthly is not None and any(set(x)!=set(relation_sets[0]) for x in relation_sets[1:]):
+        return stop('relation_candidates_differ')
     stem,branch=families[0]
     r.update(stem_family=stem,branch_main_family=branch,summary_key=stem+'|'+branch,
              basis='engine_stem_and_branch_main_ten_gods',evidence_refs=evidence)
