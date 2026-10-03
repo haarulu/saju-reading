@@ -1,0 +1,284 @@
+{
+  "basis": "synthetic_implementation_regression_not_independent_truth",
+  "cases": [
+    {
+      "fixture": "ordinary",
+      "validation": {
+        "passed": true,
+        "character_count": 404,
+        "minimum_characters": 400,
+        "length_passed": true,
+        "question_count": 0,
+        "saju_terms": [],
+        "term_count": 0,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "portrait": 3,
+          "temperament": 4,
+          "tension": 3,
+          "current_flow": 2,
+          "closing": 1
+        },
+        "structure_passed": true,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "used_card_ids": [
+        "day_master.ren",
+        "element_images.metal.0",
+        "ten_god.pian_yin",
+        "ten_god.zheng_yin",
+        "strength_lee2019.sin_yak",
+        "relations.branch_punishment",
+        "ten_god.bi_jian",
+        "relation_theme_5.wealth"
+      ],
+      "omissions": [],
+      "day_candidates": []
+    },
+    {
+      "fixture": "unknown_classified",
+      "validation": {
+        "passed": true,
+        "character_count": 460,
+        "minimum_characters": 250,
+        "length_passed": true,
+        "question_count": 0,
+        "saju_terms": [],
+        "term_count": 0,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "candidate_intro": 2,
+          "common_background": 1,
+          "day_2": 6,
+          "day_3": 6,
+          "common_strength": 3
+        },
+        "structure_passed": true,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "used_card_ids": [
+        "day_master.bing",
+        "ten_god.pian_cai",
+        "ten_god.shi_shen",
+        "day_master.ding",
+        "ten_god.zheng_cai",
+        "ten_god.shang_guan",
+        "strength_lee2019.sin_gang"
+      ],
+      "omissions": [
+        {
+          "section": "hour_image",
+          "reason": "not_selected_for_conditional_portrait_mode"
+        },
+        {
+          "section": "tension",
+          "reason": "not_selected_for_conditional_portrait_mode"
+        },
+        {
+          "section": "current_flow",
+          "reason": "not_selected_for_conditional_portrait_mode"
+        },
+        {
+          "section": "closing",
+          "reason": "not_selected_for_conditional_portrait_mode"
+        }
+      ],
+      "day_candidates": [
+        {
+          "id": "day_2",
+          "member_candidate_ids": [
+            "c1"
+          ],
+          "day_pillar": {
+            "index0": 2,
+            "stem_index0": 2,
+            "branch_index0": 2,
+            "ko": "병인",
+            "hanja": "丙寅"
+          },
+          "status": "ok",
+          "civil_coverage_percent": 3.07,
+          "coverage_label": "3.07%",
+          "probability": null,
+          "covered_microseconds": 2655583229,
+          "total_covered_microseconds": 86399000001,
+          "civil_intervals": [
+            {
+              "start": "00:00:00.000000",
+              "end_exclusive": "00:44:15.583229"
+            }
+          ],
+          "method": "unique_covered_civil_labels_microsecond_union_not_birth_probability",
+          "evidence_refs": [
+            "/calculation/status",
+            "/calculation/data/candidates/0/pillars/day/stem_index0",
+            "/calculation/data/candidates/0/intervals"
+          ]
+        },
+        {
+          "id": "day_3",
+          "member_candidate_ids": [
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "c7",
+            "c8",
+            "c9",
+            "c10",
+            "c11",
+            "c12",
+            "c13"
+          ],
+          "day_pillar": {
+            "index0": 3,
+            "stem_index0": 3,
+            "branch_index0": 3,
+            "ko": "정묘",
+            "hanja": "丁卯"
+          },
+          "status": "ok",
+          "civil_coverage_percent": 96.93,
+          "coverage_label": "96.93%",
+          "probability": null,
+          "covered_microseconds": 83743416772,
+          "total_covered_microseconds": 86399000001,
+          "civil_intervals": [
+            {
+              "start": "00:44:15.583229",
+              "end_exclusive": "23:59:59.000001"
+            }
+          ],
+          "method": "unique_covered_civil_labels_microsecond_union_not_birth_probability",
+          "evidence_refs": [
+            "/calculation/status",
+            "/calculation/data/candidates/1/pillars/day/stem_index0",
+            "/calculation/data/candidates/2/pillars/day/stem_index0",
+            "/calculation/data/candidates/3/pillars/day/stem_index0",
+            "/calculation/data/candidates/4/pillars/day/stem_index0",
+            "/calculation/data/candidates/5/pillars/day/stem_index0",
+            "/calculation/data/candidates/6/pillars/day/stem_index0",
+            "/calculation/data/candidates/7/pillars/day/stem_index0",
+            "/calculation/data/candidates/8/pillars/day/stem_index0",
+            "/calculation/data/candidates/9/pillars/day/stem_index0",
+            "/calculation/data/candidates/10/pillars/day/stem_index0",
+            "/calculation/data/candidates/11/pillars/day/stem_index0",
+            "/calculation/data/candidates/12/pillars/day/stem_index0",
+            "/calculation/data/candidates/1/intervals",
+            "/calculation/data/candidates/2/intervals",
+            "/calculation/data/candidates/3/intervals",
+            "/calculation/data/candidates/4/intervals",
+            "/calculation/data/candidates/5/intervals",
+            "/calculation/data/candidates/6/intervals",
+            "/calculation/data/candidates/7/intervals",
+            "/calculation/data/candidates/8/intervals",
+            "/calculation/data/candidates/9/intervals",
+            "/calculation/data/candidates/10/intervals",
+            "/calculation/data/candidates/11/intervals",
+            "/calculation/data/candidates/12/intervals"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "ipchun_before",
+      "validation": {
+        "passed": false,
+        "character_count": 356,
+        "minimum_characters": 400,
+        "length_passed": false,
+        "question_count": 0,
+        "saju_terms": [],
+        "term_count": 0,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "portrait": 3,
+          "temperament": 4,
+          "tension": 3,
+          "closing": 1
+        },
+        "structure_passed": true,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "used_card_ids": [
+        "day_master.wu",
+        "element_images.water.0",
+        "ten_god.zheng_cai",
+        "element_images.wood.0",
+        "ten_god.zheng_guan",
+        "strength_lee2019.junghwa_sin_gang",
+        "relations.stem_combination_day_master",
+        "relations.branch_punishment"
+      ],
+      "omissions": [
+        {
+          "section": "current_flow",
+          "reason": "unavailable_abstained_transition_or_noncommon_cycle"
+        }
+      ],
+      "day_candidates": []
+    },
+    {
+      "fixture": "lunar_1940",
+      "validation": {
+        "passed": false,
+        "character_count": 340,
+        "minimum_characters": 400,
+        "length_passed": false,
+        "question_count": 0,
+        "saju_terms": [],
+        "term_count": 0,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "portrait": 3,
+          "temperament": 4,
+          "tension": 3,
+          "closing": 1
+        },
+        "structure_passed": true,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "used_card_ids": [
+        "day_master.xin",
+        "element_images.metal.0",
+        "ten_god.jie_cai",
+        "element_images.earth.0",
+        "ten_god.zheng_yin",
+        "strength_lee2019.sin_yak",
+        "relations.branch_punishment"
+      ],
+      "omissions": [
+        {
+          "section": "current_flow",
+          "reason": "unavailable_abstained_transition_or_noncommon_cycle"
+        }
+      ],
+      "day_candidates": []
+    }
+  ]
+}

@@ -1,0 +1,1933 @@
+{
+  "basis": "synthetic_implementation_regression_not_independent_truth",
+  "cases": [
+    {
+      "fixture": "ordinary",
+      "validation": {
+        "passed": true,
+        "character_count": 494,
+        "minimum_characters": 400,
+        "length_passed": true,
+        "question_count": 0,
+        "saju_terms": [],
+        "term_count": 0,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "portrait": 3,
+          "temperament": 6,
+          "tension": 3,
+          "current_flow": 2,
+          "closing": 2
+        },
+        "structure_passed": true,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "reading": {
+        "schema": "saju-reading-prototype-v0.3",
+        "mode": "common",
+        "review_status": "draft",
+        "production_eligible": false,
+        "body": "여름 한낮, 깊고 넓게 흐르는 큰 강의 풍경을 떠올려 봐요. 조용해 보여도 깊은 사람이에요. 흐름을 읽고, 어디로 가야 할지 먼저 알아채죠.\n\n그 물결 곁에 가을 공기의 결을 더하면, 독특한 눈으로 깊이 파고드는 사람이에요. 배우고 이해하는 힘이 큰 사람이에요. 가늘지만 멀리 가는 물길처럼, 혼자 힘으로 밀어붙이기보다 곁의 흐름을 타고 멀리 가는 사람이에요. 섬세하게 받아들이는 힘이 있죠. 불 기운이 환해서, 표현하고 드러내는 힘이 커요. 불꽃이 크면 빨리 타오르는 만큼, 쉬어 가는 시간도 필요해요.\n\n한편 서로 날을 세우며 다듬는 자리도 보여요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 스스로를 갈고닦는 힘이 있어요.\n\n지금 지나가는 계절에는 나란히 선 닮은 기운의 결이 놓여 있어요. 그와 나란히 거두고 쌓아 가는 테마도 펼쳐져 있어요.\n\n오늘 할 일 가운데 하나를 골라, 시작할 시간을 정해 보세요. 처음 떠올린 그 물결의 모습을 기억하며 이 풀이를 마칠게요.",
+        "sections": [
+          {
+            "id": "portrait",
+            "text": "여름 한낮, 깊고 넓게 흐르는 큰 강의 풍경을 떠올려 봐요. 조용해 보여도 깊은 사람이에요. 흐름을 읽고, 어디로 가야 할지 먼저 알아채죠.",
+            "card_ids": [
+              "day_master.ren"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/data/candidates/0/pillars/hour/branch_index0",
+              "/calculation/data/candidates/0/pillars/month/branch_index0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "여름 한낮, 깊고 넓게 흐르는 큰 강의 풍경을 떠올려 봐요.",
+                "card_ids": [
+                  "day_master.ren"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/data/candidates/0/pillars/hour/branch_index0",
+                  "/calculation/data/candidates/0/pillars/month/branch_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "portrait_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "조용해 보여도 깊은 사람이에요. 흐름을 읽고, 어디로 가야 할지 먼저 알아채죠.",
+                "card_ids": [
+                  "day_master.ren"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "day_light_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "temperament",
+            "text": "그 물결 곁에 가을 공기의 결을 더하면, 독특한 눈으로 깊이 파고드는 사람이에요. 배우고 이해하는 힘이 큰 사람이에요. 가늘지만 멀리 가는 물길처럼, 혼자 힘으로 밀어붙이기보다 곁의 흐름을 타고 멀리 가는 사람이에요. 섬세하게 받아들이는 힘이 있죠. 불 기운이 환해서, 표현하고 드러내는 힘이 커요. 불꽃이 크면 빨리 타오르는 만큼, 쉬어 가는 시간도 필요해요.",
+            "card_ids": [
+              "day_master.ren",
+              "element_images.metal.0",
+              "ten_god.pian_yin",
+              "ten_god.zheng_yin",
+              "strength_lee2019.sin_yak",
+              "element_balance.dominant_fire"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/element_counts",
+              "/calculation/data/candidates/0/element_method",
+              "/calculation/data/candidates/0/facts/month/ten_god",
+              "/calculation/data/candidates/0/facts/year/ten_god",
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/status",
+              "/strength/data/verdict",
+              "/strength/method",
+              "/strength/status"
+            ],
+            "fragments": [
+              {
+                "text": "그 물결 곁에 가을 공기의 결을 더하면,",
+                "card_ids": [
+                  "day_master.ren",
+                  "element_images.metal.0"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/year/ten_god",
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "visible_year_image_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "독특한 눈으로 깊이 파고드는 사람이에요.",
+                "card_ids": [
+                  "ten_god.pian_yin"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/year/ten_god",
+                  "/calculation/status"
+                ],
+                "template_id": "visible_year_light_first_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "배우고 이해하는 힘이 큰 사람이에요.",
+                "card_ids": [
+                  "ten_god.zheng_yin"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/month/ten_god",
+                  "/calculation/status"
+                ],
+                "template_id": "visible_month_light_first_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "가늘지만 멀리 가는 물길처럼,",
+                "card_ids": [
+                  "strength_lee2019.sin_yak"
+                ],
+                "evidence_refs": [
+                  "/calculation/status",
+                  "/strength/data/verdict",
+                  "/strength/method",
+                  "/strength/status"
+                ],
+                "template_id": "strength_image_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": "이재승(2019) 표2 기준 판정",
+                "review_status": "draft"
+              },
+              {
+                "text": "혼자 힘으로 밀어붙이기보다 곁의 흐름을 타고 멀리 가는 사람이에요. 섬세하게 받아들이는 힘이 있죠.",
+                "card_ids": [
+                  "strength_lee2019.sin_yak"
+                ],
+                "evidence_refs": [
+                  "/calculation/status",
+                  "/strength/data/verdict",
+                  "/strength/method",
+                  "/strength/status"
+                ],
+                "template_id": "strength_light_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": "이재승(2019) 표2 기준 판정",
+                "review_status": "draft"
+              },
+              {
+                "text": "불 기운이 환해서, 표현하고 드러내는 힘이 커요. 불꽃이 크면 빨리 타오르는 만큼, 쉬어 가는 시간도 필요해요.",
+                "card_ids": [
+                  "element_balance.dominant_fire"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/element_counts",
+                  "/calculation/data/candidates/0/element_method",
+                  "/calculation/status"
+                ],
+                "template_id": "element_balance_v03",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": "unweighted_visible_eight_character_counts",
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "tension",
+            "text": "한편 서로 날을 세우며 다듬는 자리도 보여요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 스스로를 갈고닦는 힘이 있어요.",
+            "card_ids": [
+              "relations.branch_punishment"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/relations/0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "한편 서로 날을 세우며 다듬는 자리도 보여요.",
+                "card_ids": [
+                  "relations.branch_punishment"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/relations/0",
+                  "/calculation/status"
+                ],
+                "template_id": "observed_tension_image_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "그만큼 자신에게 엄격하고, 예민해지는 날이 있어요.",
+                "card_ids": [
+                  "relations.branch_punishment"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/relations/0",
+                  "/calculation/status"
+                ],
+                "template_id": "tension_shadow_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "스스로를 갈고닦는 힘이 있어요.",
+                "card_ids": [
+                  "relations.branch_punishment"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/relations/0",
+                  "/calculation/status"
+                ],
+                "template_id": "tension_light_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "current_flow",
+            "text": "지금 지나가는 계절에는 나란히 선 닮은 기운의 결이 놓여 있어요. 그와 나란히 거두고 쌓아 가는 테마도 펼쳐져 있어요.",
+            "card_ids": [
+              "ten_god.bi_jian",
+              "relation_theme_5.wealth"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/status",
+              "/current_luck/data/candidate_results/0/intervals/0/choices/0/ordinal1",
+              "/current_luck/data/candidate_results/0/intervals/0/choices/0/pillar",
+              "/current_luck/data/candidate_results/0/intervals/0/choices/0/relations/branch",
+              "/current_luck/data/candidate_results/0/intervals/0/choices/0/relations/stem",
+              "/current_luck/data/candidate_results/0/intervals/0/choices/0/state",
+              "/current_luck/data/candidate_results/0/intervals/0/status",
+              "/current_luck/status"
+            ],
+            "fragments": [
+              {
+                "text": "지금 지나가는 계절에는 나란히 선 닮은 기운의 결이 놓여 있어요.",
+                "card_ids": [
+                  "ten_god.bi_jian"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status",
+                  "/current_luck/data/candidate_results/0/intervals/0/choices/0/ordinal1",
+                  "/current_luck/data/candidate_results/0/intervals/0/choices/0/pillar",
+                  "/current_luck/data/candidate_results/0/intervals/0/choices/0/relations/stem",
+                  "/current_luck/data/candidate_results/0/intervals/0/choices/0/state",
+                  "/current_luck/data/candidate_results/0/intervals/0/status",
+                  "/current_luck/status"
+                ],
+                "template_id": "luck_stem_v02",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": "smtk_exact_start_birth_anchored_month_interpolation_v1",
+                "review_status": "draft"
+              },
+              {
+                "text": "그와 나란히 거두고 쌓아 가는 테마도 펼쳐져 있어요.",
+                "card_ids": [
+                  "relation_theme_5.wealth"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status",
+                  "/current_luck/data/candidate_results/0/intervals/0/choices/0/ordinal1",
+                  "/current_luck/data/candidate_results/0/intervals/0/choices/0/pillar",
+                  "/current_luck/data/candidate_results/0/intervals/0/choices/0/relations/branch",
+                  "/current_luck/data/candidate_results/0/intervals/0/choices/0/state",
+                  "/current_luck/data/candidate_results/0/intervals/0/status",
+                  "/current_luck/status"
+                ],
+                "template_id": "luck_branch_v02",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": "smtk_exact_start_birth_anchored_month_interpolation_v1",
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "closing",
+            "text": "오늘 할 일 가운데 하나를 골라, 시작할 시간을 정해 보세요. 처음 떠올린 그 물결의 모습을 기억하며 이 풀이를 마칠게요.",
+            "card_ids": [
+              "day_master.ren"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "오늘 할 일 가운데 하나를 골라, 시작할 시간을 정해 보세요.",
+                "card_ids": [],
+                "evidence_refs": [],
+                "template_id": "small_practice_v03",
+                "claim_kind": "editorial_suggestion",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "처음 떠올린 그 물결의 모습을 기억하며 이 풀이를 마칠게요.",
+                "card_ids": [
+                  "day_master.ren"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "return_to_first_image_v03",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          }
+        ],
+        "uncertainty_notice": null,
+        "used_card_ids": [
+          "day_master.ren",
+          "element_images.metal.0",
+          "ten_god.pian_yin",
+          "ten_god.zheng_yin",
+          "strength_lee2019.sin_yak",
+          "element_balance.dominant_fire",
+          "relations.branch_punishment",
+          "ten_god.bi_jian",
+          "relation_theme_5.wealth"
+        ],
+        "omissions": [],
+        "disclaimer": "전통 명리 해석을 바탕으로 한 자기 성찰용 풀이이며 성격이나 미래를 증명하지 않습니다.",
+        "source_hashes": {
+          "reading-cards-draft-v0.2.json": "032416ac878343a98fd18da7e7a7ade5ecb6a9e846287b4abbd4b0c000ee85d8",
+          "VOICE-GUIDE.md": "4b02bf7369d0507bc9b8d92b7581415229ca5bab45d8891d6b68e7a34c89aa51",
+          "CARD-CONTRACT.md": "97b2fc0ed607f96ea756e48fe86b9d9735be8c1e5492e3c2bdd6141d57bd803b"
+        },
+        "application_documents": {
+          "VOICE-GUIDE.md": "ec3940471d28fea169d8f8f28a76e85d0a3259cbc16e4f337eecebb32d6fe5f6",
+          "CARD-CONTRACT.md": "2befbadb8a2c78004c5614164b42ccfb578e3aeeed57ae04b4f62c0bcc0df6b0"
+        },
+        "caveats": [
+          "창작 카드의 자기 성찰용 시제품이며 배포 승인이나 예측 검증이 아닙니다.",
+          "대운 관계는 테마일 뿐 사건·길흉·상대 세력 판단이 아닙니다."
+        ]
+      },
+      "used_card_ids": [
+        "day_master.ren",
+        "element_images.metal.0",
+        "ten_god.pian_yin",
+        "ten_god.zheng_yin",
+        "strength_lee2019.sin_yak",
+        "element_balance.dominant_fire",
+        "relations.branch_punishment",
+        "ten_god.bi_jian",
+        "relation_theme_5.wealth"
+      ],
+      "omissions": [],
+      "day_candidates": []
+    },
+    {
+      "fixture": "unknown_classified",
+      "validation": {
+        "passed": true,
+        "character_count": 453,
+        "minimum_characters": 400,
+        "length_passed": true,
+        "question_count": 0,
+        "saju_terms": [],
+        "term_count": 0,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "candidate_intro": 1,
+          "common_background": 1,
+          "day_2": 6,
+          "day_3": 6,
+          "common_strength": 3
+        },
+        "structure_passed": true,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "reading": {
+        "schema": "saju-reading-prototype-v0.3",
+        "mode": "day_candidates",
+        "review_status": "draft",
+        "production_eligible": false,
+        "body": "태어난 시각에 따라 두 가지 결이 있어요.\n\n갈래가 달라도 봄의 풍경은 함께 놓여 있어요.\n\n00:00:00~00:44:15.583228 사이에 태어났다면, 이런 결이에요. 여기에는 구름 없이 쨍한 한낮의 해, 그 풍경이 그려져요. 곁에 있으면 따뜻해지는 사람이에요. 숨기지 않고, 있는 그대로 환하게 비추죠. 기회가 어디 있는지 먼저 알아채는 사람이에요. 좋아하는 걸 꾸준히 만들어내는 사람이에요.\n\n00:44:15.583229~23:59:59 사이에 태어났다면, 이런 결이에요. 여기에는 어두운 방을 은은하게 밝히는 촛불, 그 풍경이 그려져요. 한 사람, 한 가지를 깊이 비추는 사람이에요. 조용하지만 그 따뜻함이 오래 남죠. 성실하게 쌓아 올리는 사람이에요. 말과 재치가 반짝이는 사람이에요.\n\n두 결에 공통으로 남는 기질도 있어요. 스스로를 믿고 앞으로 나아가는 힘이 큰 사람이에요. 쉽게 꺾이지 않죠.",
+        "sections": [
+          {
+            "id": "candidate_intro",
+            "text": "태어난 시각에 따라 두 가지 결이 있어요.",
+            "card_ids": [
+              "uncertainty.birth_time_candidates"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/pillars/day",
+              "/calculation/data/candidates/1/pillars/day",
+              "/calculation/data/candidates/10/pillars/day",
+              "/calculation/data/candidates/11/pillars/day",
+              "/calculation/data/candidates/12/pillars/day",
+              "/calculation/data/candidates/2/pillars/day",
+              "/calculation/data/candidates/3/pillars/day",
+              "/calculation/data/candidates/4/pillars/day",
+              "/calculation/data/candidates/5/pillars/day",
+              "/calculation/data/candidates/6/pillars/day",
+              "/calculation/data/candidates/7/pillars/day",
+              "/calculation/data/candidates/8/pillars/day",
+              "/calculation/data/candidates/9/pillars/day",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "태어난 시각에 따라 두 가지 결이 있어요.",
+                "card_ids": [
+                  "uncertainty.birth_time_candidates"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day",
+                  "/calculation/data/candidates/1/pillars/day",
+                  "/calculation/data/candidates/10/pillars/day",
+                  "/calculation/data/candidates/11/pillars/day",
+                  "/calculation/data/candidates/12/pillars/day",
+                  "/calculation/data/candidates/2/pillars/day",
+                  "/calculation/data/candidates/3/pillars/day",
+                  "/calculation/data/candidates/4/pillars/day",
+                  "/calculation/data/candidates/5/pillars/day",
+                  "/calculation/data/candidates/6/pillars/day",
+                  "/calculation/data/candidates/7/pillars/day",
+                  "/calculation/data/candidates/8/pillars/day",
+                  "/calculation/data/candidates/9/pillars/day",
+                  "/calculation/status"
+                ],
+                "template_id": "conditional_intro_v03",
+                "claim_kind": "computed_observation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "common_background",
+            "text": "갈래가 달라도 봄의 풍경은 함께 놓여 있어요.",
+            "card_ids": [],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/pillars/month/branch_index0",
+              "/calculation/data/candidates/1/pillars/month/branch_index0",
+              "/calculation/data/candidates/10/pillars/month/branch_index0",
+              "/calculation/data/candidates/11/pillars/month/branch_index0",
+              "/calculation/data/candidates/12/pillars/month/branch_index0",
+              "/calculation/data/candidates/2/pillars/month/branch_index0",
+              "/calculation/data/candidates/3/pillars/month/branch_index0",
+              "/calculation/data/candidates/4/pillars/month/branch_index0",
+              "/calculation/data/candidates/5/pillars/month/branch_index0",
+              "/calculation/data/candidates/6/pillars/month/branch_index0",
+              "/calculation/data/candidates/7/pillars/month/branch_index0",
+              "/calculation/data/candidates/8/pillars/month/branch_index0",
+              "/calculation/data/candidates/9/pillars/month/branch_index0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "갈래가 달라도 봄의 풍경은 함께 놓여 있어요.",
+                "card_ids": [],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/month/branch_index0",
+                  "/calculation/data/candidates/1/pillars/month/branch_index0",
+                  "/calculation/data/candidates/10/pillars/month/branch_index0",
+                  "/calculation/data/candidates/11/pillars/month/branch_index0",
+                  "/calculation/data/candidates/12/pillars/month/branch_index0",
+                  "/calculation/data/candidates/2/pillars/month/branch_index0",
+                  "/calculation/data/candidates/3/pillars/month/branch_index0",
+                  "/calculation/data/candidates/4/pillars/month/branch_index0",
+                  "/calculation/data/candidates/5/pillars/month/branch_index0",
+                  "/calculation/data/candidates/6/pillars/month/branch_index0",
+                  "/calculation/data/candidates/7/pillars/month/branch_index0",
+                  "/calculation/data/candidates/8/pillars/month/branch_index0",
+                  "/calculation/data/candidates/9/pillars/month/branch_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "shared_season_v02",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "day_2",
+            "text": "00:00:00~00:44:15.583228 사이에 태어났다면, 이런 결이에요. 여기에는 구름 없이 쨍한 한낮의 해, 그 풍경이 그려져요. 곁에 있으면 따뜻해지는 사람이에요. 숨기지 않고, 있는 그대로 환하게 비추죠. 기회가 어디 있는지 먼저 알아채는 사람이에요. 좋아하는 걸 꾸준히 만들어내는 사람이에요.",
+            "card_ids": [
+              "uncertainty.birth_time_candidates",
+              "day_master.bing",
+              "ten_god.pian_cai",
+              "ten_god.shi_shen"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/facts/month/ten_god",
+              "/calculation/data/candidates/0/facts/year/ten_god",
+              "/calculation/data/candidates/0/intervals",
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "00:00:00~00:44:15.583228 사이에 태어났다면, 이런 결이에요.",
+                "card_ids": [
+                  "uncertainty.birth_time_candidates"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/intervals"
+                ],
+                "template_id": "conditional_interval_v03",
+                "claim_kind": "computed_observation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "여기에는 구름 없이 쨍한 한낮의 해, 그 풍경이 그려져요.",
+                "card_ids": [
+                  "day_master.bing"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "conditional_day_image_v02",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "곁에 있으면 따뜻해지는 사람이에요. 숨기지 않고, 있는 그대로 환하게 비추죠.",
+                "card_ids": [
+                  "day_master.bing"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "conditional_day_light_v02",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "기회가 어디 있는지 먼저 알아채는 사람이에요.",
+                "card_ids": [
+                  "ten_god.pian_cai"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/year/ten_god",
+                  "/calculation/status"
+                ],
+                "template_id": "conditional_visible_year_v02",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "좋아하는 걸 꾸준히 만들어내는 사람이에요.",
+                "card_ids": [
+                  "ten_god.shi_shen"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/month/ten_god",
+                  "/calculation/status"
+                ],
+                "template_id": "conditional_visible_month_v02",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "day_3",
+            "text": "00:44:15.583229~23:59:59 사이에 태어났다면, 이런 결이에요. 여기에는 어두운 방을 은은하게 밝히는 촛불, 그 풍경이 그려져요. 한 사람, 한 가지를 깊이 비추는 사람이에요. 조용하지만 그 따뜻함이 오래 남죠. 성실하게 쌓아 올리는 사람이에요. 말과 재치가 반짝이는 사람이에요.",
+            "card_ids": [
+              "uncertainty.birth_time_candidates",
+              "day_master.ding",
+              "ten_god.zheng_cai",
+              "ten_god.shang_guan"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/1/facts/month/ten_god",
+              "/calculation/data/candidates/1/facts/year/ten_god",
+              "/calculation/data/candidates/1/intervals",
+              "/calculation/data/candidates/1/pillars/day/stem_index0",
+              "/calculation/data/candidates/10/facts/month/ten_god",
+              "/calculation/data/candidates/10/facts/year/ten_god",
+              "/calculation/data/candidates/10/intervals",
+              "/calculation/data/candidates/10/pillars/day/stem_index0",
+              "/calculation/data/candidates/11/facts/month/ten_god",
+              "/calculation/data/candidates/11/facts/year/ten_god",
+              "/calculation/data/candidates/11/intervals",
+              "/calculation/data/candidates/11/pillars/day/stem_index0",
+              "/calculation/data/candidates/12/facts/month/ten_god",
+              "/calculation/data/candidates/12/facts/year/ten_god",
+              "/calculation/data/candidates/12/intervals",
+              "/calculation/data/candidates/12/pillars/day/stem_index0",
+              "/calculation/data/candidates/2/facts/month/ten_god",
+              "/calculation/data/candidates/2/facts/year/ten_god",
+              "/calculation/data/candidates/2/intervals",
+              "/calculation/data/candidates/2/pillars/day/stem_index0",
+              "/calculation/data/candidates/3/facts/month/ten_god",
+              "/calculation/data/candidates/3/facts/year/ten_god",
+              "/calculation/data/candidates/3/intervals",
+              "/calculation/data/candidates/3/pillars/day/stem_index0",
+              "/calculation/data/candidates/4/facts/month/ten_god",
+              "/calculation/data/candidates/4/facts/year/ten_god",
+              "/calculation/data/candidates/4/intervals",
+              "/calculation/data/candidates/4/pillars/day/stem_index0",
+              "/calculation/data/candidates/5/facts/month/ten_god",
+              "/calculation/data/candidates/5/facts/year/ten_god",
+              "/calculation/data/candidates/5/intervals",
+              "/calculation/data/candidates/5/pillars/day/stem_index0",
+              "/calculation/data/candidates/6/facts/month/ten_god",
+              "/calculation/data/candidates/6/facts/year/ten_god",
+              "/calculation/data/candidates/6/intervals",
+              "/calculation/data/candidates/6/pillars/day/stem_index0",
+              "/calculation/data/candidates/7/facts/month/ten_god",
+              "/calculation/data/candidates/7/facts/year/ten_god",
+              "/calculation/data/candidates/7/intervals",
+              "/calculation/data/candidates/7/pillars/day/stem_index0",
+              "/calculation/data/candidates/8/facts/month/ten_god",
+              "/calculation/data/candidates/8/facts/year/ten_god",
+              "/calculation/data/candidates/8/intervals",
+              "/calculation/data/candidates/8/pillars/day/stem_index0",
+              "/calculation/data/candidates/9/facts/month/ten_god",
+              "/calculation/data/candidates/9/facts/year/ten_god",
+              "/calculation/data/candidates/9/intervals",
+              "/calculation/data/candidates/9/pillars/day/stem_index0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "00:44:15.583229~23:59:59 사이에 태어났다면, 이런 결이에요.",
+                "card_ids": [
+                  "uncertainty.birth_time_candidates"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/1/intervals",
+                  "/calculation/data/candidates/10/intervals",
+                  "/calculation/data/candidates/11/intervals",
+                  "/calculation/data/candidates/12/intervals",
+                  "/calculation/data/candidates/2/intervals",
+                  "/calculation/data/candidates/3/intervals",
+                  "/calculation/data/candidates/4/intervals",
+                  "/calculation/data/candidates/5/intervals",
+                  "/calculation/data/candidates/6/intervals",
+                  "/calculation/data/candidates/7/intervals",
+                  "/calculation/data/candidates/8/intervals",
+                  "/calculation/data/candidates/9/intervals"
+                ],
+                "template_id": "conditional_interval_v03",
+                "claim_kind": "computed_observation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "여기에는 어두운 방을 은은하게 밝히는 촛불, 그 풍경이 그려져요.",
+                "card_ids": [
+                  "day_master.ding"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/1/pillars/day/stem_index0",
+                  "/calculation/data/candidates/10/pillars/day/stem_index0",
+                  "/calculation/data/candidates/11/pillars/day/stem_index0",
+                  "/calculation/data/candidates/12/pillars/day/stem_index0",
+                  "/calculation/data/candidates/2/pillars/day/stem_index0",
+                  "/calculation/data/candidates/3/pillars/day/stem_index0",
+                  "/calculation/data/candidates/4/pillars/day/stem_index0",
+                  "/calculation/data/candidates/5/pillars/day/stem_index0",
+                  "/calculation/data/candidates/6/pillars/day/stem_index0",
+                  "/calculation/data/candidates/7/pillars/day/stem_index0",
+                  "/calculation/data/candidates/8/pillars/day/stem_index0",
+                  "/calculation/data/candidates/9/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "conditional_day_image_v02",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "한 사람, 한 가지를 깊이 비추는 사람이에요. 조용하지만 그 따뜻함이 오래 남죠.",
+                "card_ids": [
+                  "day_master.ding"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/1/pillars/day/stem_index0",
+                  "/calculation/data/candidates/10/pillars/day/stem_index0",
+                  "/calculation/data/candidates/11/pillars/day/stem_index0",
+                  "/calculation/data/candidates/12/pillars/day/stem_index0",
+                  "/calculation/data/candidates/2/pillars/day/stem_index0",
+                  "/calculation/data/candidates/3/pillars/day/stem_index0",
+                  "/calculation/data/candidates/4/pillars/day/stem_index0",
+                  "/calculation/data/candidates/5/pillars/day/stem_index0",
+                  "/calculation/data/candidates/6/pillars/day/stem_index0",
+                  "/calculation/data/candidates/7/pillars/day/stem_index0",
+                  "/calculation/data/candidates/8/pillars/day/stem_index0",
+                  "/calculation/data/candidates/9/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "conditional_day_light_v02",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "성실하게 쌓아 올리는 사람이에요.",
+                "card_ids": [
+                  "ten_god.zheng_cai"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/1/facts/year/ten_god",
+                  "/calculation/data/candidates/10/facts/year/ten_god",
+                  "/calculation/data/candidates/11/facts/year/ten_god",
+                  "/calculation/data/candidates/12/facts/year/ten_god",
+                  "/calculation/data/candidates/2/facts/year/ten_god",
+                  "/calculation/data/candidates/3/facts/year/ten_god",
+                  "/calculation/data/candidates/4/facts/year/ten_god",
+                  "/calculation/data/candidates/5/facts/year/ten_god",
+                  "/calculation/data/candidates/6/facts/year/ten_god",
+                  "/calculation/data/candidates/7/facts/year/ten_god",
+                  "/calculation/data/candidates/8/facts/year/ten_god",
+                  "/calculation/data/candidates/9/facts/year/ten_god",
+                  "/calculation/status"
+                ],
+                "template_id": "conditional_visible_year_v02",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "말과 재치가 반짝이는 사람이에요.",
+                "card_ids": [
+                  "ten_god.shang_guan"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/1/facts/month/ten_god",
+                  "/calculation/data/candidates/10/facts/month/ten_god",
+                  "/calculation/data/candidates/11/facts/month/ten_god",
+                  "/calculation/data/candidates/12/facts/month/ten_god",
+                  "/calculation/data/candidates/2/facts/month/ten_god",
+                  "/calculation/data/candidates/3/facts/month/ten_god",
+                  "/calculation/data/candidates/4/facts/month/ten_god",
+                  "/calculation/data/candidates/5/facts/month/ten_god",
+                  "/calculation/data/candidates/6/facts/month/ten_god",
+                  "/calculation/data/candidates/7/facts/month/ten_god",
+                  "/calculation/data/candidates/8/facts/month/ten_god",
+                  "/calculation/data/candidates/9/facts/month/ten_god",
+                  "/calculation/status"
+                ],
+                "template_id": "conditional_visible_month_v02",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "common_strength",
+            "text": "두 결에 공통으로 남는 기질도 있어요. 스스로를 믿고 앞으로 나아가는 힘이 큰 사람이에요. 쉽게 꺾이지 않죠.",
+            "card_ids": [
+              "strength_lee2019.sin_gang"
+            ],
+            "evidence_refs": [
+              "/strength/data/verdict",
+              "/strength/method",
+              "/strength/status"
+            ],
+            "fragments": [
+              {
+                "text": "두 결에 공통으로 남는 기질도 있어요. 스스로를 믿고 앞으로 나아가는 힘이 큰 사람이에요. 쉽게 꺾이지 않죠.",
+                "card_ids": [
+                  "strength_lee2019.sin_gang"
+                ],
+                "evidence_refs": [
+                  "/strength/data/verdict",
+                  "/strength/method",
+                  "/strength/status"
+                ],
+                "template_id": "aggregate_strength_only_v02",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": "이재승(2019) 표2 기준 판정",
+                "review_status": "draft"
+              }
+            ]
+          }
+        ],
+        "day_candidates": [
+          {
+            "id": "day_2",
+            "member_candidate_ids": [
+              "c1"
+            ],
+            "day_pillar": {
+              "index0": 2,
+              "stem_index0": 2,
+              "branch_index0": 2,
+              "ko": "병인",
+              "hanja": "丙寅"
+            },
+            "status": "ok",
+            "civil_intervals": [
+              {
+                "start": "00:00:00",
+                "end_inclusive": "00:44:15.583228"
+              }
+            ],
+            "method": "civil_label_union_exact_inclusive_endpoints",
+            "interval_labels": [
+              "00:00:00~00:44:15.583228 사이에 태어났다면"
+            ],
+            "evidence_refs": [
+              "/calculation/status",
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/data/candidates/0/intervals"
+            ]
+          },
+          {
+            "id": "day_3",
+            "member_candidate_ids": [
+              "c2",
+              "c3",
+              "c4",
+              "c5",
+              "c6",
+              "c7",
+              "c8",
+              "c9",
+              "c10",
+              "c11",
+              "c12",
+              "c13"
+            ],
+            "day_pillar": {
+              "index0": 3,
+              "stem_index0": 3,
+              "branch_index0": 3,
+              "ko": "정묘",
+              "hanja": "丁卯"
+            },
+            "status": "ok",
+            "civil_intervals": [
+              {
+                "start": "00:44:15.583229",
+                "end_inclusive": "23:59:59"
+              }
+            ],
+            "method": "civil_label_union_exact_inclusive_endpoints",
+            "interval_labels": [
+              "00:44:15.583229~23:59:59 사이에 태어났다면"
+            ],
+            "evidence_refs": [
+              "/calculation/status",
+              "/calculation/data/candidates/1/pillars/day/stem_index0",
+              "/calculation/data/candidates/2/pillars/day/stem_index0",
+              "/calculation/data/candidates/3/pillars/day/stem_index0",
+              "/calculation/data/candidates/4/pillars/day/stem_index0",
+              "/calculation/data/candidates/5/pillars/day/stem_index0",
+              "/calculation/data/candidates/6/pillars/day/stem_index0",
+              "/calculation/data/candidates/7/pillars/day/stem_index0",
+              "/calculation/data/candidates/8/pillars/day/stem_index0",
+              "/calculation/data/candidates/9/pillars/day/stem_index0",
+              "/calculation/data/candidates/10/pillars/day/stem_index0",
+              "/calculation/data/candidates/11/pillars/day/stem_index0",
+              "/calculation/data/candidates/12/pillars/day/stem_index0",
+              "/calculation/data/candidates/1/intervals",
+              "/calculation/data/candidates/2/intervals",
+              "/calculation/data/candidates/3/intervals",
+              "/calculation/data/candidates/4/intervals",
+              "/calculation/data/candidates/5/intervals",
+              "/calculation/data/candidates/6/intervals",
+              "/calculation/data/candidates/7/intervals",
+              "/calculation/data/candidates/8/intervals",
+              "/calculation/data/candidates/9/intervals",
+              "/calculation/data/candidates/10/intervals",
+              "/calculation/data/candidates/11/intervals",
+              "/calculation/data/candidates/12/intervals"
+            ]
+          }
+        ],
+        "common_facts": {
+          "year": {
+            "pillar": {
+              "index0": 6,
+              "stem_index0": 6,
+              "branch_index0": 6,
+              "ko": "경오",
+              "hanja": "庚午"
+            },
+            "evidence_refs": [
+              "/calculation/status",
+              "/calculation/data/candidates/0/pillars/year",
+              "/calculation/data/candidates/1/pillars/year",
+              "/calculation/data/candidates/2/pillars/year",
+              "/calculation/data/candidates/3/pillars/year",
+              "/calculation/data/candidates/4/pillars/year",
+              "/calculation/data/candidates/5/pillars/year",
+              "/calculation/data/candidates/6/pillars/year",
+              "/calculation/data/candidates/7/pillars/year",
+              "/calculation/data/candidates/8/pillars/year",
+              "/calculation/data/candidates/9/pillars/year",
+              "/calculation/data/candidates/10/pillars/year",
+              "/calculation/data/candidates/11/pillars/year",
+              "/calculation/data/candidates/12/pillars/year"
+            ]
+          },
+          "month": {
+            "pillar": {
+              "index0": 14,
+              "stem_index0": 4,
+              "branch_index0": 2,
+              "ko": "무인",
+              "hanja": "戊寅"
+            },
+            "evidence_refs": [
+              "/calculation/status",
+              "/calculation/data/candidates/0/pillars/month",
+              "/calculation/data/candidates/1/pillars/month",
+              "/calculation/data/candidates/2/pillars/month",
+              "/calculation/data/candidates/3/pillars/month",
+              "/calculation/data/candidates/4/pillars/month",
+              "/calculation/data/candidates/5/pillars/month",
+              "/calculation/data/candidates/6/pillars/month",
+              "/calculation/data/candidates/7/pillars/month",
+              "/calculation/data/candidates/8/pillars/month",
+              "/calculation/data/candidates/9/pillars/month",
+              "/calculation/data/candidates/10/pillars/month",
+              "/calculation/data/candidates/11/pillars/month",
+              "/calculation/data/candidates/12/pillars/month"
+            ]
+          }
+        },
+        "uncertainty_notice": null,
+        "used_card_ids": [
+          "uncertainty.birth_time_candidates",
+          "day_master.bing",
+          "ten_god.pian_cai",
+          "ten_god.shi_shen",
+          "day_master.ding",
+          "ten_god.zheng_cai",
+          "ten_god.shang_guan",
+          "strength_lee2019.sin_gang"
+        ],
+        "omissions": [
+          {
+            "section": "common_element_balance",
+            "reason": "multiple_dominant_selection_undefined"
+          },
+          {
+            "section": "hour_image",
+            "reason": "not_selected_for_conditional_portrait_mode"
+          },
+          {
+            "section": "tension",
+            "reason": "not_selected_for_conditional_portrait_mode"
+          },
+          {
+            "section": "current_flow",
+            "reason": "not_selected_for_conditional_portrait_mode"
+          },
+          {
+            "section": "closing",
+            "reason": "not_selected_for_conditional_portrait_mode"
+          }
+        ],
+        "disclaimer": "전통 명리 해석을 바탕으로 한 자기 성찰용 풀이이며 성격이나 미래를 증명하지 않습니다.",
+        "source_hashes": {
+          "reading-cards-draft-v0.2.json": "032416ac878343a98fd18da7e7a7ade5ecb6a9e846287b4abbd4b0c000ee85d8",
+          "VOICE-GUIDE.md": "4b02bf7369d0507bc9b8d92b7581415229ca5bab45d8891d6b68e7a34c89aa51",
+          "CARD-CONTRACT.md": "97b2fc0ed607f96ea756e48fe86b9d9735be8c1e5492e3c2bdd6141d57bd803b"
+        },
+        "application_documents": {
+          "VOICE-GUIDE.md": "ec3940471d28fea169d8f8f28a76e85d0a3259cbc16e4f337eecebb32d6fe5f6",
+          "CARD-CONTRACT.md": "2befbadb8a2c78004c5614164b42ccfb578e3aeeed57ae04b4f62c0bcc0df6b0"
+        },
+        "caveats": [
+          "민간 시각 구간의 양 끝은 포함하며 엔진이 반환한 마이크로초 경계를 그대로 표시합니다.",
+          "구간을 가로지르는 공백은 합치지 않으며 겹침·누락이 모호하면 표시를 보류합니다.",
+          "후보별 서술은 조건부 창작 풀이이며 시각이나 일주를 확정하지 않습니다."
+        ]
+      },
+      "used_card_ids": [
+        "uncertainty.birth_time_candidates",
+        "day_master.bing",
+        "ten_god.pian_cai",
+        "ten_god.shi_shen",
+        "day_master.ding",
+        "ten_god.zheng_cai",
+        "ten_god.shang_guan",
+        "strength_lee2019.sin_gang"
+      ],
+      "omissions": [
+        {
+          "section": "common_element_balance",
+          "reason": "multiple_dominant_selection_undefined"
+        },
+        {
+          "section": "hour_image",
+          "reason": "not_selected_for_conditional_portrait_mode"
+        },
+        {
+          "section": "tension",
+          "reason": "not_selected_for_conditional_portrait_mode"
+        },
+        {
+          "section": "current_flow",
+          "reason": "not_selected_for_conditional_portrait_mode"
+        },
+        {
+          "section": "closing",
+          "reason": "not_selected_for_conditional_portrait_mode"
+        }
+      ],
+      "day_candidates": [
+        {
+          "id": "day_2",
+          "member_candidate_ids": [
+            "c1"
+          ],
+          "day_pillar": {
+            "index0": 2,
+            "stem_index0": 2,
+            "branch_index0": 2,
+            "ko": "병인",
+            "hanja": "丙寅"
+          },
+          "status": "ok",
+          "civil_intervals": [
+            {
+              "start": "00:00:00",
+              "end_inclusive": "00:44:15.583228"
+            }
+          ],
+          "method": "civil_label_union_exact_inclusive_endpoints",
+          "interval_labels": [
+            "00:00:00~00:44:15.583228 사이에 태어났다면"
+          ],
+          "evidence_refs": [
+            "/calculation/status",
+            "/calculation/data/candidates/0/pillars/day/stem_index0",
+            "/calculation/data/candidates/0/intervals"
+          ]
+        },
+        {
+          "id": "day_3",
+          "member_candidate_ids": [
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "c7",
+            "c8",
+            "c9",
+            "c10",
+            "c11",
+            "c12",
+            "c13"
+          ],
+          "day_pillar": {
+            "index0": 3,
+            "stem_index0": 3,
+            "branch_index0": 3,
+            "ko": "정묘",
+            "hanja": "丁卯"
+          },
+          "status": "ok",
+          "civil_intervals": [
+            {
+              "start": "00:44:15.583229",
+              "end_inclusive": "23:59:59"
+            }
+          ],
+          "method": "civil_label_union_exact_inclusive_endpoints",
+          "interval_labels": [
+            "00:44:15.583229~23:59:59 사이에 태어났다면"
+          ],
+          "evidence_refs": [
+            "/calculation/status",
+            "/calculation/data/candidates/1/pillars/day/stem_index0",
+            "/calculation/data/candidates/2/pillars/day/stem_index0",
+            "/calculation/data/candidates/3/pillars/day/stem_index0",
+            "/calculation/data/candidates/4/pillars/day/stem_index0",
+            "/calculation/data/candidates/5/pillars/day/stem_index0",
+            "/calculation/data/candidates/6/pillars/day/stem_index0",
+            "/calculation/data/candidates/7/pillars/day/stem_index0",
+            "/calculation/data/candidates/8/pillars/day/stem_index0",
+            "/calculation/data/candidates/9/pillars/day/stem_index0",
+            "/calculation/data/candidates/10/pillars/day/stem_index0",
+            "/calculation/data/candidates/11/pillars/day/stem_index0",
+            "/calculation/data/candidates/12/pillars/day/stem_index0",
+            "/calculation/data/candidates/1/intervals",
+            "/calculation/data/candidates/2/intervals",
+            "/calculation/data/candidates/3/intervals",
+            "/calculation/data/candidates/4/intervals",
+            "/calculation/data/candidates/5/intervals",
+            "/calculation/data/candidates/6/intervals",
+            "/calculation/data/candidates/7/intervals",
+            "/calculation/data/candidates/8/intervals",
+            "/calculation/data/candidates/9/intervals",
+            "/calculation/data/candidates/10/intervals",
+            "/calculation/data/candidates/11/intervals",
+            "/calculation/data/candidates/12/intervals"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "ipchun_before",
+      "validation": {
+        "passed": true,
+        "character_count": 471,
+        "minimum_characters": 400,
+        "length_passed": true,
+        "question_count": 0,
+        "saju_terms": [],
+        "term_count": 0,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "portrait": 3,
+          "temperament": 6,
+          "tension": 3,
+          "closing": 2
+        },
+        "structure_passed": true,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "reading": {
+        "schema": "saju-reading-prototype-v0.3",
+        "mode": "common",
+        "review_status": "draft",
+        "production_eligible": false,
+        "body": "겨울 해 질 무렵, 사계절 그 자리에 서 있는 큰 산의 풍경을 떠올려 봐요. 기대면 든든한 사람이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아주죠.\n\n그 산 곁에 강물의 결을 더하면, 성실하게 쌓아 올리는 사람이에요. 그 산 곁에 큰 나무의 결을 더하면, 맡은 일에 끝까지 책임지는 사람이에요. 고르게 놓였지만 안쪽으로 살짝 기운 저울처럼, 중심을 잡고 꾸준히 밀고 나가는 사람이에요. 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.\n\n한편 서로 날을 세우며 다듬는 자리도 보여요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 스스로를 갈고닦는 힘이 있어요.\n\n오늘 할 일 가운데 하나를 골라, 시작할 시간을 정해 보세요. 처음 떠올린 그 산의 모습을 기억하며 이 풀이를 마칠게요.",
+        "sections": [
+          {
+            "id": "portrait",
+            "text": "겨울 해 질 무렵, 사계절 그 자리에 서 있는 큰 산의 풍경을 떠올려 봐요. 기대면 든든한 사람이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아주죠.",
+            "card_ids": [
+              "day_master.wu"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/data/candidates/0/pillars/hour/branch_index0",
+              "/calculation/data/candidates/0/pillars/month/branch_index0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "겨울 해 질 무렵, 사계절 그 자리에 서 있는 큰 산의 풍경을 떠올려 봐요.",
+                "card_ids": [
+                  "day_master.wu"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/data/candidates/0/pillars/hour/branch_index0",
+                  "/calculation/data/candidates/0/pillars/month/branch_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "portrait_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "기대면 든든한 사람이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아주죠.",
+                "card_ids": [
+                  "day_master.wu"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "day_light_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "temperament",
+            "text": "그 산 곁에 강물의 결을 더하면, 성실하게 쌓아 올리는 사람이에요. 그 산 곁에 큰 나무의 결을 더하면, 맡은 일에 끝까지 책임지는 사람이에요. 고르게 놓였지만 안쪽으로 살짝 기운 저울처럼, 중심을 잡고 꾸준히 밀고 나가는 사람이에요. 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.",
+            "card_ids": [
+              "day_master.wu",
+              "element_images.water.0",
+              "ten_god.zheng_cai",
+              "element_images.wood.0",
+              "ten_god.zheng_guan",
+              "strength_lee2019.junghwa_sin_gang",
+              "relations.stem_combination_day_master",
+              "element_balance.dominant_earth"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/element_counts",
+              "/calculation/data/candidates/0/element_method",
+              "/calculation/data/candidates/0/facts/month/ten_god",
+              "/calculation/data/candidates/0/facts/year/ten_god",
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/data/candidates/0/relations/3",
+              "/calculation/status",
+              "/strength/data/verdict",
+              "/strength/method",
+              "/strength/status"
+            ],
+            "fragments": [
+              {
+                "text": "그 산 곁에 강물의 결을 더하면,",
+                "card_ids": [
+                  "day_master.wu",
+                  "element_images.water.0"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/year/ten_god",
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "visible_year_image_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "성실하게 쌓아 올리는 사람이에요.",
+                "card_ids": [
+                  "ten_god.zheng_cai"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/year/ten_god",
+                  "/calculation/status"
+                ],
+                "template_id": "visible_year_light_first_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "그 산 곁에 큰 나무의 결을 더하면,",
+                "card_ids": [
+                  "day_master.wu",
+                  "element_images.wood.0"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/month/ten_god",
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "visible_month_image_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "맡은 일에 끝까지 책임지는 사람이에요.",
+                "card_ids": [
+                  "ten_god.zheng_guan"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/month/ten_god",
+                  "/calculation/status"
+                ],
+                "template_id": "visible_month_light_first_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "고르게 놓였지만 안쪽으로 살짝 기운 저울처럼,",
+                "card_ids": [
+                  "strength_lee2019.junghwa_sin_gang"
+                ],
+                "evidence_refs": [
+                  "/calculation/status",
+                  "/strength/data/verdict",
+                  "/strength/method",
+                  "/strength/status"
+                ],
+                "template_id": "strength_image_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": "이재승(2019) 표2 기준 판정",
+                "review_status": "draft"
+              },
+              {
+                "text": "중심을 잡고 꾸준히 밀고 나가는 사람이에요.",
+                "card_ids": [
+                  "strength_lee2019.junghwa_sin_gang"
+                ],
+                "evidence_refs": [
+                  "/calculation/status",
+                  "/strength/data/verdict",
+                  "/strength/method",
+                  "/strength/status"
+                ],
+                "template_id": "strength_light_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": "이재승(2019) 표2 기준 판정",
+                "review_status": "draft"
+              },
+              {
+                "text": "한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요.",
+                "card_ids": [
+                  "relations.stem_combination_day_master"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/relations/3",
+                  "/calculation/status"
+                ],
+                "template_id": "observed_day_combination_v02",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.",
+                "card_ids": [
+                  "element_balance.dominant_earth"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/element_counts",
+                  "/calculation/data/candidates/0/element_method",
+                  "/calculation/status"
+                ],
+                "template_id": "element_balance_v03",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": "unweighted_visible_eight_character_counts",
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "tension",
+            "text": "한편 서로 날을 세우며 다듬는 자리도 보여요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 스스로를 갈고닦는 힘이 있어요.",
+            "card_ids": [
+              "relations.branch_punishment"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/relations/0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "한편 서로 날을 세우며 다듬는 자리도 보여요.",
+                "card_ids": [
+                  "relations.branch_punishment"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/relations/0",
+                  "/calculation/status"
+                ],
+                "template_id": "observed_tension_image_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "그만큼 자신에게 엄격하고, 예민해지는 날이 있어요.",
+                "card_ids": [
+                  "relations.branch_punishment"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/relations/0",
+                  "/calculation/status"
+                ],
+                "template_id": "tension_shadow_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "스스로를 갈고닦는 힘이 있어요.",
+                "card_ids": [
+                  "relations.branch_punishment"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/relations/0",
+                  "/calculation/status"
+                ],
+                "template_id": "tension_light_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "closing",
+            "text": "오늘 할 일 가운데 하나를 골라, 시작할 시간을 정해 보세요. 처음 떠올린 그 산의 모습을 기억하며 이 풀이를 마칠게요.",
+            "card_ids": [
+              "day_master.wu"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "오늘 할 일 가운데 하나를 골라, 시작할 시간을 정해 보세요.",
+                "card_ids": [],
+                "evidence_refs": [],
+                "template_id": "small_practice_v03",
+                "claim_kind": "editorial_suggestion",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "처음 떠올린 그 산의 모습을 기억하며 이 풀이를 마칠게요.",
+                "card_ids": [
+                  "day_master.wu"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "return_to_first_image_v03",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          }
+        ],
+        "uncertainty_notice": null,
+        "used_card_ids": [
+          "day_master.wu",
+          "element_images.water.0",
+          "ten_god.zheng_cai",
+          "element_images.wood.0",
+          "ten_god.zheng_guan",
+          "strength_lee2019.junghwa_sin_gang",
+          "relations.stem_combination_day_master",
+          "element_balance.dominant_earth",
+          "relations.branch_punishment"
+        ],
+        "omissions": [
+          {
+            "section": "current_flow",
+            "reason": "unavailable_abstained_transition_or_noncommon_cycle"
+          }
+        ],
+        "disclaimer": "전통 명리 해석을 바탕으로 한 자기 성찰용 풀이이며 성격이나 미래를 증명하지 않습니다.",
+        "source_hashes": {
+          "reading-cards-draft-v0.2.json": "032416ac878343a98fd18da7e7a7ade5ecb6a9e846287b4abbd4b0c000ee85d8",
+          "VOICE-GUIDE.md": "4b02bf7369d0507bc9b8d92b7581415229ca5bab45d8891d6b68e7a34c89aa51",
+          "CARD-CONTRACT.md": "97b2fc0ed607f96ea756e48fe86b9d9735be8c1e5492e3c2bdd6141d57bd803b"
+        },
+        "application_documents": {
+          "VOICE-GUIDE.md": "ec3940471d28fea169d8f8f28a76e85d0a3259cbc16e4f337eecebb32d6fe5f6",
+          "CARD-CONTRACT.md": "2befbadb8a2c78004c5614164b42ccfb578e3aeeed57ae04b4f62c0bcc0df6b0"
+        },
+        "caveats": [
+          "창작 카드의 자기 성찰용 시제품이며 배포 승인이나 예측 검증이 아닙니다.",
+          "대운 관계는 테마일 뿐 사건·길흉·상대 세력 판단이 아닙니다."
+        ]
+      },
+      "used_card_ids": [
+        "day_master.wu",
+        "element_images.water.0",
+        "ten_god.zheng_cai",
+        "element_images.wood.0",
+        "ten_god.zheng_guan",
+        "strength_lee2019.junghwa_sin_gang",
+        "relations.stem_combination_day_master",
+        "element_balance.dominant_earth",
+        "relations.branch_punishment"
+      ],
+      "omissions": [
+        {
+          "section": "current_flow",
+          "reason": "unavailable_abstained_transition_or_noncommon_cycle"
+        }
+      ],
+      "day_candidates": []
+    },
+    {
+      "fixture": "lunar_1940",
+      "validation": {
+        "passed": true,
+        "character_count": 430,
+        "minimum_characters": 400,
+        "length_passed": true,
+        "question_count": 0,
+        "saju_terms": [],
+        "term_count": 0,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "portrait": 3,
+          "temperament": 5,
+          "tension": 3,
+          "closing": 2
+        },
+        "structure_passed": true,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "reading": {
+        "schema": "saju-reading-prototype-v0.3",
+        "mode": "common",
+        "review_status": "draft",
+        "production_eligible": false,
+        "body": "봄 한낮, 빛을 받아 반짝이는 작은 보석의 풍경을 떠올려 봐요. 섬세한 눈으로 아름다운 걸 알아보는 사람이에요. 자기만의 기준이 분명하죠.\n\n그 보석 곁에 가을 공기의 결을 더하면, 한번 붙으면 끝까지 가는 승부의 불씨가 있어요. 그 보석 곁에 들판의 결을 더하면, 배우고 이해하는 힘이 큰 사람이에요. 가늘지만 멀리 가는 물길처럼, 혼자 힘으로 밀어붙이기보다 곁의 흐름을 타고 멀리 가는 사람이에요. 섬세하게 받아들이는 힘이 있죠. 물 기운이 비어 있어서, 잠시 멈춰 돌아보는 시간이 흐름을 부드럽게 해 줘요.\n\n한편 서로 날을 세우며 다듬는 자리도 보여요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 스스로를 갈고닦는 힘이 있어요.\n\n오늘 할 일 가운데 하나를 골라, 시작할 시간을 정해 보세요. 처음 떠올린 그 보석의 모습을 기억하며 이 풀이를 마칠게요.",
+        "sections": [
+          {
+            "id": "portrait",
+            "text": "봄 한낮, 빛을 받아 반짝이는 작은 보석의 풍경을 떠올려 봐요. 섬세한 눈으로 아름다운 걸 알아보는 사람이에요. 자기만의 기준이 분명하죠.",
+            "card_ids": [
+              "day_master.xin"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/data/candidates/0/pillars/hour/branch_index0",
+              "/calculation/data/candidates/0/pillars/month/branch_index0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "봄 한낮, 빛을 받아 반짝이는 작은 보석의 풍경을 떠올려 봐요.",
+                "card_ids": [
+                  "day_master.xin"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/data/candidates/0/pillars/hour/branch_index0",
+                  "/calculation/data/candidates/0/pillars/month/branch_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "portrait_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "섬세한 눈으로 아름다운 걸 알아보는 사람이에요. 자기만의 기준이 분명하죠.",
+                "card_ids": [
+                  "day_master.xin"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "day_light_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "temperament",
+            "text": "그 보석 곁에 가을 공기의 결을 더하면, 한번 붙으면 끝까지 가는 승부의 불씨가 있어요. 그 보석 곁에 들판의 결을 더하면, 배우고 이해하는 힘이 큰 사람이에요. 가늘지만 멀리 가는 물길처럼, 혼자 힘으로 밀어붙이기보다 곁의 흐름을 타고 멀리 가는 사람이에요. 섬세하게 받아들이는 힘이 있죠. 물 기운이 비어 있어서, 잠시 멈춰 돌아보는 시간이 흐름을 부드럽게 해 줘요.",
+            "card_ids": [
+              "day_master.xin",
+              "element_images.metal.0",
+              "ten_god.jie_cai",
+              "element_images.earth.0",
+              "ten_god.zheng_yin",
+              "strength_lee2019.sin_yak",
+              "element_balance.missing_water"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/element_counts",
+              "/calculation/data/candidates/0/element_method",
+              "/calculation/data/candidates/0/facts/month/ten_god",
+              "/calculation/data/candidates/0/facts/year/ten_god",
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/status",
+              "/strength/data/verdict",
+              "/strength/method",
+              "/strength/status"
+            ],
+            "fragments": [
+              {
+                "text": "그 보석 곁에 가을 공기의 결을 더하면,",
+                "card_ids": [
+                  "day_master.xin",
+                  "element_images.metal.0"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/year/ten_god",
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "visible_year_image_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "한번 붙으면 끝까지 가는 승부의 불씨가 있어요.",
+                "card_ids": [
+                  "ten_god.jie_cai"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/year/ten_god",
+                  "/calculation/status"
+                ],
+                "template_id": "visible_year_light_first_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "그 보석 곁에 들판의 결을 더하면,",
+                "card_ids": [
+                  "day_master.xin",
+                  "element_images.earth.0"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/month/ten_god",
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "visible_month_image_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "배우고 이해하는 힘이 큰 사람이에요.",
+                "card_ids": [
+                  "ten_god.zheng_yin"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/facts/month/ten_god",
+                  "/calculation/status"
+                ],
+                "template_id": "visible_month_light_first_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "가늘지만 멀리 가는 물길처럼,",
+                "card_ids": [
+                  "strength_lee2019.sin_yak"
+                ],
+                "evidence_refs": [
+                  "/calculation/status",
+                  "/strength/data/verdict",
+                  "/strength/method",
+                  "/strength/status"
+                ],
+                "template_id": "strength_image_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": "이재승(2019) 표2 기준 판정",
+                "review_status": "draft"
+              },
+              {
+                "text": "혼자 힘으로 밀어붙이기보다 곁의 흐름을 타고 멀리 가는 사람이에요. 섬세하게 받아들이는 힘이 있죠.",
+                "card_ids": [
+                  "strength_lee2019.sin_yak"
+                ],
+                "evidence_refs": [
+                  "/calculation/status",
+                  "/strength/data/verdict",
+                  "/strength/method",
+                  "/strength/status"
+                ],
+                "template_id": "strength_light_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": "이재승(2019) 표2 기준 판정",
+                "review_status": "draft"
+              },
+              {
+                "text": "물 기운이 비어 있어서, 잠시 멈춰 돌아보는 시간이 흐름을 부드럽게 해 줘요.",
+                "card_ids": [
+                  "element_balance.missing_water"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/element_counts",
+                  "/calculation/data/candidates/0/element_method",
+                  "/calculation/status"
+                ],
+                "template_id": "element_balance_v03",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": "unweighted_visible_eight_character_counts",
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "tension",
+            "text": "한편 서로 날을 세우며 다듬는 자리도 보여요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 스스로를 갈고닦는 힘이 있어요.",
+            "card_ids": [
+              "relations.branch_punishment"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/relations/0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "한편 서로 날을 세우며 다듬는 자리도 보여요.",
+                "card_ids": [
+                  "relations.branch_punishment"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/relations/0",
+                  "/calculation/status"
+                ],
+                "template_id": "observed_tension_image_v0",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "그만큼 자신에게 엄격하고, 예민해지는 날이 있어요.",
+                "card_ids": [
+                  "relations.branch_punishment"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/relations/0",
+                  "/calculation/status"
+                ],
+                "template_id": "tension_shadow_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "스스로를 갈고닦는 힘이 있어요.",
+                "card_ids": [
+                  "relations.branch_punishment"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/relations/0",
+                  "/calculation/status"
+                ],
+                "template_id": "tension_light_v0",
+                "claim_kind": "tradition_interpretation",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          },
+          {
+            "id": "closing",
+            "text": "오늘 할 일 가운데 하나를 골라, 시작할 시간을 정해 보세요. 처음 떠올린 그 보석의 모습을 기억하며 이 풀이를 마칠게요.",
+            "card_ids": [
+              "day_master.xin"
+            ],
+            "evidence_refs": [
+              "/calculation/data/candidates/0/pillars/day/stem_index0",
+              "/calculation/status"
+            ],
+            "fragments": [
+              {
+                "text": "오늘 할 일 가운데 하나를 골라, 시작할 시간을 정해 보세요.",
+                "card_ids": [],
+                "evidence_refs": [],
+                "template_id": "small_practice_v03",
+                "claim_kind": "editorial_suggestion",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              },
+              {
+                "text": "처음 떠올린 그 보석의 모습을 기억하며 이 풀이를 마칠게요.",
+                "card_ids": [
+                  "day_master.xin"
+                ],
+                "evidence_refs": [
+                  "/calculation/data/candidates/0/pillars/day/stem_index0",
+                  "/calculation/status"
+                ],
+                "template_id": "return_to_first_image_v03",
+                "claim_kind": "authored_image",
+                "source_kind": "authored_general",
+                "method": null,
+                "review_status": "draft"
+              }
+            ]
+          }
+        ],
+        "uncertainty_notice": null,
+        "used_card_ids": [
+          "day_master.xin",
+          "element_images.metal.0",
+          "ten_god.jie_cai",
+          "element_images.earth.0",
+          "ten_god.zheng_yin",
+          "strength_lee2019.sin_yak",
+          "element_balance.missing_water",
+          "relations.branch_punishment"
+        ],
+        "omissions": [
+          {
+            "section": "current_flow",
+            "reason": "unavailable_abstained_transition_or_noncommon_cycle"
+          }
+        ],
+        "disclaimer": "전통 명리 해석을 바탕으로 한 자기 성찰용 풀이이며 성격이나 미래를 증명하지 않습니다.",
+        "source_hashes": {
+          "reading-cards-draft-v0.2.json": "032416ac878343a98fd18da7e7a7ade5ecb6a9e846287b4abbd4b0c000ee85d8",
+          "VOICE-GUIDE.md": "4b02bf7369d0507bc9b8d92b7581415229ca5bab45d8891d6b68e7a34c89aa51",
+          "CARD-CONTRACT.md": "97b2fc0ed607f96ea756e48fe86b9d9735be8c1e5492e3c2bdd6141d57bd803b"
+        },
+        "application_documents": {
+          "VOICE-GUIDE.md": "ec3940471d28fea169d8f8f28a76e85d0a3259cbc16e4f337eecebb32d6fe5f6",
+          "CARD-CONTRACT.md": "2befbadb8a2c78004c5614164b42ccfb578e3aeeed57ae04b4f62c0bcc0df6b0"
+        },
+        "caveats": [
+          "창작 카드의 자기 성찰용 시제품이며 배포 승인이나 예측 검증이 아닙니다.",
+          "대운 관계는 테마일 뿐 사건·길흉·상대 세력 판단이 아닙니다."
+        ]
+      },
+      "used_card_ids": [
+        "day_master.xin",
+        "element_images.metal.0",
+        "ten_god.jie_cai",
+        "element_images.earth.0",
+        "ten_god.zheng_yin",
+        "strength_lee2019.sin_yak",
+        "element_balance.missing_water",
+        "relations.branch_punishment"
+      ],
+      "omissions": [
+        {
+          "section": "current_flow",
+          "reason": "unavailable_abstained_transition_or_noncommon_cycle"
+        }
+      ],
+      "day_candidates": []
+    }
+  ]
+}

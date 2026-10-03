@@ -1,0 +1,63 @@
+....................F..................F...........F............................F..............
+======================================================================
+FAIL: test_v05_golden_quality_baseline (test_reading.ReadingTests.test_v05_golden_quality_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 197, in test_v05_golden_quality_baseline
+    self.assertEqual((report['character_count'], report['passed']), baseline)
+AssertionError: Tuples differ: (586, True) != (578, True)
+
+First differing element 0:
+586
+578
+
+- (586, True)
+?    -
+
++ (578, True)
+?   +
+
+
+======================================================================
+FAIL: test_card_version (test_v03.V03Tests.test_card_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v03.py", line 13, in test_card_version
+    self.assertEqual(load_cards()['version'], '0.3.1')
+AssertionError: '0.3.2' != '0.3.1'
+- 0.3.2
+?     ^
++ 0.3.1
+?     ^
+
+
+======================================================================
+FAIL: test_card_pin_and_version (test_v04.V04Tests.test_card_pin_and_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 15, in test_card_pin_and_version
+    self.assertEqual(load_cards()['version'], '0.3.1')
+AssertionError: '0.3.2' != '0.3.1'
+- 0.3.2
+?     ^
++ 0.3.1
+?     ^
+
+
+======================================================================
+FAIL: test_version (test_v05.V05Tests.test_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v05.py", line 21, in test_version
+    self.assertEqual(load_cards()['version'], '0.3.1')
+AssertionError: '0.3.2' != '0.3.1'
+- 0.3.2
+?     ^
++ 0.3.1
+?     ^
+
+
+----------------------------------------------------------------------
+Ran 95 tests in 0.653s
+
+FAILED (failures=4)

@@ -1,0 +1,24 @@
+.....F.......................
+======================================================================
+FAIL: test_golden_quality_baseline_includes_known_shortfalls (test_reading.ReadingTests.test_golden_quality_baseline_includes_known_shortfalls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 193, in test_golden_quality_baseline_includes_known_shortfalls
+    self.assertEqual((report['character_count'], report['passed']), baseline)
+AssertionError: Tuples differ: (460, True) != (462, True)
+
+First differing element 0:
+460
+462
+
+- (460, True)
+?    ^
+
++ (462, True)
+?    ^
+
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.132s
+
+FAILED (failures=1)

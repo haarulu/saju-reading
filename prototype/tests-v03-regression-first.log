@@ -1,0 +1,75 @@
+.....F...................EE....E...EE......
+======================================================================
+ERROR: test_coverage_does_not_count_duplicate_interval (test_v02.RevisionTests.test_coverage_does_not_count_duplicate_interval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 62, in test_coverage_does_not_count_duplicate_interval
+    self.assertAlmostEqual(result['day_candidates'][0]['civil_coverage_percent'], 3.07, places=2)
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'civil_coverage_percent'
+
+======================================================================
+ERROR: test_coverage_overlap_abstains_not_probability (test_v02.RevisionTests.test_coverage_overlap_abstains_not_probability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 69, in test_coverage_overlap_abstains_not_probability
+    self.assertTrue(all(g['civil_coverage_percent'] is None for g in result['day_candidates']))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 69, in <genexpr>
+    self.assertTrue(all(g['civil_coverage_percent'] is None for g in result['day_candidates']))
+                        ~^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'civil_coverage_percent'
+
+======================================================================
+ERROR: test_missing_intervals_cannot_get_percentage (test_v02.RevisionTests.test_missing_intervals_cannot_get_percentage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 77, in test_missing_intervals_cannot_get_percentage
+    self.assertTrue(all(g['civil_coverage_percent'] is None for g in result['day_candidates']))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 77, in <genexpr>
+    self.assertTrue(all(g['civil_coverage_percent'] is None for g in result['day_candidates']))
+                        ~^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'civil_coverage_percent'
+
+======================================================================
+ERROR: test_unknown_groups_and_coverage (test_v02.RevisionTests.test_unknown_groups_and_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 38, in test_unknown_groups_and_coverage
+    percentages = [g['civil_coverage_percent'] for g in result['day_candidates']]
+                   ~^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'civil_coverage_percent'
+
+======================================================================
+ERROR: test_wall_clock_gap_is_not_added_to_denominator (test_v02.RevisionTests.test_wall_clock_gap_is_not_added_to_denominator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 86, in test_wall_clock_gap_is_not_added_to_denominator
+    self.assertEqual([x['civil_coverage_percent'] for x in result], [50.0, 50.0])
+                      ~^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'civil_coverage_percent'
+
+======================================================================
+FAIL: test_golden_quality_baseline_includes_known_shortfalls (test_reading.ReadingTests.test_golden_quality_baseline_includes_known_shortfalls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 193, in test_golden_quality_baseline_includes_known_shortfalls
+    self.assertEqual((report['character_count'], report['passed']), baseline)
+AssertionError: Tuples differ: (494, True) != (404, True)
+
+First differing element 0:
+494
+404
+
+- (494, True)
+?   ^
+
++ (404, True)
+?   ^
+
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.219s
+
+FAILED (failures=1, errors=5)

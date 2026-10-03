@@ -1,0 +1,13 @@
+......F.....
+======================================================================
+FAIL: test_ordinary_length (test_reading.ReadingTests.test_ordinary_length)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 44, in test_ordinary_length
+    self.assertTrue(validate(source, assemble(source))['length_passed'])
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.064s
+
+FAILED (failures=1)

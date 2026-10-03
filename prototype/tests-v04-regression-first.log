@@ -1,0 +1,156 @@
+..EFFFF.F......................E.F....F..FFF....FFF....E..F...
+======================================================================
+ERROR: test_five_only_does_not_infer_ten_from_hidden_stems (test_reading.ReadingTests.test_five_only_does_not_infer_ten_from_hidden_stems)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 95, in test_five_only_does_not_infer_ten_from_hidden_stems
+    flow = next(s for s in assemble(source)['sections'] if s['id'] == 'current_flow')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+ERROR: test_equal_luck_themes_keep_two_sources_without_repeating_phrase (test_v02.RevisionTests.test_equal_luck_themes_keep_two_sources_without_repeating_phrase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 121, in test_equal_luck_themes_keep_two_sources_without_repeating_phrase
+    flow = next(s for s in result['sections'] if s['id'] == 'current_flow')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+ERROR: test_length_removals_order_and_no_padding (test_v04.V04Tests.test_length_removals_order_and_no_padding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 81, in test_length_removals_order_and_no_padding
+    self.assertEqual(r['length_edits'][0]['rule'], 'element_balance.shadow')
+                     ~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_four_goldens_are_deterministic_and_traceable (test_reading.ReadingTests.test_four_goldens_are_deterministic_and_traceable) (key='ordinary')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 38, in test_four_goldens_are_deterministic_and_traceable
+    self.assertTrue(checks['safety_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_four_goldens_are_deterministic_and_traceable (test_reading.ReadingTests.test_four_goldens_are_deterministic_and_traceable) (key='unknown_classified')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 38, in test_four_goldens_are_deterministic_and_traceable
+    self.assertTrue(checks['safety_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_four_goldens_are_deterministic_and_traceable (test_reading.ReadingTests.test_four_goldens_are_deterministic_and_traceable) (key='ipchun_before')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 38, in test_four_goldens_are_deterministic_and_traceable
+    self.assertTrue(checks['safety_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_four_goldens_are_deterministic_and_traceable (test_reading.ReadingTests.test_four_goldens_are_deterministic_and_traceable) (key='lunar_1940')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 38, in test_four_goldens_are_deterministic_and_traceable
+    self.assertTrue(checks['safety_passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_golden_quality_baseline_includes_known_shortfalls (test_reading.ReadingTests.test_golden_quality_baseline_includes_known_shortfalls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 193, in test_golden_quality_baseline_includes_known_shortfalls
+    self.assertEqual((report['character_count'], report['passed']), baseline)
+AssertionError: Tuples differ: (578, False) != (494, True)
+
+First differing element 0:
+578
+494
+
+- (578, False)
++ (494, True)
+
+======================================================================
+FAIL: test_image_full_phrase_only_once (test_v02.RevisionTests.test_image_full_phrase_only_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 20, in test_image_full_phrase_only_once
+    self.assertEqual(result['body'].count('깊고 넓게 흐르는 큰 강'), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_unknown_groups_and_coverage (test_v02.RevisionTests.test_unknown_groups_and_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 43, in test_unknown_groups_and_coverage
+    self.assertTrue(validate(self.cases['unknown_classified'], result)['passed'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_balance_is_last_and_at_most_one (test_v03.V03Tests.test_balance_is_last_and_at_most_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v03.py", line 70, in test_balance_is_last_and_at_most_one
+    self.assertLessEqual(len(cards), 1)
+AssertionError: 5 not less than or equal to 1
+
+======================================================================
+FAIL: test_card_version (test_v03.V03Tests.test_card_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v03.py", line 13, in test_card_version
+    self.assertEqual(load_cards()['version'], '0.2.0')
+AssertionError: '0.3.0' != '0.2.0'
+- 0.3.0
+?   ^
++ 0.2.0
+?   ^
+
+
+======================================================================
+FAIL: test_clear_closing_and_no_connector (test_v03.V03Tests.test_clear_closing_and_no_connector)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v03.py", line 41, in test_clear_closing_and_no_connector
+    self.assertIn('오늘 할 일 가운데 하나를 골라', closing['text'])
+AssertionError: '오늘 할 일 가운데 하나를 골라' not found in '남의 속도 말고 내 속도로 걷는 날을 하루 정해 보세요. 그게 다음 물길을 열어줘요.'
+
+======================================================================
+FAIL: test_time_label_tampering_and_health_rejected (test_v03.V03Tests.test_time_label_tampering_and_health_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v03.py", line 88, in test_time_label_tampering_and_health_rejected
+    self.assertFalse(report['no_numeric_score'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_two_dominant_elements_abstain (test_v03.V03Tests.test_two_dominant_elements_abstain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v03.py", line 28, in test_two_dominant_elements_abstain
+    self.assertFalse(any(x.startswith('element_balance.') for x in assemble(source)['used_card_ids']))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_unknown_uses_card_time_label_not_percentage (test_v03.V03Tests.test_unknown_uses_card_time_label_not_percentage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v03.py", line 34, in test_unknown_uses_card_time_label_not_percentage
+    self.assertIn('00:00:00~00:44:15.583228 사이에 태어났다면', result['body'])
+AssertionError: '00:00:00~00:44:15.583228 사이에 태어났다면' not found in "태어난 시각에 따라 두 가지 결이 있어요.\n\n땅이 막 풀리는 봄에 태어났네요.\n\n오전 12시부터 오전 12시 44분 무렵 사이에 태어났다면, 당신은 한낮의 해예요. 숨기지 않고 있는 그대로 환하게 비춰요. 곁에 있으면 따뜻해지죠. 기회가 어디 있는지 먼저 알아채요. 좋아하는 걸 꾸준히 만들어내는 감각도 있죠. 오전 12시부터 오전 12시 44분 사이에 태어났다면, 그리고 다섯 기운이 한쪽으로 크게 기울지 않은 사주예요. 상황에 맞춰 여러 방식을 꺼내 쓰는 힘이 있죠.\n\n오전 12시 44분 무렵부터 오후 11시 59분 사이에 태어났다면, 당신은 어두운 방을 밝히는 촛불이에요. 조용하지만 한 사람, 한 가지를 깊이 비춰요. 그 따뜻함이 오래 남죠. 차곡차곡 쌓아 올리는 성실함이 있어요. 당연한 것에 '왜?'를 던지는 재치도 있어요. 오전 12시 44분부터 오전 1시 44분 무렵 사이에 태어났다면, 또는 오후 9시 44분 무렵부터 오후 11시 59분 사이에 태어났다면, 그리고 다섯 기운이 한쪽으로 크게 기울지 않은 사주예요. 상황에 맞춰 여러 방식을 꺼내 쓰는 힘이 있죠. 오전 1시 44분 무렵부터 오전 3시 44분 무렵 사이에 태어났다면, 또는 오후 3시 44분 무렵부터 오후 9시 44분 무렵 사이에 태어났다면, 그리고 물 기운이 비어 있어서, 잠시 멈춰 돌아보는 시간이 흐름을 부드럽게 해 줘요. 오전 3시 44분 무렵부터 오전 9시 44분 무렵 사이에 태어났다면, 그리고 나무 기운이 무성해서, 자라고 뻗어 나가려는 마음이 커요. 오전 9시 44분 무렵부터 오전 11시 44분 무렵 사이에 태어났다면, 그리고 나무와 불 기운이 함께 무성해서, 시작하는 힘과 드러내는 힘이 같이 커요. 오전 11시 44분 무렵부터 오후 3시 44분 무렵 사이에 태어났다면, 그리고 불 기운이 환해서, 표현하고 드러내는 힘이 커요.\n\n힘의 결로 보면, 스스로를 믿고 앞으로 나아가는 힘이 커요."
+
+======================================================================
+FAIL: test_portrait_and_flow_are_card_templates (test_v04.V04Tests.test_portrait_and_flow_are_card_templates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 28, in test_portrait_and_flow_are_card_templates
+    self.assertIn('열매가 단단해지는 가을', p)
+AssertionError: '열매가 단단해지는 가을' not found in '볕이 무르익는 여름, 한낮에 태어났네요. 당신은 큰 강물이에요. 조용해 보여도 깊고, 멈춰 있는 것 같아도 늘 어딘가로 흐르고 있죠.'
+
+----------------------------------------------------------------------
+Ran 59 tests in 0.326s
+
+FAILED (failures=14, errors=3)

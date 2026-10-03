@@ -1,0 +1,127 @@
+{
+  "method": "Exact paragraphs of >=3 sentences; separately maximal identical sentence runs within paragraphs across different readings. No semantic similarity or cross-paragraph joins.",
+  "results": {
+    "v05": {
+      "identical_paragraph_types": 1,
+      "identical_paragraph_occurrences": 3,
+      "identical_paragraphs": [
+        {
+          "text": "한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요.",
+          "members": [
+            [
+              "ipchun_before",
+              3
+            ],
+            [
+              "lunar_1940",
+              3
+            ],
+            [
+              "ordinary",
+              3
+            ]
+          ]
+        }
+      ],
+      "consecutive_sentence_run_types": 2,
+      "reading_pairs_with_shared_run": 3,
+      "shared_runs": [
+        {
+          "sentences": [
+            "배운 걸 자기 것으로 익히는 힘도 있죠.",
+            "힘의 결로 보면, 혼자 밀어붙이기보다 곁의 흐름을 타고 멀리 가는 쪽이에요.",
+            "한꺼번에 많이 벌이면 쉽게 지치니, 쉬어 갈 자리를 미리 정해 두면 좋아요."
+          ],
+          "members": [
+            [
+              "lunar_1940",
+              2
+            ],
+            [
+              "ordinary",
+              2
+            ]
+          ]
+        },
+        {
+          "sentences": [
+            "한편 서로 날을 세우며 다듬는 자리가 하나 있어요.",
+            "그만큼 자신에게 엄격하고, 예민해지는 날이 있어요.",
+            "그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요."
+          ],
+          "members": [
+            [
+              "ipchun_before",
+              3
+            ],
+            [
+              "lunar_1940",
+              3
+            ],
+            [
+              "ordinary",
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    "v06": {
+      "identical_paragraph_types": 1,
+      "identical_paragraph_occurrences": 2,
+      "identical_paragraphs": [
+        {
+          "text": "한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 작은 어긋남도 그냥 넘기지 못하고, 마음속으로 여러 번 되짚곤 해요. 그 꼼꼼함이 결국 나를 단단하게 다듬어 줘요.",
+          "members": [
+            [
+              "lunar_1940",
+              3
+            ],
+            [
+              "ordinary",
+              3
+            ]
+          ]
+        }
+      ],
+      "consecutive_sentence_run_types": 2,
+      "reading_pairs_with_shared_run": 1,
+      "shared_runs": [
+        {
+          "sentences": [
+            "배운 걸 자기 것으로 익히는 힘도 있죠.",
+            "힘의 결로 보면, 혼자 밀어붙이기보다 곁의 흐름을 타고 멀리 가는 쪽이에요.",
+            "한꺼번에 많이 벌이면 쉽게 지치니, 쉬어 갈 자리를 미리 정해 두면 좋아요."
+          ],
+          "members": [
+            [
+              "lunar_1940",
+              2
+            ],
+            [
+              "ordinary",
+              2
+            ]
+          ]
+        },
+        {
+          "sentences": [
+            "한편 서로 날을 세우며 다듬는 자리가 하나 있어요.",
+            "작은 어긋남도 그냥 넘기지 못하고, 마음속으로 여러 번 되짚곤 해요.",
+            "그 꼼꼼함이 결국 나를 단단하게 다듬어 줘요."
+          ],
+          "members": [
+            [
+              "lunar_1940",
+              3
+            ],
+            [
+              "ordinary",
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

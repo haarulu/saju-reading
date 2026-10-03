@@ -1,0 +1,19 @@
+프로젝트: C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju
+실행 환경 해시 확인: 5172개 파일
+Python/dependencies: local pinned versions OK; engine: relocated source OK
+CHECK OK: 68 sources; 351980808 bytes
+MEMORY OK: 11 records; 181 local links; linked tests not executed
+IMPROVEMENTS OK: 1 records; outcomes not independently certified
+{
+  "status": "passed",
+  "checked_files": 52,
+  "historical_entries": 35,
+  "current_checkpoint_only_entries": 16,
+  "static_local_python_files": 31,
+  "errors": [],
+  "meaning": "bounded_byte_identity_not_source_re_review_or_complete_environment_reproducibility",
+  "automatically_enforced_by_v1_v6": false
+}
+T-UI-RUNTIME: 화면 구성 파일(Tcl/Tk)을 초기화하지 못했어요. 설치 상태나 실행 환경의 파일 접근 제한을 확인해 주세요. 사주 계산은 시작하지 않았어요.
+실행 중단: 검사/실행 실패 (exit 2). 위 오류를 확인하세요.
+이동실행_안내.md를 확인하세요. 자동 설치·다운로드·엔진 수정은 하지 않았습니다.

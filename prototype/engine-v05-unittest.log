@@ -1,0 +1,42 @@
+.........C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "dtf2d" yielded 1 of "dubious year (Note 6)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+.............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................{"error": {"code": "MEDIATION-OUTPUT-SCOPE", "message": "실험 결과는 엔진 저장소 밖에 저장하세요.", "context": {}}}
+....................................................................................................................................................................................................................................................................................................................................................................................................................................................C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "taiutc" yielded 1 of "dubious year (Note 4)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "d2dtf" yielded 1 of "dubious year (Note 5)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+.C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "dtf2d" yielded 1 of "dubious year (Note 6)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "utctai" yielded 1 of "dubious year (Note 3)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+...........WARNING: Tried to get polar motions for times before IERS data is valid. Defaulting to polar motion from the 50-yr mean for those. This may affect precision at the arcsec level. Please check your astropy.utils.iers.conf.iers_auto_url and point it to a newer version if necessary. [astropy.coordinates.builtin_frames.utils]
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "utcut1" yielded 1 of "dubious year (Note 3)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+........................................C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "dat" yielded 1 of "dubious year (Note 1)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+.......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 1749 tests in 722.192s
+
+OK
+{"mode": "dry_run", "months": 1036, "max_calls": 1999, "minimum_interval_seconds": 1.05}
+COLLECT P0 qiongtong-edition-candidates [korcis]: 窮通寶鑑
+WROTE references\source-candidates\tmpfyfdy5qu\candidate-1.json CANDIDATES=0
+COLLECT P0 qiongtong-edition-candidates [korcis]: 궁통보감
+WROTE references\source-candidates\tmpfyfdy5qu\candidate-2.json CANDIDATES=0
+COLLECT P0 qiongtong-edition-candidates [korcis]: 欄江綱
+WROTE references\source-candidates\tmpfyfdy5qu\candidate-3.json CANDIDATES=0
+COLLECT P0 qiongtong-edition-candidates [korcis]: 欄江網
+WROTE references\source-candidates\tmpfyfdy5qu\candidate-4.json CANDIDATES=0
+COLLECT P0 qiongtong-edition-candidates [korcis]: 余春台
+WROTE references\source-candidates\tmpfyfdy5qu\candidate-5.json CANDIDATES=0
+COLLECT P0 qiongtong-edition-candidates [all]: 窮通寶鑑
+WROTE references\source-candidates\tmp24gjgvje\candidate-1.json CANDIDATES=1
+COLLECT P0 qiongtong-edition-candidates [all]: 궁통보감
+WROTE references\source-candidates\tmp24gjgvje\candidate-2.json CANDIDATES=2
+COLLECT P0 qiongtong-edition-candidates [all]: 欄江綱
+WROTE references\source-candidates\tmp24gjgvje\candidate-3.json CANDIDATES=3
+COLLECT P0 qiongtong-edition-candidates [all]: 欄江網
+WROTE references\source-candidates\tmp24gjgvje\candidate-4.json CANDIDATES=4
+COLLECT P0 qiongtong-edition-candidates [all]: 余春台
+WROTE references\source-candidates\tmp24gjgvje\candidate-5.json CANDIDATES=5

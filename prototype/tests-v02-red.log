@@ -1,0 +1,55 @@
+.EFFFEF
+======================================================================
+ERROR: test_coverage_does_not_count_duplicate_interval (test_v02.RevisionTests.test_coverage_does_not_count_duplicate_interval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 62, in test_coverage_does_not_count_duplicate_interval
+    self.assertAlmostEqual(result['day_candidates'][0]['civil_coverage_percent'], 3.07, places=2)
+                           ~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'day_candidates'
+
+======================================================================
+ERROR: test_normal_lower_bound_is_400 (test_v02.RevisionTests.test_normal_lower_bound_is_400)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 48, in test_normal_lower_bound_is_400
+    self.assertEqual(validate(self.cases['ipchun_before'], result)['minimum_characters'], 400)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'minimum_characters'
+
+======================================================================
+FAIL: test_day_combination_used_only_if_observed (test_v02.RevisionTests.test_day_combination_used_only_if_observed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 29, in test_day_combination_used_only_if_observed
+    self.assertIn('relations.stem_combination_day_master', assemble(source)['used_card_ids'])
+AssertionError: 'relations.stem_combination_day_master' not found in ['day_master.ren', 'element_images.metal.0', 'ten_god.pian_yin', 'ten_god.zheng_yin', 'strength_lee2019.sin_yak', 'relations.branch_punishment', 'ten_god.bi_jian', 'relation_theme_5.wealth']
+
+======================================================================
+FAIL: test_image_full_phrase_only_once (test_v02.RevisionTests.test_image_full_phrase_only_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 20, in test_image_full_phrase_only_once
+    self.assertEqual(result['body'].count('깊고 넓게 흐르는 큰 강'), 1)
+AssertionError: 4 != 1
+
+======================================================================
+FAIL: test_no_developer_phrases_or_unrelated_closing (test_v02.RevisionTests.test_no_developer_phrases_or_unrelated_closing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 16, in test_no_developer_phrases_or_unrelated_closing
+    self.assertNotIn(phrase, result['body'])
+AssertionError: '현재 흐름의 천간 쪽은' unexpectedly found in '여름 한낮, 깊고 넓게 흐르는 큰 강의 풍경을 떠올려 봐요. 조용해 보여도 깊은 사람이에요. 흐름을 읽고, 어디로 가야 할지 먼저 알아채죠.\n\n깊고 넓게 흐르는 큰 강 곁의 가을 공기처럼, 독특한 눈으로 깊이 파고드는 사람이에요. 깊고 넓게 흐르는 큰 강 곁의 가을 공기처럼, 배우고 이해하는 힘이 큰 사람이에요. 또 하나의 그림으로는 가늘지만 멀리 가는 물길처럼, 혼자 힘으로 밀어붙이기보다 곁의 흐름을 타고 멀리 가는 사람이에요. 섬세하게 받아들이는 힘이 있죠.\n\n한편 서로 날을 세우며 다듬는 자리도 보여요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 스스로를 갈고닦는 힘이 있어요.\n\n현재 흐름의 천간 쪽은 나란히 선 닮은 기운이라는 이미지로 읽어 볼게요. 현재 흐름의 지지 쪽에는 거두고 쌓아 가는 테마를 놓아 볼 수 있어요.\n\n오늘은 마음에 남는 장면 하나를 짧게 적어 보세요. 다시 깊고 넓게 흐르는 큰 강의 풍경을 떠올리며, 자기만의 속도로 이 이야기를 천천히 돌아봐도 좋아요.'
+
+======================================================================
+FAIL: test_unknown_groups_and_coverage (test_v02.RevisionTests.test_unknown_groups_and_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v02.py", line 35, in test_unknown_groups_and_coverage
+    self.assertTrue(result['body'].startswith('태어난 시각에 따라 두 가지 결이 있어요'))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.040s
+
+FAILED (failures=4, errors=2)

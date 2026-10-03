@@ -1,0 +1,181 @@
+{
+  "basis": "synthetic_implementation_regression_not_independent_truth",
+  "cases": [
+    {
+      "fixture": "ordinary",
+      "validation": {
+        "passed": true,
+        "character_count": 504,
+        "length_passed": true,
+        "question_count": 0,
+        "saju_terms": [
+          "천간",
+          "지지"
+        ],
+        "term_count": 2,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "portrait": 3,
+          "temperament": 4,
+          "tension": 3,
+          "current_flow": 2,
+          "closing": 2
+        },
+        "structure_passed": true,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "used_card_ids": [
+        "day_master.ren",
+        "element_images.metal.0",
+        "ten_god.pian_yin",
+        "ten_god.zheng_yin",
+        "strength_lee2019.sin_yak",
+        "relations.branch_punishment",
+        "ten_god.bi_jian",
+        "relation_theme_5.wealth"
+      ],
+      "omissions": []
+    },
+    {
+      "fixture": "unknown_classified",
+      "validation": {
+        "passed": false,
+        "character_count": 95,
+        "length_passed": false,
+        "question_count": 0,
+        "saju_terms": [],
+        "term_count": 0,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "temperament": 2
+        },
+        "structure_passed": false,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "used_card_ids": [
+        "strength_lee2019.sin_gang",
+        "uncertainty.birth_time_unknown"
+      ],
+      "omissions": [
+        {
+          "section": "portrait",
+          "reason": "missing_card_or_noncommon_day_season_hour"
+        },
+        {
+          "section": "temperament.year",
+          "reason": "missing_card_or_noncommon_active_visible_ten_god"
+        },
+        {
+          "section": "temperament.month",
+          "reason": "missing_card_or_noncommon_active_visible_ten_god"
+        },
+        {
+          "section": "tension",
+          "reason": "no_common_active_clash_or_punishment_card"
+        },
+        {
+          "section": "current_flow",
+          "reason": "unavailable_abstained_transition_or_noncommon_cycle"
+        },
+        {
+          "section": "closing",
+          "reason": "no_confirmed_opening_image"
+        }
+      ]
+    },
+    {
+      "fixture": "ipchun_before",
+      "validation": {
+        "passed": false,
+        "character_count": 439,
+        "length_passed": false,
+        "question_count": 0,
+        "saju_terms": [],
+        "term_count": 0,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "portrait": 3,
+          "temperament": 4,
+          "tension": 3,
+          "closing": 2
+        },
+        "structure_passed": true,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "used_card_ids": [
+        "day_master.wu",
+        "element_images.water.0",
+        "ten_god.zheng_cai",
+        "element_images.wood.0",
+        "ten_god.zheng_guan",
+        "strength_lee2019.junghwa_sin_gang",
+        "relations.branch_punishment"
+      ],
+      "omissions": [
+        {
+          "section": "current_flow",
+          "reason": "unavailable_abstained_transition_or_noncommon_cycle"
+        }
+      ]
+    },
+    {
+      "fixture": "lunar_1940",
+      "validation": {
+        "passed": false,
+        "character_count": 431,
+        "length_passed": false,
+        "question_count": 0,
+        "saju_terms": [],
+        "term_count": 0,
+        "forbidden_matches": [],
+        "no_hanja": true,
+        "no_parentheses": true,
+        "no_numeric_score": true,
+        "safety_passed": true,
+        "closed_assembly": true,
+        "evidence_pointers_valid": true,
+        "section_sentence_counts": {
+          "portrait": 3,
+          "temperament": 4,
+          "tension": 3,
+          "closing": 2
+        },
+        "structure_passed": true,
+        "limitation": "고정 카드·틀과 선택 근거의 재조립 검사이며 의미적 안전성·개인 성격의 진실성 검증은 아닙니다."
+      },
+      "used_card_ids": [
+        "day_master.xin",
+        "element_images.metal.0",
+        "ten_god.jie_cai",
+        "element_images.earth.0",
+        "ten_god.zheng_yin",
+        "strength_lee2019.sin_yak",
+        "relations.branch_punishment"
+      ],
+      "omissions": [
+        {
+          "section": "current_flow",
+          "reason": "unavailable_abstained_transition_or_noncommon_cycle"
+        }
+      ]
+    }
+  ]
+}

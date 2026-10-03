@@ -1,0 +1,96 @@
+FEEEFFFEEE
+======================================================================
+ERROR: test_checker_additions_independently_reported (test_v04.V04Tests.test_checker_additions_independently_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 58, in test_checker_additions_independently_reported
+    self.assertFalse(validate(p, r)[key])
+                     ~~~~~~~~~~~~~~^^^^^
+KeyError: 'endings_passed'
+
+======================================================================
+ERROR: test_disclaimer_tampering_fails (test_v04.V04Tests.test_disclaimer_tampering_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 64, in test_disclaimer_tampering_fails
+    self.assertFalse(validate(p, r)['disclaimer_passed'])
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'disclaimer_passed'
+
+======================================================================
+ERROR: test_length_removals_order_and_no_padding (test_v04.V04Tests.test_length_removals_order_and_no_padding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 81, in test_length_removals_order_and_no_padding
+    self.assertEqual(r['length_edits'][0]['rule'], 'element_balance.shadow')
+                     ~^^^^^^^^^^^^^^^^
+KeyError: 'length_edits'
+
+======================================================================
+ERROR: test_temperament_card_order (test_v04.V04Tests.test_temperament_card_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 88, in test_temperament_card_order
+    self.assertLess(ids.index('ten_first_v04'), ids.index('ten_second_v04'))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 'ten_first_v04' is not in list
+
+======================================================================
+ERROR: test_unknown_balance_attached_to_matching_intervals (test_v04.V04Tests.test_unknown_balance_attached_to_matching_intervals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 42, in test_unknown_balance_attached_to_matching_intervals
+    variants = [v for g in r['day_candidates'] for v in g['element_variants']]
+                                                        ~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'element_variants'
+
+======================================================================
+ERROR: test_variant_index_uses_known_indices_not_hash_or_random (test_v04.V04Tests.test_variant_index_uses_known_indices_not_hash_or_random)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 73, in test_variant_index_uses_known_indices_not_hash_or_random
+    self.assertTrue(closing['text'].endswith(card['closing_echo'][sum(indices) % 2]))
+                                             ~~~~^^^^^^^^^^^^^^^^
+KeyError: 'closing_echo'
+
+======================================================================
+FAIL: test_card_pin_and_version (test_v04.V04Tests.test_card_pin_and_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 15, in test_card_pin_and_version
+    self.assertEqual(load_cards()['version'], '0.3.0')
+AssertionError: '0.2.0' != '0.3.0'
+- 0.2.0
+?   ^
++ 0.3.0
+?   ^
+
+
+======================================================================
+FAIL: test_minute_labels_approximate_shared_boundary (test_v04.V04Tests.test_minute_labels_approximate_shared_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 36, in test_minute_labels_approximate_shared_boundary
+    self.assertIn('오전 12시부터 오전 12시 44분 무렵 사이에 태어났다면,', r['body'])
+AssertionError: '오전 12시부터 오전 12시 44분 무렵 사이에 태어났다면,' not found in '태어난 시각에 따라 두 가지 결이 있어요.\n\n갈래가 달라도 봄의 풍경은 함께 놓여 있어요.\n\n00:00:00~00:44:15.583228 사이에 태어났다면, 이런 결이에요. 여기에는 구름 없이 쨍한 한낮의 해, 그 풍경이 그려져요. 곁에 있으면 따뜻해지는 사람이에요. 숨기지 않고, 있는 그대로 환하게 비추죠. 기회가 어디 있는지 먼저 알아채는 사람이에요. 좋아하는 걸 꾸준히 만들어내는 사람이에요.\n\n00:44:15.583229~23:59:59 사이에 태어났다면, 이런 결이에요. 여기에는 어두운 방을 은은하게 밝히는 촛불, 그 풍경이 그려져요. 한 사람, 한 가지를 깊이 비추는 사람이에요. 조용하지만 그 따뜻함이 오래 남죠. 성실하게 쌓아 올리는 사람이에요. 말과 재치가 반짝이는 사람이에요.\n\n두 결에 공통으로 남는 기질도 있어요. 스스로를 믿고 앞으로 나아가는 힘이 큰 사람이에요. 쉽게 꺾이지 않죠.'
+
+======================================================================
+FAIL: test_multiple_dominant_largest_and_tie (test_v04.V04Tests.test_multiple_dominant_largest_and_tie)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 23, in test_multiple_dominant_largest_and_tie
+    self.assertEqual(select_element_balance([c], load_cards())[0], expected)
+AssertionError: None != 'dominant_wood'
+
+======================================================================
+FAIL: test_portrait_and_flow_are_card_templates (test_v04.V04Tests.test_portrait_and_flow_are_card_templates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 28, in test_portrait_and_flow_are_card_templates
+    self.assertIn('열매가 단단해지는 가을', p)
+AssertionError: '열매가 단단해지는 가을' not found in '여름 한낮, 깊고 넓게 흐르는 큰 강의 풍경을 떠올려 봐요. 조용해 보여도 깊은 사람이에요. 흐름을 읽고, 어디로 가야 할지 먼저 알아채죠.'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.040s
+
+FAILED (failures=4, errors=6)

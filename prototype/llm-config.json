@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "implementation_status": "disabled_by_user_v06",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5",
+  "key_environment_variable": "ANTHROPIC_API_KEY",
+  "model_documentation": "https://platform.claude.com/docs/en/models/overview",
+  "verified_on": "2026-09-27",
+  "note": "v06 explicitly disables LLM regardless of key presence. No key read, network, transport, retry or judge call."
+}

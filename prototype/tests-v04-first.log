@@ -1,0 +1,22 @@
+...E..F...
+======================================================================
+ERROR: test_length_removals_order_and_no_padding (test_v04.V04Tests.test_length_removals_order_and_no_padding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 81, in test_length_removals_order_and_no_padding
+    self.assertEqual(r['length_edits'][0]['rule'], 'element_balance.shadow')
+                     ~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_portrait_and_flow_are_card_templates (test_v04.V04Tests.test_portrait_and_flow_are_card_templates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v04.py", line 28, in test_portrait_and_flow_are_card_templates
+    self.assertIn('열매가 단단해지는 가을', p)
+AssertionError: '열매가 단단해지는 가을' not found in '볕이 무르익는 여름, 한낮에 태어났네요. 당신은 큰 강물이에요. 조용해 보여도 깊고, 멈춰 있는 것 같아도 늘 어딘가로 흐르고 있죠.'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.060s
+
+FAILED (failures=1, errors=1)

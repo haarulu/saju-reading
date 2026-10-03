@@ -1,0 +1,49 @@
+FFF..F
+======================================================================
+FAIL: test_card_version (test_v03.V03Tests.test_card_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v03.py", line 13, in test_card_version
+    self.assertEqual(load_cards()['version'], '0.2.0')
+AssertionError: '0.1.0' != '0.2.0'
+- 0.1.0
+?   ^
++ 0.2.0
+?   ^
+
+
+======================================================================
+FAIL: test_clear_closing_and_no_connector (test_v03.V03Tests.test_clear_closing_and_no_connector)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v03.py", line 39, in test_clear_closing_and_no_connector
+    self.assertNotIn('그 곁에서는,', result['body'])
+AssertionError: '그 곁에서는,' unexpectedly found in '여름 한낮, 깊고 넓게 흐르는 큰 강의 풍경을 떠올려 봐요. 조용해 보여도 깊은 사람이에요. 흐름을 읽고, 어디로 가야 할지 먼저 알아채죠.\n\n그 물결 곁에 가을 공기의 결을 더하면, 독특한 눈으로 깊이 파고드는 사람이에요. 그 곁에서는, 배우고 이해하는 힘이 큰 사람이에요. 가늘지만 멀리 가는 물길처럼, 혼자 힘으로 밀어붙이기보다 곁의 흐름을 타고 멀리 가는 사람이에요. 섬세하게 받아들이는 힘이 있죠.\n\n한편 서로 날을 세우며 다듬는 자리도 보여요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 스스로를 갈고닦는 힘이 있어요.\n\n지금 지나가는 계절에는 나란히 선 닮은 기운의 결이 놓여 있어요. 그와 나란히 거두고 쌓아 가는 테마도 펼쳐져 있어요.\n\n이 계절의 결을 처음 만난 그 물결 곁에 가만히 놓아 봐요.'
+
+======================================================================
+FAIL: test_element_selection (test_v03.V03Tests.test_element_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v03.py", line 23, in test_element_selection
+    self.assertEqual(selected, ['element_balance.' + expected])
+AssertionError: Lists differ: [] != ['element_balance.dominant_wood']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'element_balance.dominant_wood'
+
+- []
++ ['element_balance.dominant_wood']
+
+======================================================================
+FAIL: test_unknown_uses_card_time_label_not_percentage (test_v03.V03Tests.test_unknown_uses_card_time_label_not_percentage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_v03.py", line 33, in test_unknown_uses_card_time_label_not_percentage
+    self.assertNotIn('%', result['body'])
+AssertionError: '%' unexpectedly found in '태어난 시각에 따라 두 가지 결이 있어요. 아래 비율은 시간 구간의 길이이며, 출생 확률을 뜻하지 않아요.\n\n갈래가 달라도 봄의 풍경은 함께 놓여 있어요.\n\n첫 번째 결은 하루 구간의 약 3.07%에 해당해요. 여기에는 구름 없이 쨍한 한낮의 해, 그 풍경이 그려져요. 곁에 있으면 따뜻해지는 사람이에요. 숨기지 않고, 있는 그대로 환하게 비추죠. 기회가 어디 있는지 먼저 알아채는 사람이에요. 좋아하는 걸 꾸준히 만들어내는 사람이에요.\n\n두 번째 결은 하루 구간의 약 96.93%에 해당해요. 여기에는 어두운 방을 은은하게 밝히는 촛불, 그 풍경이 그려져요. 한 사람, 한 가지를 깊이 비추는 사람이에요. 조용하지만 그 따뜻함이 오래 남죠. 성실하게 쌓아 올리는 사람이에요. 말과 재치가 반짝이는 사람이에요.\n\n두 결에 공통으로 남는 기질도 있어요. 스스로를 믿고 앞으로 나아가는 힘이 큰 사람이에요. 쉽게 꺾이지 않죠.'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.121s
+
+FAILED (failures=4)

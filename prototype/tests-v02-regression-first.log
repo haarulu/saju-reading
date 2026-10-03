@@ -1,0 +1,40 @@
+.....F...........F..F........
+======================================================================
+FAIL: test_golden_quality_baseline_includes_known_shortfalls (test_reading.ReadingTests.test_golden_quality_baseline_includes_known_shortfalls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 190, in test_golden_quality_baseline_includes_known_shortfalls
+    self.assertEqual((report['character_count'], report['passed']), baseline)
+AssertionError: Tuples differ: (401, True) != (504, True)
+
+First differing element 0:
+401
+504
+
+- (401, True)
+?   --
+
++ (504, True)
+?  ++
+
+
+======================================================================
+FAIL: test_term_occurrences_and_fullwidth_parentheses (test_reading.ReadingTests.test_term_occurrences_and_fullwidth_parentheses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 178, in test_term_occurrences_and_fullwidth_parentheses
+    self.assertGreater(report['term_count'], 2)
+AssertionError: 2 not greater than 2
+
+======================================================================
+FAIL: test_unknown_day_is_not_arbitrarily_fixed (test_reading.ReadingTests.test_unknown_day_is_not_arbitrarily_fixed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\reading-prototype\test_reading.py", line 72, in test_unknown_day_is_not_arbitrarily_fixed
+    self.assertFalse(any(x.startswith('day_master.') for x in result['used_card_ids']))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.128s
+
+FAILED (failures=3)

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "checked_files": 52,
+  "historical_entries": 35,
+  "current_checkpoint_only_entries": 16,
+  "static_local_python_files": 31,
+  "errors": [],
+  "meaning": "bounded_byte_identity_not_source_re_review_or_complete_environment_reproducibility",
+  "automatically_enforced_by_v1_v6": false
+}
