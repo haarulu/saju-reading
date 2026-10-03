@@ -1,0 +1,223 @@
+test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) ... 
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ordinary', topic='love') ... ERROR
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ordinary', topic='money') ... ERROR
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ordinary', topic='work') ... ERROR
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='unknown_classified', topic='love') ... ERROR
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='unknown_classified', topic='money') ... ERROR
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='unknown_classified', topic='work') ... ERROR
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ipchun_before', topic='love') ... ERROR
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ipchun_before', topic='money') ... ERROR
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ipchun_before', topic='work') ... ERROR
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='lunar_1940', topic='love') ... ERROR
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='lunar_1940', topic='money') ... ERROR
+  test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='lunar_1940', topic='work') ... ERROR
+test_approved_hash_and_version (test_v13_life.V13LifeTests.test_approved_hash_and_version) ... FAIL
+test_updated_wording_keeps_context_specific_meaning (test_v13_life.V13LifeTests.test_updated_wording_keeps_context_specific_meaning) ... ERROR
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ordinary', topic='love')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ordinary', topic='money')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ordinary', topic='work')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='unknown_classified', topic='love')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='unknown_classified', topic='money')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='unknown_classified', topic='work')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ipchun_before', topic='love')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ipchun_before', topic='money')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='ipchun_before', topic='work')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='lunar_1940', topic='love')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='lunar_1940', topic='money')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) (fixture='lunar_1940', topic='work')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 25, in test_all_twelve_life_sections_pass
+    r=assemble_life(fixtures()[key],topic)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_updated_wording_keeps_context_specific_meaning (test_v13_life.V13LifeTests.test_updated_wording_keeps_context_specific_meaning)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 13, in test_updated_wording_keeps_context_specific_meaning
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+FAIL: test_approved_hash_and_version (test_v13_life.V13LifeTests.test_approved_hash_and_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_life.py", line 9, in test_approved_hash_and_version
+    self.assertEqual(LIFE_HASH,'abf14d1d0166a0f27783844cac7f6138261284b496f07e1b593f802b61bac747')
+AssertionError: '46bab3c8b5203cc73ad076154b3e066380e7b51d7253e1f7696ed7e2e6a1ad2f' != 'abf14d1d0166a0f27783844cac7f6138261284b496f07e1b593f802b61bac747'
+- 46bab3c8b5203cc73ad076154b3e066380e7b51d7253e1f7696ed7e2e6a1ad2f
++ abf14d1d0166a0f27783844cac7f6138261284b496f07e1b593f802b61bac747
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.179s
+
+FAILED (failures=1, errors=13)

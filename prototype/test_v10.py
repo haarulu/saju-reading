@@ -15,7 +15,7 @@ class LifeTests(unittest.TestCase):
         self.p = copy.deepcopy(fixtures()['ordinary'])
 
     def test_hash_pin(self):
-        self.assertEqual(load_life_cards()['version'], '0.1.1')
+        self.assertEqual(load_life_cards()['version'], '0.1.3')
         with patch('life_topics.LIFE_HASH', 'wrong'), self.assertRaises(ValueError): load_life_cards()
 
     def test_wealth_four_patterns(self):
@@ -110,7 +110,7 @@ class LifeTests(unittest.TestCase):
         self.assertFalse(any(f['card_id'].startswith('love.day_branch') for f in r['fragments']))
 
     def test_saved_twelve_outputs(self):
-        saved=json.loads(Path(__file__).with_name('goldens-v12-life.json').read_text(encoding='utf-8'))['cases']
+        saved=json.loads(Path(__file__).with_name('goldens-v13-life.json').read_text(encoding='utf-8'))['cases']
         self.assertEqual(len(saved),12)
         for c in saved:
             self.assertEqual(c,dict(fixture=c['fixture'],**assemble_life(fixtures()[c['fixture']],c['topic'])))

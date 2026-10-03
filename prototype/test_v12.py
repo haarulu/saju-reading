@@ -1,4 +1,4 @@
-"""Approved v0.1.1 wording selection, with synthetic inputs only."""
+"""Retained v0.1.1 selection regressions on the current approved cards."""
 import copy
 import unittest
 from unittest.mock import patch
@@ -6,7 +6,7 @@ from test_reading import fixtures
 from life_topics import assemble_life, load_life_cards, card_value, candidate_rows
 from reading import variant
 
-PIN='46bab3c8b5203cc73ad076154b3e066380e7b51d7253e1f7696ed7e2e6a1ad2f'
+PIN='abf14d1d0166a0f27783844cac7f6138261284b496f07e1b593f802b61bac747'
 
 
 class V12Tests(unittest.TestCase):
