@@ -1,0 +1,25 @@
+test_four_real_engine_runs_with_all_three_topics (test_v08.V08EngineTests.test_four_real_engine_runs_with_all_three_topics) ... skipped 'Set SAJU_ENGINE_PATH for topic integration'
+test_all_cards_both_openings_are_safe (test_v08.V08Tests.test_all_cards_both_openings_are_safe) ... ok
+test_cards_only_and_deterministic (test_v08.V08Tests.test_cards_only_and_deterministic) ... ok
+test_checks_reject_forbidden_terms_questions_endings_and_length (test_v08.V08Tests.test_checks_reject_forbidden_terms_questions_endings_and_length) ... ok
+test_cli_topics_never_forwarded_to_engine (test_v08.V08Tests.test_cli_topics_never_forwarded_to_engine) ... ok
+test_day_stem_mismatch_abstains (test_v08.V08Tests.test_day_stem_mismatch_abstains) ... ok
+test_declarative_nayo_is_not_a_question (test_v08.V08Tests.test_declarative_nayo_is_not_a_question) ... ok
+test_excluded_branches_visible_majority_no_day_stem_count (test_v08.V08Tests.test_excluded_branches_visible_majority_no_day_stem_count) ... ok
+test_failed_topic_keeps_base_reading (test_v08.V08Tests.test_failed_topic_keeps_base_reading) ... ok
+test_hash_gate (test_v08.V08Tests.test_hash_gate) ... ok
+test_hidden_stems_never_inferred_as_principal (test_v08.V08Tests.test_hidden_stems_never_inferred_as_principal) ... ok
+test_known_time_disagreement_does_not_drop_hour (test_v08.V08Tests.test_known_time_disagreement_does_not_drop_hour) ... ok
+test_missing_or_unapproved_ten_god_abstains (test_v08.V08Tests.test_missing_or_unapproved_ten_god_abstains) ... ok
+test_parent_and_missing_data_abstain (test_v08.V08Tests.test_parent_and_missing_data_abstain) ... ok
+test_selection_does_not_mutate_engine_output (test_v08.V08Tests.test_selection_does_not_mutate_engine_output) ... ok
+test_tie_uses_pinned_family_order_without_month_principal (test_v08.V08Tests.test_tie_uses_pinned_family_order_without_month_principal) ... ok
+test_twelve_saved_goldens_match (test_v08.V08Tests.test_twelve_saved_goldens_match) ... ok
+test_unknown_retry_excludes_hour (test_v08.V08Tests.test_unknown_retry_excludes_hour) ... ok
+test_unknown_same_winner_retains_hour (test_v08.V08Tests.test_unknown_same_winner_retains_hour) ... ok
+test_unknown_still_disagrees_abstains (test_v08.V08Tests.test_unknown_still_disagrees_abstains) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.079s
+
+OK (skipped=1)

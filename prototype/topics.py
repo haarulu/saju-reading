@@ -3,10 +3,10 @@ import hashlib
 import json
 import re
 
-from reading import MATERIALS, STEMS, FORBIDDEN, TERMS, active_ten, check_endings, variant
+from reading import MATERIALS, FORBIDDEN, TERMS, check_endings, variant
+from main_qi import BASIS, FAMILY_ORDER, count_candidate, winner
 
 TOPIC_HASH = '64f1968f7d5787f6a407959c8fa1a5de2c332feeb1e369453975e6fcda7bc176'
-FAMILY_ORDER = ('peer', 'output', 'wealth', 'power', 'resource')
 
 
 def load_topic_cards():
@@ -17,12 +17,9 @@ def load_topic_cards():
 
 
 def select_family(payload, cards):
-    # Current calculate_mvp facts expose visible ten_god and hidden_stems, but
-    # no principal-qi marker/ten-god field. Never infer it from array position,
-    # element counts or a newly invented branch table. Use the approved fallback.
-    result = dict(status='abstain', family=None, basis='stems_only', hour_excluded=False,
+    result = dict(status='abstain', family=None, basis=BASIS, hour_excluded=False,
                   candidate_counts=[], evidence_refs=['/calculation/status'], reasons=[],
-                  caveats=['branch_principal_ten_god_not_exposed', 'month_principal_ten_god_not_exposed',
+                  caveats=['user_approved_main_table_full_primary_source_unverified',
                            'counts_are_not_strength_or_useful_god'])
     calc = payload.get('calculation') or {}
     candidates = (calc.get('data') or {}).get('candidates') or []
@@ -31,40 +28,30 @@ def select_family(payload, cards):
         return result
     unknown = any('출생 시각 미상' in c for c in (payload.get('strength') or {}).get('caveats', []))
 
-    def count(positions):
+    def count(exclude_hour):
         rows, refs = [], ['/calculation/status']
         for i, candidate in enumerate(candidates):
-            day = candidate.get('pillars', {}).get('day', {}).get('stem_index0')
-            if type(day) is not int or not 0 <= day < len(STEMS):
+            row = count_candidate(candidate, cards['selection']['family_of_ten_god'], exclude_hour)
+            if row is None:
                 return None, refs
-            counts = dict.fromkeys(FAMILY_ORDER, 0)
-            refs.append(f'/calculation/data/candidates/{i}/pillars/day/stem_index0')
-            for position in positions:
-                ten = candidate.get('facts', {}).get(position, {}).get('ten_god')
-                if not active_ten(ten) or ten.get('day_stem_id') != STEMS[day]:
-                    return None, refs
-                family = cards['selection']['family_of_ten_god'].get(ten['ten_god_id'])
-                if family not in counts:
-                    return None, refs
-                counts[family] += 1
-                refs.append(f'/calculation/data/candidates/{i}/facts/{position}/ten_god')
-            rows.append(counts)
+            refs += [f'/calculation/data/candidates/{i}/' + p for p in row['evidence_paths']]
+            rows.append(row)
         return rows, refs
 
     def winners(rows):
-        # Month principal-qi tiebreak is unavailable in this engine's schema.
-        return [max(FAMILY_ORDER, key=lambda key: row[key]) for row in rows]
+        return [winner(row) for row in rows]
 
-    rows, refs = count(('year', 'month', 'hour'))
+    rows, refs = count(False)
     if rows is None:
         result['reasons'] = ['missing_or_unapproved_visible_ten_god']
         return result
     chosen = winners(rows)
     if len(set(chosen)) > 1 and unknown:
         result['hour_excluded'] = True
-        rows, refs = count(('year', 'month'))
+        rows, refs = count(True)
         chosen = winners(rows)
-    result.update(candidate_counts=rows, candidate_families=chosen, evidence_refs=refs)
+    result.update(candidate_counts=[r['families'] for r in rows], count_details=rows,
+                  candidate_families=chosen, evidence_refs=refs)
     if len(set(chosen)) != 1:
         result['reasons'] = ['candidate_families_disagree']
         return result

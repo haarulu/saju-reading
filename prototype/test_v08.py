@@ -30,6 +30,9 @@ class V08Tests(unittest.TestCase):
         for number, row in enumerate(groups):
             c = copy.deepcopy(source)
             c['candidate_id'] = 'synthetic-' + str(number)
+            # Partial fixtures exercise the approved exclusion path, not inferred main qi.
+            for facts in c['facts'].values():
+                facts['hidden_stems'] = []
             for position, family in zip(('year', 'month', 'hour'), row):
                 c['facts'][position]['ten_god']['ten_god_id'] = ten_ids[family]
             p['calculation']['data']['candidates'].append(c)
@@ -42,12 +45,13 @@ class V08Tests(unittest.TestCase):
         with patch('topics.TOPIC_HASH', 'wrong'), self.assertRaises(ValueError):
             load_topic_cards()
 
-    def test_stems_only_majority_no_day_count(self):
+    def test_excluded_branches_visible_majority_no_day_stem_count(self):
         r = select_family(self.chart([('wealth', 'wealth', 'peer')]), self.cards)
         self.assertEqual(r['family'], 'wealth')
-        self.assertEqual(r['basis'], 'stems_only')
+        self.assertEqual(r['basis'], 'stems_and_branch_main')
+        self.assertFalse(r['count_details'][0]['complete'])
         self.assertEqual(r['candidate_counts'][0], dict(peer=1, output=0, wealth=2, power=0, resource=0))
-        self.assertTrue(all('/facts/day/' not in v for v in r['evidence_refs']))
+        self.assertTrue(all(not v.endswith('/facts/day/ten_god') for v in r['evidence_refs']))
 
     def test_hidden_stems_never_inferred_as_principal(self):
         p = self.chart([('peer', 'wealth', 'power')])
@@ -59,7 +63,7 @@ class V08Tests(unittest.TestCase):
     def test_tie_uses_pinned_family_order_without_month_principal(self):
         r = select_family(self.chart([('wealth', 'output', 'resource')]), self.cards)
         self.assertEqual(r['family'], 'output')
-        self.assertIn('month_principal_ten_god_not_exposed', r['caveats'])
+        self.assertIsNone(r['count_details'][0]['main_families']['month'])
 
     def test_unknown_retry_excludes_hour(self):
         p = self.chart([('wealth', 'power', 'wealth'), ('wealth', 'power', 'power')], True)
@@ -139,7 +143,7 @@ class V08Tests(unittest.TestCase):
         self.assertTrue(check_topic(body)['questions_passed'])
 
     def test_twelve_saved_goldens_match(self):
-        saved = json.loads(Path(__file__).with_name('goldens-v08-topics.json').read_text(encoding='utf-8'))['cases']
+        saved = json.loads(Path(__file__).with_name('goldens-v09-topics.json').read_text(encoding='utf-8'))['cases']
         self.assertEqual(len(saved), 12)
         self.assertEqual(len({(c['fixture'], c['topic']) for c in saved}), 12)
         for c in saved:
@@ -184,7 +188,7 @@ class V08EngineTests(unittest.TestCase):
             for case in json.loads((folder / 'fixtures' / filename).read_text(encoding='utf-8'))['cases']:
                 requests[case['id']] = case['input']
         base = json.loads((folder / 'goldens-v07.json').read_text(encoding='utf-8'))['cases']
-        saved = json.loads((folder / 'goldens-v08-topics.json').read_text(encoding='utf-8'))['cases']
+        saved = json.loads((folder / 'goldens-v09-topics.json').read_text(encoding='utf-8'))['cases']
         for case in base:
             key = case['fixture']
             with self.subTest(fixture=key):
