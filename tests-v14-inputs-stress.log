@@ -1,0 +1,15 @@
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.235s
+
+OK

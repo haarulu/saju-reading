@@ -3,13 +3,17 @@ import sys
 sys.dont_write_bytecode = True
 
 import contextlib
-from datetime import date
+from datetime import date, time as birth_time
 import html
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import secrets
+import socket
+import time
+import math
 
 import run_reading as cli
 from reading import active_ten, LEE_METHOD, load_cards
@@ -22,6 +26,22 @@ CITIES=dict(zip(('서울','인천','수원','춘천','강릉','원주','대전',
                  '대구','포항','울산','부산','창원','제주'),
                 (126.98,126.71,127.03,127.73,128.88,127.95,127.38,127.29,127.15,127.49,127.15,126.85,
                  128.60,129.37,129.31,129.08,128.68,126.53)))
+FIELD_ERRORS={
+    'date':'생년월일을 숫자 여덟 자리 또는 YYYY-MM-DD로 입력하고, 선택한 달력에 맞는 날짜인지 확인해 주세요.',
+    'time':'태어난 시각을 시·분으로 입력하거나 시각 모름을 선택해 주세요.',
+    'calendar':'양력 또는 음력을 선택해 주세요.',
+    'leap':'음력의 평달·윤달·모름 중 하나를 선택해 주세요.',
+    'gender':'성별을 선택해 주세요.',
+    'city':'출생지를 선택해 주세요.',
+    'longitude':'경도를 -180부터 180 사이의 숫자로 입력해 주세요.',
+    'reference_date':'기준일을 실제로 존재하는 날짜로 입력해 주세요.',
+}
+
+
+class FormError(cli.InputError):
+    def __init__(self,field):
+        self.field=field
+        super().__init__(FIELD_ERRORS[field])
 
 
 def input_argv(form):
@@ -29,21 +49,47 @@ def input_argv(form):
     if not isinstance(form,dict) or set(form)!=fields:
         raise cli.InputError('입력 항목을 확인해 주세요.')
     for key,value in form.items():
-        if key in ('unknown_time','leap'):
+        if key=='leap':
+            if type(value) is not bool and value not in ('ordinary','leap','unknown'):
+                raise FormError('leap')
+        elif key=='unknown_time':
             if type(value) is not bool: raise cli.InputError('선택 항목을 확인해 주세요.')
         elif not isinstance(value,str) or len(value)>40:
             raise cli.InputError('입력 형식을 확인해 주세요.')
     if form['city']!='custom' and form['city'] not in CITIES:
-        raise cli.InputError('출생지를 선택해 주세요.')
+        raise FormError('city')
+    if form['calendar'] not in ('solar','lunar'): raise FormError('calendar')
+    if form['gender'] not in ('female','male'): raise FormError('gender')
+    birth=form['date'].strip()
+    if re.fullmatch(r'[0-9]{8}',birth): birth=birth[:4]+'-'+birth[4:6]+'-'+birth[6:]
+    try:
+        if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}',birth): raise ValueError()
+        if form['calendar']=='solar': date.fromisoformat(birth)
+        else:
+            year,month,day=map(int,birth.split('-'))
+            if not (1<=year<=9999 and 1<=month<=12 and 1<=day<=30): raise ValueError()
+    except ValueError: raise FormError('date') from None
     longitude=form['longitude'] if form['city']=='custom' else str(CITIES[form['city']])
+    try:
+        value=float(longitude)
+        if not math.isfinite(value) or not -180<=value<=180: raise ValueError()
+    except ValueError: raise FormError('longitude') from None
     reference=form['reference_date'] or cli.today_korea()
-    date.fromisoformat(reference)
-    args=['--date',form['date'],'--calendar',form['calendar'],'--gender',form['gender'],
+    try: date.fromisoformat(reference)
+    except ValueError: raise FormError('reference_date') from None
+    args=['--date',birth,'--calendar',form['calendar'],'--gender',form['gender'],
           '--place',longitude,'--reference-date',reference]
     if not form['unknown_time']:
-        if not form['time']: raise cli.InputError('시각을 입력하거나 모름을 선택해 주세요.')
+        try:
+            if not re.fullmatch(r'[0-9]{2}:[0-9]{2}(:[0-9]{2})?',form['time']): raise ValueError()
+            birth_time.fromisoformat(form['time'])
+        except ValueError: raise FormError('time') from None
         args+=['--time',form['time']]
-    if form['leap']: args+=['--leap']
+    # Legacy boolean false remains unknown. The new UI sends explicit three-state values.
+    if form['leap'] is True or form['leap']=='leap': args+=['--leap']
+    if form['leap']=='ordinary': args+=['--ordinary-month']
+    if form['calendar']=='solar' and (form['leap'] is True or form['leap'] in ('ordinary','leap')):
+        raise FormError('leap')
     cli.parse_request(args)  # The same server-side input checks as the CLI.
     return args
 
@@ -113,6 +159,23 @@ def build_response(form,calculate=None):
 
 class LocalServer(HTTPServer):
     # Deliberately serial: engine diagnostics redirect process stdout/stderr.
+    def shutdown_request(self,request):
+        # E-001: deliver the response before discarding late POST bytes. Bounded
+        # disposal only: no parsing, logging, persistence or unbounded waits.
+        try:
+            request.shutdown(socket.SHUT_WR)
+            deadline=time.monotonic()+0.25
+            remaining=65536
+            while remaining:
+                timeout=deadline-time.monotonic()
+                if timeout<=0: break
+                request.settimeout(timeout)
+                chunk=request.recv(min(4096,remaining))
+                if not chunk: break
+                remaining-=len(chunk)
+        except OSError: pass
+        finally: request.close()
+
     def handle_error(self,request,client_address):
         pass  # Never print tracebacks or request contents.
 
@@ -144,7 +207,10 @@ class Handler(BaseHTTPRequestHandler):
         self.close_connection=True
 
     def send_error(self,code,message=None,explain=None):
-        self.reply(code,json.dumps(dict(error='요청을 처리하지 못했어요. 입력을 확인하고 다시 시도해 주세요.'),ensure_ascii=False).encode())
+        messages={400:'입력 형식을 확인해 주세요.',403:'화면 연결 정보가 만료되었거나 요청이 허용되지 않았어요. 화면을 새로 열어 주세요.',
+                  413:'입력 크기가 허용 범위를 넘었어요.',415:'지원하지 않는 요청 형식이에요.',
+                  500:'로컬 계산 중 오류가 났어요. 다시 시도해 주세요.'}
+        self.reply(code,json.dumps(dict(error=messages.get(code,'요청한 화면을 찾거나 처리할 수 없어요.')),ensure_ascii=False).encode())
 
     def valid_host(self):
         return self.headers.get_all('Host')==[self.server.authority]
@@ -177,6 +243,8 @@ class Handler(BaseHTTPRequestHandler):
                 response=self.server.renderer(form)
                 body=json.dumps(response,ensure_ascii=False).encode()
             self.reply(200,body)
+        except FormError as error:
+            self.reply(400,json.dumps(dict(error=FIELD_ERRORS[error.field],field=error.field),ensure_ascii=False).encode())
         except (cli.InputError,ValueError,TypeError):
             self.send_error(400)
         except Exception:

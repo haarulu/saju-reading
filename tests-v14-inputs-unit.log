@@ -1,0 +1,25 @@
+test_drain_byte_and_total_time_limits (test_v14_inputs.CloseTests.test_drain_byte_and_total_time_limits) ... ok
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+test_timeout_reset_and_failed_shutdown_close (test_v14_inputs.CloseTests.test_timeout_reset_and_failed_shutdown_close) ... ok
+test_write_half_close_before_bounded_drain (test_v14_inputs.CloseTests.test_write_half_close_before_bounded_drain) ... ok
+test_cli_ordinary_month_does_not_change_omitted_default (test_v14_inputs.InputTests.test_cli_ordinary_month_does_not_change_omitted_default) ... ok
+test_compact_date_matches_dashed_without_mutating_input (test_v14_inputs.InputTests.test_compact_date_matches_dashed_without_mutating_input) ... ok
+test_explicit_lunar_states (test_v14_inputs.InputTests.test_explicit_lunar_states) ... ok
+test_field_errors_are_fixed_and_private (test_v14_inputs.InputTests.test_field_errors_are_fixed_and_private) ... ok
+test_minute_input_and_markup (test_v14_inputs.InputTests.test_minute_input_and_markup) ... ok
+test_four_golden_inputs_http_equal_cli (test_v14_web.WebEngineTests.test_four_golden_inputs_http_equal_cli) ... skipped 'Set SAJU_ENGINE_PATH for HTTP/CLI integration'
+test_abstained_drafts_are_not_returned (test_v14_web.WebTests.test_abstained_drafts_are_not_returned) ... ok
+test_bad_inputs_are_rejected_without_echo (test_v14_web.WebTests.test_bad_inputs_are_rejected_without_echo) ... ok
+test_body_and_heading_match_cli_without_real_engine (test_v14_web.WebTests.test_body_and_heading_match_cli_without_real_engine) ... ok
+test_cities_unknown_time_and_lunar_follow_cli (test_v14_web.WebTests.test_cities_unknown_time_and_lunar_follow_cli) ... ok
+test_cross_origin_host_and_missing_token_rejected (test_v14_web.WebTests.test_cross_origin_host_and_missing_token_rejected) ... ok
+test_loopback_cache_headers_and_no_query_input (test_v14_web.WebTests.test_loopback_cache_headers_and_no_query_input) ... ok
+test_no_input_or_errors_in_logs_or_response (test_v14_web.WebTests.test_no_input_or_errors_in_logs_or_response) ... ok
+test_oversized_and_malformed_json_do_not_reach_renderer (test_v14_web.WebTests.test_oversized_and_malformed_json_do_not_reach_renderer) ... ok
+test_summary_does_not_turn_ambiguous_counts_or_luck_into_one_choice (test_v14_web.WebTests.test_summary_does_not_turn_ambiguous_counts_or_luck_into_one_choice) ... ok
+test_summary_uses_only_common_active_engine_facts (test_v14_web.WebTests.test_summary_uses_only_common_active_engine_facts) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.373s
+
+OK (skipped=1)

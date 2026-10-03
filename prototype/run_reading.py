@@ -45,8 +45,11 @@ def parse_request(argv=None, *, include_topics=False, include_flows=False):
     parser.add_argument('--date', required=True, help='YYYY-MM-DD, selected calendar')
     parser.add_argument('--time', help='HH:MM or HH:MM:SS; omit when unknown')
     parser.add_argument('--calendar', choices=('solar', 'lunar'), default='solar')
-    parser.add_argument('--leap', action='store_true', default=None,
+    lunar_month = parser.add_mutually_exclusive_group()
+    lunar_month.add_argument('--leap', action='store_true', default=None,
                         help='Lunar leap month; omitted means unknown, not forced ordinary month')
+    lunar_month.add_argument('--ordinary-month', dest='leap', action='store_false', default=None,
+                             help='Explicit ordinary lunar month; omitted remains unknown')
     parser.add_argument('--gender', choices=('male', 'female'), required=True,
                         help='Traditional luck direction only')
     parser.add_argument('--place', required=True,
@@ -64,7 +67,7 @@ def parse_request(argv=None, *, include_topics=False, include_flows=False):
         raise InputError('음력 날짜 형식이 올바르지 않습니다.')
     if args.calendar == 'solar':
         date.fromisoformat(args.date)
-        if args.leap:
+        if args.leap is not None:
             raise InputError('--leap은 음력 입력에만 사용할 수 있습니다.')
     if args.time is not None:
         if not re.fullmatch(r'[0-9]{2}:[0-9]{2}(:[0-9]{2})?', args.time):

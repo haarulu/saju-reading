@@ -102,6 +102,10 @@ in the repository. The bundled fixtures are synthetic regression inputs only.
 `..\..\portable-runtime\python.exe -B -s -X utf8 prototype/local_web.py`
 접속: http://127.0.0.1:8765/ · 종료: Ctrl+C · 입력과 결과를 저장하지 않습니다.
 
+입력 보완: 생년월일은 `YYYYMMDD` 또는 `YYYY-MM-DD`, 시각은 시·분만 입력합니다.
+음력은 평달·윤달·모름을 명시적으로 선택합니다. CLI의 `--ordinary-month`는 평달,
+`--leap`은 윤달이며, 둘 다 생략하면 기존처럼 모름입니다. 서버를 다시 켠 뒤에는 화면을 새로 열어 주세요.
+
 ## Layout and history
 
 - `cards/`: original draft card versions and source contract/voice guide; v0.3 file
