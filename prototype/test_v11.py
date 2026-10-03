@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 from test_reading import fixtures
-from lack_topics import assemble_lack, load_lack_cards, choose, check_lack, element_counts
+from lack_topics import assemble_lack, load_lack_cards, choose, check_lack, element_counts, render_symbol
 
 
 class LackTests(unittest.TestCase):
@@ -27,6 +27,7 @@ class LackTests(unittest.TestCase):
         self.assertIn('상대적으로 적은 기운을 한 번 더',r['draft_body'])
         self.assertNotIn('비어 있는 기운을 잊지',r['draft_body'])
         self.assertNotIn('은(는)',r['draft_body'])
+        self.assertIn('환절기와 짝을 이뤄요.',r['draft_body'])
 
     def test_missing_two_only_one_symbol(self):
         self.p['calculation']['data']['candidates'][0]['element_counts']=dict(wood=0,fire=0,earth=2,metal=3,water=3)
@@ -34,6 +35,18 @@ class LackTests(unittest.TestCase):
         self.assertEqual(r['draft_body'].count('전통에서'),1)
         self.assertIn('전통에서 나무는',r['draft_body'])
         self.assertIn('비어 있는 기운을 잊지',r['draft_body'])
+
+    def test_all_symbol_particles_in_both_templates(self):
+        expected=dict(wood='나무는 초록, 동쪽, 봄과',fire='불은 붉은색, 남쪽, 여름과',
+                      earth='흙은 황토색, 가운데, 환절기와',metal='쇠는 흰색, 서쪽, 가을과',
+                      water='물은 남색, 북쪽, 겨울과')
+        for key,phrase in expected.items():
+            for missing in (True,False):
+                with self.subTest(element=key,missing=missing):
+                    cards=load_lack_cards()['symbol']
+                    template=cards['template_missing' if missing else 'template_none_missing']
+                    text=render_symbol(template,cards['map'][key],key)
+                    self.assertIn('전통에서 '+phrase+' 짝을 이뤄요.',text)
 
     def test_invalid_element_counts_omitted(self):
         self.p['calculation']['data']['candidates'][0]['element_counts']['wood']=-1

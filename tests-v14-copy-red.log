@@ -1,0 +1,76 @@
+test_abstained_parent_no_text (test_v11.LackTests.test_abstained_parent_no_text) ... ok
+test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) ... 
+  test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='wood', missing=False) ... FAIL
+  test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='fire', missing=False) ... FAIL
+  test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='earth', missing=True) ... FAIL
+  test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='earth', missing=False) ... FAIL
+  test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='metal', missing=False) ... FAIL
+  test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='water', missing=False) ... FAIL
+test_checker_boundaries_and_prohibited_effect (test_v11.LackTests.test_checker_boundaries_and_prohibited_effect) ... ok
+test_deterministic_nonmutating_closed_body (test_v11.LackTests.test_deterministic_nonmutating_closed_body) ... ok
+test_family_fallback_golden_and_all_facts_consistent (test_v11.LackTests.test_family_fallback_golden_and_all_facts_consistent) ... ok
+test_invalid_element_counts_omitted (test_v11.LackTests.test_invalid_element_counts_omitted) ... ok
+test_known_ambiguity_never_removes_hour (test_v11.LackTests.test_known_ambiguity_never_removes_hour) ... ok
+test_missing_main_omits_family (test_v11.LackTests.test_missing_main_omits_family) ... ok
+test_missing_two_only_one_symbol (test_v11.LackTests.test_missing_two_only_one_symbol) ... ok
+test_no_missing_uses_correct_symbol (test_v11.LackTests.test_no_missing_uses_correct_symbol) ... ok
+test_pin_and_version (test_v11.LackTests.test_pin_and_version) ... ok
+test_priority_zero_and_minimum (test_v11.LackTests.test_priority_zero_and_minimum) ... ok
+test_saved_four_and_valid_pointers (test_v11.LackTests.test_saved_four_and_valid_pointers) ... ok
+test_stems_only_omits_family (test_v11.LackTests.test_stems_only_omits_family) ... ok
+test_too_short_omits_topic_without_padding (test_v11.LackTests.test_too_short_omits_topic_without_padding) ... ok
+test_unknown_element_retry_six_counts (test_v11.LackTests.test_unknown_element_retry_six_counts) ... ok
+test_unknown_still_different_omits_element_and_symbol (test_v11.LackTests.test_unknown_still_different_omits_element_and_symbol) ... ok
+
+======================================================================
+FAIL: test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='wood', missing=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v11.py", line 55, in test_all_symbol_particles_in_both_templates
+    self.assertIn('전통에서 '+phrase+' 짝을 이뤄요.',r['draft_body'])
+AssertionError: '전통에서 나무는 초록, 동쪽, 봄과 짝을 이뤄요.' not found in '나를 앞세우는 기운이 적어요. 남에게 먼저 맞추다 보니, 정작 내 몫을 챙기는 걸 잊을 때가 있죠. 하루에 한 번, 내가 원하는 것부터 한 줄 적어 보세요.'
+
+======================================================================
+FAIL: test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='fire', missing=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v11.py", line 55, in test_all_symbol_particles_in_both_templates
+    self.assertIn('전통에서 '+phrase+' 짝을 이뤄요.',r['draft_body'])
+AssertionError: '전통에서 불은 붉은색, 남쪽, 여름과 짝을 이뤄요.' not found in '나를 앞세우는 기운이 적어요. 남에게 먼저 맞추다 보니, 정작 내 몫을 챙기는 걸 잊을 때가 있죠. 하루에 한 번, 내가 원하는 것부터 한 줄 적어 보세요.'
+
+======================================================================
+FAIL: test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='earth', missing=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v11.py", line 55, in test_all_symbol_particles_in_both_templates
+    self.assertIn('전통에서 '+phrase+' 짝을 이뤄요.',r['draft_body'])
+AssertionError: '전통에서 흙은 황토색, 가운데, 환절기와 짝을 이뤄요.' not found in '머물고 버티는 기운, 흙이 비어 있어요. 관심이 이곳저곳으로 옮겨 다니고, 한자리에 오래 있으면 답답해지기도 하죠. 하루 중 같은 때에 같은 일을 하나 정해 두면 마음이 내려앉아요. 나를 앞세우는 기운이 적어요. 남에게 먼저 맞추다 보니, 정작 내 몫을 챙기는 걸 잊을 때가 있죠. 하루에 한 번, 내가 원하는 것부터 한 줄 적어 보세요. 전통에서 흙은 황토색, 가운데, 환절기과 짝을 이뤄요. 그 색을 곁에 두는 건 운을 바꾸는 장치라기보다, 비어 있는 기운을 잊지 않게 해 주는 작은 표시예요.'
+
+======================================================================
+FAIL: test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='earth', missing=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v11.py", line 55, in test_all_symbol_particles_in_both_templates
+    self.assertIn('전통에서 '+phrase+' 짝을 이뤄요.',r['draft_body'])
+AssertionError: '전통에서 흙은 황토색, 가운데, 환절기와 짝을 이뤄요.' not found in '나를 앞세우는 기운이 적어요. 남에게 먼저 맞추다 보니, 정작 내 몫을 챙기는 걸 잊을 때가 있죠. 하루에 한 번, 내가 원하는 것부터 한 줄 적어 보세요.'
+
+======================================================================
+FAIL: test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='metal', missing=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v11.py", line 55, in test_all_symbol_particles_in_both_templates
+    self.assertIn('전통에서 '+phrase+' 짝을 이뤄요.',r['draft_body'])
+AssertionError: '전통에서 쇠는 흰색, 서쪽, 가을과 짝을 이뤄요.' not found in '나를 앞세우는 기운이 적어요. 남에게 먼저 맞추다 보니, 정작 내 몫을 챙기는 걸 잊을 때가 있죠. 하루에 한 번, 내가 원하는 것부터 한 줄 적어 보세요.'
+
+======================================================================
+FAIL: test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) (element='water', missing=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v11.py", line 55, in test_all_symbol_particles_in_both_templates
+    self.assertIn('전통에서 '+phrase+' 짝을 이뤄요.',r['draft_body'])
+AssertionError: '전통에서 물은 남색, 북쪽, 겨울과 짝을 이뤄요.' not found in '나를 앞세우는 기운이 적어요. 남에게 먼저 맞추다 보니, 정작 내 몫을 챙기는 걸 잊을 때가 있죠. 하루에 한 번, 내가 원하는 것부터 한 줄 적어 보세요.'
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.519s
+
+FAILED (failures=6)

@@ -81,6 +81,11 @@ def first_sentence(text):
     return text.split('. ', 1)[0].rstrip('.') + '.'
 
 
+def with_gwa(word):
+    """Attach 과/와 to the pinned Korean card vocabulary, not calculation data."""
+    return word + ('과' if (ord(word[-1])-ord('가'))%28 else '와')
+
+
 def active_ten(value):
     return (isinstance(value, dict) and value.get('rule_status') == 'active'
             and value.get('production_eligible') is True and value.get('ten_god_id'))
@@ -246,7 +251,7 @@ def assemble(payload, cards=None, *, _split_days=True):
         if day_card and card and word and ten.get('day_stem_id') == day_key:
             same_element = element == STEM_ELEMENTS[day_key]
             if not shown_elements:
-                intro = (cards['ten_god']['same_element_intro'].replace('{일간 name}', day_card['name'])
+                intro = (cards['ten_god']['same_element_intro'].replace('{일간 name}과', with_gwa(day_card['name']))
                          if same_element else f"이 사주에는 {word} 기운이 {day_card['name']} 곁에 있어요.")
                 text = f"{intro} {card['light']} {card['shadow']}"
                 template = 'ten_first_v04'

@@ -1,0 +1,96 @@
+test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) ... 
+  test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='큰 나무') ... FAIL
+  test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='덩굴') ... FAIL
+  test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='해') ... FAIL
+  test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='촛불') ... FAIL
+  test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='산') ... FAIL
+  test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='들판') ... FAIL
+  test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='쇠') ... FAIL
+  test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='보석') ... FAIL
+  test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='강물') ... FAIL
+  test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='이슬') ... FAIL
+
+======================================================================
+FAIL: test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='큰 나무')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_reading.py", line 35, in test_same_element_intro_particle_for_all_card_names
+    self.assertIn(phrase+' 같은 결의 기운이 곁에 있어요.',result['body'])
+AssertionError: '큰 나무와 같은 결의 기운이 곁에 있어요.' not found in '물이 깊이 가라앉는 겨울, 해 질 무렵에 태어났네요. 당신은 큰 산이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아줘요. 기대면 든든하죠.\n\n이 사주에는 물 기운이 산 곁에 있어요. 차곡차곡 쌓아 올리는 성실함이 있어요. 현실 감각이 밝아서 믿고 맡길 수 있죠. 다만 여러 번 따져 보다가, 기회를 한 박자 늦게 잡기도 해요. 나무 기운도 곁에 있어요. 맡은 일을 끝까지 책임지는 면도 있죠. 그리고 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 힘의 결은 고르게 놓였지만 안쪽으로 살짝 기운 저울 같아요. 흔들리는 자리에서도 자기 속도를 지키죠. 또 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.\n\n한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요.\n\n다른 사람의 속도를 한 번 기다려 주세요. 그게 산을 더 든든하게 해요.'
+
+======================================================================
+FAIL: test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='덩굴')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_reading.py", line 35, in test_same_element_intro_particle_for_all_card_names
+    self.assertIn(phrase+' 같은 결의 기운이 곁에 있어요.',result['body'])
+AssertionError: '덩굴과 같은 결의 기운이 곁에 있어요.' not found in '물이 깊이 가라앉는 겨울, 해 질 무렵에 태어났네요. 당신은 큰 산이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아줘요. 기대면 든든하죠.\n\n이 사주에는 물 기운이 산 곁에 있어요. 차곡차곡 쌓아 올리는 성실함이 있어요. 현실 감각이 밝아서 믿고 맡길 수 있죠. 다만 여러 번 따져 보다가, 기회를 한 박자 늦게 잡기도 해요. 나무 기운도 곁에 있어요. 맡은 일을 끝까지 책임지는 면도 있죠. 그리고 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 힘의 결은 고르게 놓였지만 안쪽으로 살짝 기운 저울 같아요. 흔들리는 자리에서도 자기 속도를 지키죠. 또 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.\n\n한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요.\n\n다른 사람의 속도를 한 번 기다려 주세요. 그게 산을 더 든든하게 해요.'
+
+======================================================================
+FAIL: test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='해')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_reading.py", line 35, in test_same_element_intro_particle_for_all_card_names
+    self.assertIn(phrase+' 같은 결의 기운이 곁에 있어요.',result['body'])
+AssertionError: '해와 같은 결의 기운이 곁에 있어요.' not found in '물이 깊이 가라앉는 겨울, 해 질 무렵에 태어났네요. 당신은 큰 산이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아줘요. 기대면 든든하죠.\n\n이 사주에는 물 기운이 산 곁에 있어요. 차곡차곡 쌓아 올리는 성실함이 있어요. 현실 감각이 밝아서 믿고 맡길 수 있죠. 다만 여러 번 따져 보다가, 기회를 한 박자 늦게 잡기도 해요. 나무 기운도 곁에 있어요. 맡은 일을 끝까지 책임지는 면도 있죠. 그리고 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 힘의 결은 고르게 놓였지만 안쪽으로 살짝 기운 저울 같아요. 흔들리는 자리에서도 자기 속도를 지키죠. 또 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.\n\n한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요.\n\n다른 사람의 속도를 한 번 기다려 주세요. 그게 산을 더 든든하게 해요.'
+
+======================================================================
+FAIL: test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='촛불')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_reading.py", line 35, in test_same_element_intro_particle_for_all_card_names
+    self.assertIn(phrase+' 같은 결의 기운이 곁에 있어요.',result['body'])
+AssertionError: '촛불과 같은 결의 기운이 곁에 있어요.' not found in '물이 깊이 가라앉는 겨울, 해 질 무렵에 태어났네요. 당신은 큰 산이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아줘요. 기대면 든든하죠.\n\n이 사주에는 물 기운이 산 곁에 있어요. 차곡차곡 쌓아 올리는 성실함이 있어요. 현실 감각이 밝아서 믿고 맡길 수 있죠. 다만 여러 번 따져 보다가, 기회를 한 박자 늦게 잡기도 해요. 나무 기운도 곁에 있어요. 맡은 일을 끝까지 책임지는 면도 있죠. 그리고 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 힘의 결은 고르게 놓였지만 안쪽으로 살짝 기운 저울 같아요. 흔들리는 자리에서도 자기 속도를 지키죠. 또 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.\n\n한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요.\n\n다른 사람의 속도를 한 번 기다려 주세요. 그게 산을 더 든든하게 해요.'
+
+======================================================================
+FAIL: test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='산')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_reading.py", line 35, in test_same_element_intro_particle_for_all_card_names
+    self.assertIn(phrase+' 같은 결의 기운이 곁에 있어요.',result['body'])
+AssertionError: '산과 같은 결의 기운이 곁에 있어요.' not found in '물이 깊이 가라앉는 겨울, 해 질 무렵에 태어났네요. 당신은 큰 산이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아줘요. 기대면 든든하죠.\n\n이 사주에는 물 기운이 산 곁에 있어요. 차곡차곡 쌓아 올리는 성실함이 있어요. 현실 감각이 밝아서 믿고 맡길 수 있죠. 다만 여러 번 따져 보다가, 기회를 한 박자 늦게 잡기도 해요. 나무 기운도 곁에 있어요. 맡은 일을 끝까지 책임지는 면도 있죠. 그리고 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 힘의 결은 고르게 놓였지만 안쪽으로 살짝 기운 저울 같아요. 흔들리는 자리에서도 자기 속도를 지키죠. 또 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.\n\n한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요.\n\n다른 사람의 속도를 한 번 기다려 주세요. 그게 산을 더 든든하게 해요.'
+
+======================================================================
+FAIL: test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='들판')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_reading.py", line 35, in test_same_element_intro_particle_for_all_card_names
+    self.assertIn(phrase+' 같은 결의 기운이 곁에 있어요.',result['body'])
+AssertionError: '들판과 같은 결의 기운이 곁에 있어요.' not found in '물이 깊이 가라앉는 겨울, 해 질 무렵에 태어났네요. 당신은 큰 산이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아줘요. 기대면 든든하죠.\n\n이 사주에는 물 기운이 산 곁에 있어요. 차곡차곡 쌓아 올리는 성실함이 있어요. 현실 감각이 밝아서 믿고 맡길 수 있죠. 다만 여러 번 따져 보다가, 기회를 한 박자 늦게 잡기도 해요. 나무 기운도 곁에 있어요. 맡은 일을 끝까지 책임지는 면도 있죠. 그리고 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 힘의 결은 고르게 놓였지만 안쪽으로 살짝 기운 저울 같아요. 흔들리는 자리에서도 자기 속도를 지키죠. 또 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.\n\n한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요.\n\n다른 사람의 속도를 한 번 기다려 주세요. 그게 산을 더 든든하게 해요.'
+
+======================================================================
+FAIL: test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='쇠')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_reading.py", line 35, in test_same_element_intro_particle_for_all_card_names
+    self.assertIn(phrase+' 같은 결의 기운이 곁에 있어요.',result['body'])
+AssertionError: '쇠와 같은 결의 기운이 곁에 있어요.' not found in '물이 깊이 가라앉는 겨울, 해 질 무렵에 태어났네요. 당신은 큰 산이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아줘요. 기대면 든든하죠.\n\n이 사주에는 물 기운이 산 곁에 있어요. 차곡차곡 쌓아 올리는 성실함이 있어요. 현실 감각이 밝아서 믿고 맡길 수 있죠. 다만 여러 번 따져 보다가, 기회를 한 박자 늦게 잡기도 해요. 나무 기운도 곁에 있어요. 맡은 일을 끝까지 책임지는 면도 있죠. 그리고 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 힘의 결은 고르게 놓였지만 안쪽으로 살짝 기운 저울 같아요. 흔들리는 자리에서도 자기 속도를 지키죠. 또 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.\n\n한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요.\n\n다른 사람의 속도를 한 번 기다려 주세요. 그게 산을 더 든든하게 해요.'
+
+======================================================================
+FAIL: test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='보석')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_reading.py", line 35, in test_same_element_intro_particle_for_all_card_names
+    self.assertIn(phrase+' 같은 결의 기운이 곁에 있어요.',result['body'])
+AssertionError: '보석과 같은 결의 기운이 곁에 있어요.' not found in '물이 깊이 가라앉는 겨울, 해 질 무렵에 태어났네요. 당신은 큰 산이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아줘요. 기대면 든든하죠.\n\n이 사주에는 물 기운이 산 곁에 있어요. 차곡차곡 쌓아 올리는 성실함이 있어요. 현실 감각이 밝아서 믿고 맡길 수 있죠. 다만 여러 번 따져 보다가, 기회를 한 박자 늦게 잡기도 해요. 나무 기운도 곁에 있어요. 맡은 일을 끝까지 책임지는 면도 있죠. 그리고 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 힘의 결은 고르게 놓였지만 안쪽으로 살짝 기운 저울 같아요. 흔들리는 자리에서도 자기 속도를 지키죠. 또 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.\n\n한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요.\n\n다른 사람의 속도를 한 번 기다려 주세요. 그게 산을 더 든든하게 해요.'
+
+======================================================================
+FAIL: test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='강물')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_reading.py", line 35, in test_same_element_intro_particle_for_all_card_names
+    self.assertIn(phrase+' 같은 결의 기운이 곁에 있어요.',result['body'])
+AssertionError: '강물과 같은 결의 기운이 곁에 있어요.' not found in '물이 깊이 가라앉는 겨울, 해 질 무렵에 태어났네요. 당신은 큰 산이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아줘요. 기대면 든든하죠.\n\n이 사주에는 물 기운이 산 곁에 있어요. 차곡차곡 쌓아 올리는 성실함이 있어요. 현실 감각이 밝아서 믿고 맡길 수 있죠. 다만 여러 번 따져 보다가, 기회를 한 박자 늦게 잡기도 해요. 나무 기운도 곁에 있어요. 맡은 일을 끝까지 책임지는 면도 있죠. 그리고 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 힘의 결은 고르게 놓였지만 안쪽으로 살짝 기운 저울 같아요. 흔들리는 자리에서도 자기 속도를 지키죠. 또 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.\n\n한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요.\n\n다른 사람의 속도를 한 번 기다려 주세요. 그게 산을 더 든든하게 해요.'
+
+======================================================================
+FAIL: test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) (name='이슬')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_reading.py", line 35, in test_same_element_intro_particle_for_all_card_names
+    self.assertIn(phrase+' 같은 결의 기운이 곁에 있어요.',result['body'])
+AssertionError: '이슬과 같은 결의 기운이 곁에 있어요.' not found in '물이 깊이 가라앉는 겨울, 해 질 무렵에 태어났네요. 당신은 큰 산이에요. 서두르지 않고, 흔들리는 사람들의 중심을 잡아줘요. 기대면 든든하죠.\n\n이 사주에는 물 기운이 산 곁에 있어요. 차곡차곡 쌓아 올리는 성실함이 있어요. 현실 감각이 밝아서 믿고 맡길 수 있죠. 다만 여러 번 따져 보다가, 기회를 한 박자 늦게 잡기도 해요. 나무 기운도 곁에 있어요. 맡은 일을 끝까지 책임지는 면도 있죠. 그리고 한번 마음을 준 일이나 사람에게는 쉽게 손을 놓지 못하는 결이 있어요. 힘의 결은 고르게 놓였지만 안쪽으로 살짝 기운 저울 같아요. 흔들리는 자리에서도 자기 속도를 지키죠. 또 흙 기운이 두터워서, 묵묵히 버티고 품어내는 힘이 커요. 한자리에 단단히 서 있다 보니, 방향을 바꾸는 데 시간이 걸려요.\n\n한편 서로 날을 세우며 다듬는 자리가 하나 있어요. 그만큼 자신에게 엄격하고, 예민해지는 날이 있어요. 그래도 그 덕분에 스스로를 갈고닦는 힘이 생겨요.\n\n다른 사람의 속도를 한 번 기다려 주세요. 그게 산을 더 든든하게 해요.'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.029s
+
+FAILED (failures=10)

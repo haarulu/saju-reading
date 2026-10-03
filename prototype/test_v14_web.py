@@ -42,6 +42,13 @@ def request(server,method='POST',path='/api/reading',body=None,headers=None):
 
 
 class WebTests(unittest.TestCase):
+    def test_strength_heading_is_plain_but_method_is_preserved(self):
+        html=Path(__file__).with_name('local_web.html').read_text(encoding='utf-8')
+        self.assertIn("node('h3','기운의 강약',strength)",html)
+        self.assertNotIn("node('h3',s.strength_method,strength)",html)
+        self.assertEqual(summary(fixtures()['ordinary'],False)['strength_method'],
+                         '이재승(2019) 표2 기준 판정')
+
     def test_body_and_heading_match_cli_without_real_engine(self):
         with patch.object(cli,'load_engine',return_value=lambda req:fixtures()['ordinary']):
             result=build_response(FORM)
@@ -150,6 +157,21 @@ class WebTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get('SAJU_ENGINE_PATH'),'Set SAJU_ENGINE_PATH for HTTP/CLI integration')
 class WebEngineTests(unittest.TestCase):
+    def test_current_reference_predicted_time_abstains_without_hiding_topics(self):
+        # Synthetic ordinary fixture, not a person's input. Preserve engine policy.
+        form=dict(FORM,reference_date='2026-10-03')
+        payload=cli.load_engine()(cli.parse_request(input_argv(form)))
+        self.assertEqual(payload['flow']['status'],'abstain')
+        self.assertIn('reference_predicted_or_extrapolated_time',payload['flow']['reasons'])
+        result=build_response(form,calculate=lambda req:payload)
+        self.assertEqual(result['base']['status'],'ok')
+        for section in result['sections']:
+            with self.subTest(section=section['key']):
+                if section['key'] in ('year','next_year','month'):
+                    self.assertEqual(section['body'],HOLD)
+                    self.assertNotEqual(section['status'],'ok')
+                else:self.assertEqual(section['status'],'ok')
+
     def test_four_golden_inputs_http_equal_cli(self):
         inputs={}
         for name in ('MVP-v1.json','MVP-historical-v1.json'):

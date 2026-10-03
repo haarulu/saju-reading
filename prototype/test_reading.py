@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from reading import assemble, load_cards, validate
 
@@ -22,6 +23,16 @@ class ReadingTests(unittest.TestCase):
     def setUpClass(cls):
         cls.cases = fixtures()
         cls.cards = load_cards()
+
+    def test_same_element_intro_particle_for_all_card_names(self):
+        expected=('큰 나무와','덩굴과','해와','촛불과','산과','들판과','쇠와','보석과','강물과','이슬과')
+        for card,phrase in zip(self.cards['day_master'].values(),expected):
+            with self.subTest(name=card['name']):
+                cards=copy.deepcopy(self.cards)
+                cards['day_master']['xin']['name']=card['name']
+                with patch('reading.load_cards',return_value=cards):
+                    result=assemble(self.cases['lunar_1940'])
+                self.assertIn(phrase+' 같은 결의 기운이 곁에 있어요.',result['body'])
 
     def test_four_goldens_are_deterministic_and_traceable(self):
         for key in ('ordinary', 'unknown_classified', 'ipchun_before', 'lunar_1940'):

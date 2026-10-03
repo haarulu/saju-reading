@@ -1,7 +1,7 @@
 """Unweighted visible absences; approved main-qi counts, never useful-god selection."""
 import hashlib
 import json
-from reading import MATERIALS, STEMS, STEM_ELEMENTS, BRANCH_ELEMENTS
+from reading import MATERIALS, STEMS, STEM_ELEMENTS, BRANCH_ELEMENTS, with_gwa
 from topics import check_topic, load_topic_cards
 from main_qi import BASIS, FAMILY_ORDER, count_candidate
 from life_topics import candidate_rows
@@ -20,6 +20,14 @@ def load_lack_cards():
 def choose(counts,order,limit):
     missing=tuple(k for k in order if counts[k]==0)
     return ('missing',missing[:limit]) if missing else ('none_missing',(min(order,key=lambda k:counts[k]),))
+
+
+def render_symbol(template,symbols,key):
+    word=symbols['word']
+    # Approved typo correction at assembly time; keep the pinned card unchanged.
+    template=template.replace('{season}과',with_gwa(symbols['season']))
+    text=template.format(element_word=word,**{k:v for k,v in symbols.items() if k!='word'})
+    return text.replace('은(는)','는' if key in ('wood','metal') else '은')
 
 
 def check_lack(body):
@@ -121,9 +129,7 @@ def assemble_lack(payload):
         symbols=cards['symbol']['map'][key]
         path='symbol.template_'+kind
         template=cards['symbol']['template_'+kind]
-        word=symbols['word']
-        text=template.format(element_word=word,**{k:v for k,v in symbols.items() if k!='word'})
-        text=text.replace('은(는)','는' if key in ('wood','metal') else '은')
+        text=render_symbol(template,symbols,key)
         add(path,text,'element')
         r['fragments'][-1]['symbol_key']=key
     body=' '.join(f['text'] for f in r['fragments'])
