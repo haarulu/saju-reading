@@ -63,6 +63,16 @@ from full-chart counts. Inspect that scope when consuming structured results.
 Structured selection/count/reason metadata is available from `topics.assemble_topic`;
 the CLI prints text only and does not save metadata or personal data.
 
+`--flow year next_year month` selects solar-term-based flow sections. With `--flow`,
+`--topic love money work` selects annual one-fragment additions, not separate life
+readings. Month follows its own layout and records all topic selections as ignored.
+Without `--flow`, the existing topic behavior is unchanged. Flow metadata (period
+start/end, ignored topics, selected relations and omission reasons) is returned by
+`flow_source.build_flows`; it is never saved by the CLI. Next year follows the next
+Ipchun year, not blindly the civil year plus one. Parent engine abstention and card
+checker failures omit that section without padding or relaxing the checker.
+See `REPORT-v13.md` for the pinned cards, topology-source limits and withheld cases.
+
 Only the body and disclaimer go to stdout, or a short non-personal error message.
 Exit codes: 0 reading passed, 1 unavailable/abstained/checker failed, 2 input/setup
 error. Missing or abstained optional sections remain omitted; checker limits are

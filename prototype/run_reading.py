@@ -40,7 +40,7 @@ def today_korea():
     return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
 
 
-def parse_request(argv=None, *, include_topics=False):
+def parse_request(argv=None, *, include_topics=False, include_flows=False):
     parser = PrivateParser(description=__doc__)
     parser.add_argument('--date', required=True, help='YYYY-MM-DD, selected calendar')
     parser.add_argument('--time', help='HH:MM or HH:MM:SS; omit when unknown')
@@ -54,6 +54,8 @@ def parse_request(argv=None, *, include_topics=False):
     parser.add_argument('--reference-date', default=None, help='YYYY-MM-DD; default today in Korea; none disables')
     parser.add_argument('--topic', nargs='+', action='extend', default=[],
                         choices=('temperament', 'love', 'money', 'work', 'lack'), help='Optional topics; may repeat')
+    parser.add_argument('--flow', nargs='+', action='extend', default=[],
+                        choices=('year','next_year','month'), help='Solar-term flow; topics apply only to annual sections')
     args = parser.parse_args(argv)
     if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', args.date):
         raise InputError('날짜는 YYYY-MM-DD 형식으로 입력하세요.')
@@ -82,6 +84,7 @@ def parse_request(argv=None, *, include_topics=False):
     if reference != 'none':
         # Optional-date failures belong to the engine's isolated optional blocks.
         request['reference_date'] = reference
+    if include_flows: return request,list(dict.fromkeys(args.topic)),list(dict.fromkeys(args.flow))
     return (request, list(dict.fromkeys(args.topic))) if include_topics else request
 
 
@@ -128,7 +131,7 @@ def unavailable_message(payload):
 
 def main(argv=None):
     try:
-        request, selected_topics = parse_request(argv, include_topics=True)
+        request, selected_topics, selected_flows = parse_request(argv, include_flows=True)
         with contextlib.redirect_stdout(Discard()), contextlib.redirect_stderr(Discard()):
             calculate_mvp = load_engine()
             payload = calculate_mvp(request)
@@ -139,7 +142,11 @@ def main(argv=None):
                 checks = validate(payload, result)
                 if checks['passed']:
                     parts = [result['body']]
-                    if selected_topics:
+                    if selected_flows:
+                        from flow_source import build_flows
+                        sections=build_flows(request,payload,selected_flows,selected_topics,calculate_mvp)
+                        parts.extend(section['body'] for section in sections if section['status']=='ok')
+                    elif selected_topics:
                         from topics import assemble_topic
                         for topic in selected_topics:
                             if topic == 'temperament':
