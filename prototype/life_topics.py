@@ -1,11 +1,11 @@
 """Pinned authored life cards; no LLM, engine recalculation or persistence."""
 import hashlib
 import json
-from reading import MATERIALS, LEE_METHOD, STRENGTH_KEYS, assemble
+from reading import MATERIALS, LEE_METHOD, STRENGTH_KEYS, assemble, variant
 from topics import check_topic, load_topic_cards, select_family
 from main_qi import BASIS, count_candidate
 
-LIFE_HASH='53f88880264029502259567b2cb4a3ad05adf562e530e53fe6bced145cfd15e0'
+LIFE_HASH='46bab3c8b5203cc73ad076154b3e066380e7b51d7253e1f7696ed7e2e6a1ad2f'
 
 
 def load_life_cards():
@@ -67,8 +67,18 @@ def assemble_life(payload, topic):
     def omit(path,reason): r['omissions'].append(dict(fragment=path,reason=reason))
 
     def add(path, evidence, counted=False):
-        r['fragments'].append(dict(card_id=path,text=card_value(cards,path),evidence_refs=evidence,
-                                   count_based=counted,basis=BASIS if counted else None))
+        value=card_value(cards,path)
+        metadata={}
+        if isinstance(value,list):
+            index=variant(range(len(value)),candidates)
+            value=value[index]
+            metadata['variant_index']=index
+        if path=='money.peer_link' and not any(
+                f['card_id'].startswith(('money.pattern.','money.output_link.')) for f in r['fragments']):
+            value=value.removeprefix('다만 ')
+            metadata['text_rule']='money.peer_link_rule'
+        r['fragments'].append(dict(card_id=path,text=value,evidence_refs=evidence,
+                                   count_based=counted,basis=BASIS if counted else None,**metadata))
 
     def common(path,values,evidence,counted=False):
         if not values or any(v!=values[0] for v in values): omit(path,'candidate_results_differ')
@@ -112,7 +122,9 @@ def assemble_life(payload, topic):
                [f'/calculation/data/candidates/{i}/relations' for i in range(len(candidates))])
     elif topic=='money':
         counted('money.pattern',lambda row:'money.pattern.'+wealth_pattern(row['ten_gods']))
-        counted('money.output_link',lambda row:'money.output_link' if row['families']['output']>=1
+        output_form='after_pattern' if any(f['card_id'].startswith('money.pattern.')
+                                          for f in r['fragments']) else 'first'
+        counted('money.output_link',lambda row:'money.output_link.'+output_form if row['families']['output']>=1
                 and row['families']['wealth']>=1 else None)
         counted('money.peer_link',lambda row:'money.peer_link' if row['families']['peer']>=1 else None)
         if strength_key: add('money.strength.'+strength_key,strength_refs)

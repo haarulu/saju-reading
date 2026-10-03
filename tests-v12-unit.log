@@ -1,0 +1,37 @@
+test_all_variant_indices_follow_known_pillar_sum (test_v12.V12Tests.test_all_variant_indices_follow_known_pillar_sum) ... ok
+test_arrays_use_base_variant_and_record_index (test_v12.V12Tests.test_arrays_use_base_variant_and_record_index) ... ERROR
+test_clash_priority_and_both_variants (test_v12.V12Tests.test_clash_priority_and_both_variants) ... ERROR
+test_output_after_pattern (test_v12.V12Tests.test_output_after_pattern) ... ok
+test_output_first_when_pattern_abstains (test_v12.V12Tests.test_output_first_when_pattern_abstains) ... ok
+test_peer_first_removes_only_approved_prefix (test_v12.V12Tests.test_peer_first_removes_only_approved_prefix) ... ok
+test_peer_keeps_prefix_after_output_without_pattern (test_v12.V12Tests.test_peer_keeps_prefix_after_output_without_pattern) ... ok
+test_unknown_variant_ignores_noncommon_hour_and_candidate_order (test_v12.V12Tests.test_unknown_variant_ignores_noncommon_hour_and_candidate_order) ... ok
+
+======================================================================
+ERROR: test_arrays_use_base_variant_and_record_index (test_v12.V12Tests.test_arrays_use_base_variant_and_record_index)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v12.py", line 24, in test_arrays_use_base_variant_and_record_index
+    candidates=p['calculation']['data']['candidates']
+               ~^^^^^^^^^^^^^^^
+KeyError: 'calculation'
+
+======================================================================
+ERROR: test_clash_priority_and_both_variants (test_v12.V12Tests.test_clash_priority_and_both_variants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v12.py", line 107, in test_clash_priority_and_both_variants
+    f=next(f for f in assemble_life(p,'love')['fragments'] if f['card_id'].startswith('love.tension'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 149, in assemble_life
+    base=assemble(payload)
+         ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 304, in assemble
+    signature = (edge['edge_type'], edge['from_node_id'], edge['to_node_id'])
+                                    ~~~~^^^^^^^^^^^^^^^^
+KeyError: 'from_node_id'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.354s
+
+FAILED (errors=2)

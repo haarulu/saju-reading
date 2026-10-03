@@ -1,0 +1,13 @@
+test_all_variant_indices_follow_known_pillar_sum (test_v12.V12Tests.test_all_variant_indices_follow_known_pillar_sum) ... ok
+test_arrays_use_base_variant_and_record_index (test_v12.V12Tests.test_arrays_use_base_variant_and_record_index) ... ok
+test_clash_priority_and_both_variants (test_v12.V12Tests.test_clash_priority_and_both_variants) ... ok
+test_output_after_pattern (test_v12.V12Tests.test_output_after_pattern) ... ok
+test_output_first_when_pattern_abstains (test_v12.V12Tests.test_output_first_when_pattern_abstains) ... ok
+test_peer_first_removes_only_approved_prefix (test_v12.V12Tests.test_peer_first_removes_only_approved_prefix) ... ok
+test_peer_keeps_prefix_after_output_without_pattern (test_v12.V12Tests.test_peer_keeps_prefix_after_output_without_pattern) ... ok
+test_unknown_variant_ignores_noncommon_hour_and_candidate_order (test_v12.V12Tests.test_unknown_variant_ignores_noncommon_hour_and_candidate_order) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.408s
+
+OK

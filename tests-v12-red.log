@@ -1,0 +1,112 @@
+test_all_variant_indices_follow_known_pillar_sum (test_v12.V12Tests.test_all_variant_indices_follow_known_pillar_sum) ... ERROR
+test_arrays_use_base_variant_and_record_index (test_v12.V12Tests.test_arrays_use_base_variant_and_record_index) ... ERROR
+test_clash_priority_and_both_variants (test_v12.V12Tests.test_clash_priority_and_both_variants) ... ERROR
+test_output_after_pattern (test_v12.V12Tests.test_output_after_pattern) ... ERROR
+test_output_first_when_pattern_abstains (test_v12.V12Tests.test_output_first_when_pattern_abstains) ... ERROR
+test_peer_first_removes_only_approved_prefix (test_v12.V12Tests.test_peer_first_removes_only_approved_prefix) ... ERROR
+test_peer_keeps_prefix_after_output_without_pattern (test_v12.V12Tests.test_peer_keeps_prefix_after_output_without_pattern) ... ERROR
+test_unknown_variant_ignores_noncommon_hour_and_candidate_order (test_v12.V12Tests.test_unknown_variant_ignores_noncommon_hour_and_candidate_order) ... ERROR
+
+======================================================================
+ERROR: test_all_variant_indices_follow_known_pillar_sum (test_v12.V12Tests.test_all_variant_indices_follow_known_pillar_sum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v12.py", line 45, in test_all_variant_indices_follow_known_pillar_sum
+    for f in assemble_life(p,topic)['fragments']:
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 142, in assemble_life
+    body=' '.join(f['text'] for f in r['fragments'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 1: expected str instance, list found
+
+======================================================================
+ERROR: test_arrays_use_base_variant_and_record_index (test_v12.V12Tests.test_arrays_use_base_variant_and_record_index)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v12.py", line 26, in test_arrays_use_base_variant_and_record_index
+    r=assemble_life(p,topic)
+      ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 142, in assemble_life
+    body=' '.join(f['text'] for f in r['fragments'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 2: expected str instance, list found
+
+======================================================================
+ERROR: test_clash_priority_and_both_variants (test_v12.V12Tests.test_clash_priority_and_both_variants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v12.py", line 107, in test_clash_priority_and_both_variants
+    f=next(f for f in assemble_life(p,'love')['fragments'] if f['card_id'].startswith('love.tension'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 137, in assemble_life
+    base=assemble(payload)
+         ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 304, in assemble
+    signature = (edge['edge_type'], edge['from_node_id'], edge['to_node_id'])
+                                    ~~~~^^^^^^^^^^^^^^^^
+KeyError: 'from_node_id'
+
+======================================================================
+ERROR: test_output_after_pattern (test_v12.V12Tests.test_output_after_pattern)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v12.py", line 72, in test_output_after_pattern
+    r=assemble_life(fixtures()['ipchun_before'],'money')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 142, in assemble_life
+    body=' '.join(f['text'] for f in r['fragments'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 1: expected str instance, dict found
+
+======================================================================
+ERROR: test_output_first_when_pattern_abstains (test_v12.V12Tests.test_output_first_when_pattern_abstains)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v12.py", line 67, in test_output_first_when_pattern_abstains
+    r=assemble_life(fixtures()['unknown_classified'],'money')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 142, in assemble_life
+    body=' '.join(f['text'] for f in r['fragments'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+
+======================================================================
+ERROR: test_peer_first_removes_only_approved_prefix (test_v12.V12Tests.test_peer_first_removes_only_approved_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v12.py", line 86, in test_peer_first_removes_only_approved_prefix
+    r=assemble_life(self.p,'money')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 142, in assemble_life
+    body=' '.join(f['text'] for f in r['fragments'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, list found
+
+======================================================================
+ERROR: test_peer_keeps_prefix_after_output_without_pattern (test_v12.V12Tests.test_peer_keeps_prefix_after_output_without_pattern)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v12.py", line 94, in test_peer_keeps_prefix_after_output_without_pattern
+    r=assemble_life(fixtures()['unknown_classified'],'money')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 142, in assemble_life
+    body=' '.join(f['text'] for f in r['fragments'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+
+======================================================================
+ERROR: test_unknown_variant_ignores_noncommon_hour_and_candidate_order (test_v12.V12Tests.test_unknown_variant_ignores_noncommon_hour_and_candidate_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v12.py", line 55, in test_unknown_variant_ignores_noncommon_hour_and_candidate_order
+    before=[assemble_life(p,t) for t in ('love','money','work')]
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 142, in assemble_life
+    body=' '.join(f['text'] for f in r['fragments'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.256s
+
+FAILED (errors=8)

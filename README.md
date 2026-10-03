@@ -98,6 +98,7 @@ in the repository. The bundled fixtures are synthetic regression inputs only.
 - `REPORT-v09.md`: approved main table and family-selection changes.
 - `REPORT-v10.md`: life-topic rules, twelve complete examples and checks.
 - `REPORT-v11.md`: absence rules, four complete examples and checks.
+- `REPORT-v12.md`: approved life-card variants, contextual money openers and repetition comparison.
 
 Start with this README. Copied historical reports and instructions retain their
 original workspace paths as evidence, not as current executable setup commands.
