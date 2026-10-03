@@ -1,4 +1,6 @@
-# v13 — 생활 카드 반영 및 흐름 풀이 사전 점검
+# v13 — 생활 카드 반영 및 흐름 풀이
+
+최신 후속(v0.4.0): 표시 6건·엔진 보류 3건·검사 보류 3건. 아래 마지막 후속 절에 전문과 미해결 질문을 기록했다. 과거 B 기록은 당시 버전의 결과다.
 
 받은 지시: [A] 생활 카드 v0.1.3 반영 후 별도 로컬 커밋, [B] 흐름 카드 v0.3.1의 올해·내년·이번 달 구현을 별도 커밋하며, 애매한 점은 구현 전에 질문한다.
 날짜: 2026-10-03. [A] 완료(커밋 fdc93f7). [B] 승인된 생략 정책까지 구현·회귀검사 완료. 단, 골든 표시 4건/보류 8건이며 카드 검사 미통과 5건은 문구를 수정하지 않고 보류한다. 아래 사전 점검은 당시 기록이며 후속 B 결과에서 갱신한다.
@@ -454,3 +456,333 @@ $env:SAJU_ENGINE_PATH = (Resolve-Path 'restored-20260924/dhsm/work/saju-kr-engin
 $env:SAJU_ENGINE_PATH = (Resolve-Path 'restored-20260924/dhsm/work/saju-kr-engine-resume-20260915').Path
 & ./portable-runtime/python.exe -B -s -X utf8 -m unittest discover -s work/saju-reading/prototype -p 'test_*.py' -v
 ```
+
+## v13 후속 — 흐름 카드 v0.4.0 (2026-10-03)
+
+받은 지시: 승인 해시 확인, 흐름 골든 12건 재생성 및 엔진 보류 3건 외 9건 표시 여부 확인, 공통 금지 패턴 다섯 개 추가, 기존 카드 충돌은 수정하지 않고 보고, 테스트 후 로컬 커밋만 수행.
+
+### 적용 범위와 표시 결과
+
+- 승인 파일 version 0.4.0 / SHA-256 `464eba3f17506fbbb9a86e0fc71728e2e0b32967b55fbfa66050a4cd6965cfff` 일치. 사용자가 갱신한 카드 바이트를 그대로 사용했다.
+- 카드 assembly.length도 변경되어 연간 일반 본문 80~450자, 주제 포함 80~650자, 월간 50~250자를 반영했다. 길이 경계 테스트 갱신. 임의로 분량을 채우지 않는다.
+- 결과: **표시 6건 / 엔진 보류 3건 / 검사 보류 3건**. 요청한 9건 표시 여부는 **미충족**이다. 재현 테스트 통과와 표시 성공은 별개다.
+- 기존 v0.3.1 골든 해시/실패 전문은 보존했다. 새 기대값은 `prototype/goldens-v13-flow-v040-hashes.json`에 상태·본문 해시만 기록했다. 새 전문·사용 조각·관계는 이 보고서에만 기록한다.
+- 월간에는 주제 문장을 넣지 않고 ignored_topics 및 이유를 유지한다. 엔진·십신 계산·관계 선택·시각 미상·절기 기간 정책은 변경하지 않았다.
+
+|합성 사례|흐름|상태|본문 글자 수|연간 일반 글자 수|사유|
+|---|---|---|---:|---:|---|
+|ordinary|year|ok|248|109|통과|
+|ordinary|next_year|abstain|218|102|flow_checker_failed|
+|ordinary|month|ok|111|—|통과|
+|unknown_classified|year|abstain|—|—|upstream_unavailable_or_abstained|
+|unknown_classified|next_year|abstain|—|—|upstream_unavailable_or_abstained|
+|unknown_classified|month|abstain|—|—|upstream_unavailable_or_abstained|
+|ipchun_before|year|ok|302|163|통과|
+|ipchun_before|next_year|ok|252|113|통과|
+|ipchun_before|month|ok|73|—|통과|
+|lunar_1940|year|abstain|229|122|flow_checker_failed|
+|lunar_1940|next_year|abstain|215|108|flow_checker_failed|
+|lunar_1940|month|ok|59|—|통과|
+
+### 남은 검사 충돌과 질문
+
+1. ordinary / next_year: `year.summary.resource|power.text`의 **늘어나요**를 기존 질문 정규식 `[가-힣]+(?:나요|까요|습니까)`가 질문으로 오인한다. 일반 본문과 전체 본문 모두 questions_passed=false. 이는 문장 자체의 질문이 아니라 검사기 오탐이다. 이번에는 새 금지 패턴만 추가하며 기존 질문 판별은 변경하지 않았다.
+2. lunar_1940 / year: 두 번째~다섯 번째 문장이 **돼요**로 끝난다. 세 문장 연속 동일 끝맺음 금지에 걸린다(시작 문장 2, 3).
+3. lunar_1940 / next_year: 세 번째~다섯 번째 문장이 **돼요**로 끝난다(시작 문장 3). 문구 수정 또는 기존 끝맺음 규칙 변경 없이 표시할 수 없다.
+4. 질문 목록: **질문 판별의 '늘어나요' 오탐을 별도 수정할지**, **끝맺음 충돌 두 조합은 카드 개정으로 해결할지** 결정이 필요하다. 카드 수정 금지와 기존 검사 규칙은 유지했다. 새 금지 패턴 때문에 흐름 본문이 차단된 건은 없다.
+
+### 기존 카드 금지 패턴 충돌 목록
+
+검사는 다섯 문자열의 정확한 부분 문자열 일치이며 띄어쓰기 변형이나 유사 어미로 범위를 넓히지 않았다. 공통 FORBIDDEN을 기본 validate와 모든 주제 검사기가 공유하므로 기본·기질·생활·빈자리·흐름에 모두 적용된다. 흐름 제목도 예외가 아니다.
+
+|파일|JSON 경로|금지 패턴|해당 문장|
+|---|---|---|---|
+|cards/life-topic-cards-draft-v0.1.json (v0.1.3)|money.peer_link[2]|지기 쉬워요|다만 함께하는 사람이 많아질수록 내 몫이 흐려지기 쉬워요.|
+
+- 기본 v0.3.3, 빈자리 v0.1.1, 기존 기질/주제 카드: 충돌 0건. 보존된 기본 v0.1/v0.2도 0건.
+- 생활 카드의 위 조각은 **미수정**. 해당 문장을 선택하면 기존 fail-closed 동작대로 생활 주제를 보류한다. 현재 생활 골든 12건은 이 변형을 선택하지 않아 그대로 통과한다. 카드 모든 조합의 통과를 의미하지 않는다.
+- 흐름 출력용 year/month 문구: 충돌 0건. style_rules[0..2]에 인용된 금지 예시는 출력 문장이 아니므로 충돌 목록에서 제외했다.
+- 회귀검사 `StyleTests.test_card_scan_has_only_reported_existing_collision`으로 파일/경로/패턴 목록을 고정하고, `test_existing_life_card_collision_is_not_exempted_or_rewritten`으로 해당 조각을 면제하지 않음을 확인한다.
+
+### v0.4.0 골든 전문·사용 조각·선택 관계
+
+아래 abstain의 draft는 검토용이며 사용자 화면에는 표시하지 않는다. unknown_classified 세 건은 엔진 보류이므로 draft도 없다. 기존 합성 입력만 사용했다.
+
+#### ordinary / year
+
+- 상태: ok; 사유: 없음; 원래 엔진 사유: [].
+- 갈래: power|output; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"1999-02-04T15:57:01.981650+09:00","end_exclusive":"2000-02-04T21:40:22.675138+09:00","start_date":"1999-02-04","end_date":"2000-02-04","solar_year":1999,"reference_date":"2000-01-01","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: `year.summary.power|output.headline`, `year.summary.power|output.text`, `year.topic.love.power`, `year.topic.money.power`, `year.topic.work.power`, `year.practice.power`.
+- 검사: `{"passed":true,"character_count":248,"forbidden_matches":[],"term_count":0,"length_passed":true,"forbidden_passed":true,"terms_passed":true,"questions_passed":true,"no_hanja":true,"no_parentheses":true,"no_numeric_score":true,"daman_passed":true,"minute_time_passed":true,"connector_passed":true,"endings_passed":true,"repeated_endings":{},"consecutive_endings":[],"limitation":"Lexical/template checks, not personality truth or semantic safety proof","headings_passed":true,"flow_words_passed":true}`.
+
+```text
+### 올해 · 책임과 하고 싶은 말 사이
+
+맡은 역할은 커지는데, 하고 싶은 말도 많아지는 해예요. 할 말은 하되, 상황에 맞게 다듬어서 말하는 게 좋아요.
+
+**연애**
+연애에서는 가볍게 만나기보다, 이 관계를 어떻게 이어 갈지 진지하게 고민하게 돼요.
+
+**돈**
+돈에서는 꼭 필요한 곳에 써야 하는 돈이 늘어날 수 있어요.
+
+**일**
+일에서는 팀을 이끌거나 책임자 역할을 맡게 될 수 있어요. 그만큼 내 결과를 지켜보는 사람도 많아져요.
+
+**이렇게 해 보세요**
+지금 맡은 일을 적어 보고, 그중 줄이거나 넘길 수 있는 것 하나를 골라 보세요.
+```
+
+#### ordinary / next_year
+
+- 상태: abstain; 사유: flow_checker_failed; 원래 엔진 사유: [].
+- 갈래: resource|power; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2000-02-04T21:40:22.675138+09:00","end_exclusive":"2001-02-04T03:28:49.641353+09:00","start_date":"2000-02-04","end_date":"2001-02-04","solar_year":2000,"reference_date":"2000-02-05","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root","requested_reference_date":"2000-01-01"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: `year.summary.resource|power.headline`, `year.summary.resource|power.text`, `year.topic.love.resource`, `year.topic.money.resource`, `year.topic.work.resource`, `year.practice.resource`.
+- 검사: `{"passed":false,"character_count":218,"forbidden_matches":[],"term_count":0,"length_passed":true,"forbidden_passed":true,"terms_passed":true,"questions_passed":false,"no_hanja":true,"no_parentheses":true,"no_numeric_score":true,"daman_passed":true,"minute_time_passed":true,"connector_passed":true,"endings_passed":true,"repeated_endings":{},"consecutive_endings":[],"limitation":"Lexical/template checks, not personality truth or semantic safety proof","headings_passed":false,"flow_words_passed":true}`.
+
+```text
+### 내년 · 준비하며 책임을 맡는 해
+
+배우고 준비하고 싶은 마음에, 맡은 일까지 늘어나요. 자격이나 실력을 갖추라는 말을 들을 수 있어요.
+
+**연애**
+연애에서는 설레는 사람보다 편하게 기댈 수 있는 사람이 더 그리워져요.
+
+**돈**
+돈에서는 버는 것보다 배우거나 나를 위해 쓰는 돈이 늘어요.
+
+**일**
+일에서는 새 기술이나 자격을 배우고 싶어져요. 준비하는 해로 삼아 보세요.
+
+**이렇게 해 보세요**
+배우고 싶던 것 하나를 골라, 이번 달 안에 첫 수업이나 첫 장을 시작해 보세요.
+```
+
+#### ordinary / month
+
+- 상태: ok; 사유: 없음; 원래 엔진 사유: [].
+- 갈래: wealth|peer; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"1999-12-07T22:47:27.620892+09:00","end_exclusive":"2000-01-06T10:00:40.881045+09:00","start_date":"1999-12-07","end_date":"2000-01-06","solar_year":1999,"reference_date":"2000-01-01","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `["love","money","work"]`; 이유: month_has_no_topic_cards.
+- 선택 관계: `[{"kind":"clash_day_branch","positions":["day"]}]`.
+- 사용 조각: `month.headline.wealth`, `month.opener.wealth`, `month.relations.clash_day_branch`, `year.practice.wealth`.
+- 검사: `{"passed":true,"character_count":111,"forbidden_matches":[],"term_count":0,"length_passed":true,"forbidden_passed":true,"terms_passed":true,"questions_passed":true,"no_hanja":true,"no_parentheses":true,"no_numeric_score":true,"daman_passed":true,"minute_time_passed":true,"connector_passed":true,"endings_passed":true,"repeated_endings":{},"consecutive_endings":[],"limitation":"Lexical/template checks, not personality truth or semantic safety proof","headings_passed":true,"flow_words_passed":true}`.
+
+```text
+### 이번 달 · 돈 계산이 많은 달
+
+이번 달은 돈 계산할 일이 눈앞에 많아지기 쉬운 달이에요. 일상의 리듬이 흔들려서 다시 맞춰야 할 때가 올 수 있어요.
+
+**이렇게 해 보세요**
+휴대폰 메모장이나 가계부 앱에 한 달 동안 들어온 돈과 나간 돈을 적어 보세요.
+```
+
+#### unknown_classified / year
+
+- 상태: abstain; 사유: upstream_unavailable_or_abstained; 원래 엔진 사유: ["natal_day_stem_candidates_differ"].
+- 갈래: 없음; basis: 없음.
+- 기간 메타데이터: `null`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: 없음.
+- 검사: `null`.
+
+```text
+(엔진 보류: 표시 본문 및 검토 초안 없음)
+```
+
+#### unknown_classified / next_year
+
+- 상태: abstain; 사유: upstream_unavailable_or_abstained; 원래 엔진 사유: ["natal_day_stem_candidates_differ"].
+- 갈래: 없음; basis: 없음.
+- 기간 메타데이터: `null`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: 없음.
+- 검사: `null`.
+
+```text
+(엔진 보류: 표시 본문 및 검토 초안 없음)
+```
+
+#### unknown_classified / month
+
+- 상태: abstain; 사유: upstream_unavailable_or_abstained; 원래 엔진 사유: ["natal_day_stem_candidates_differ"].
+- 갈래: 없음; basis: 없음.
+- 기간 메타데이터: `null`.
+- 무시된 주제: `["love","money","work"]`; 이유: month_has_no_topic_cards.
+- 선택 관계: `[]`.
+- 사용 조각: 없음.
+- 검사: `null`.
+
+```text
+(엔진 보류: 표시 본문 및 검토 초안 없음)
+```
+
+#### ipchun_before / year
+
+- 상태: ok; 사유: 없음; 원래 엔진 사유: [].
+- 갈래: power|peer; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2024-02-04T17:27:07.586468+09:00","end_exclusive":"2025-02-03T23:10:28.141027+09:00","start_date":"2024-02-04","end_date":"2025-02-03","solar_year":2024,"reference_date":"2024-06-15","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[{"kind":"clash_day_branch","positions":["day"]}]`.
+- 사용 조각: `year.summary.power|peer.headline`, `year.summary.power|peer.text`, `year.relations.clash_day_branch`, `year.topic.love.power`, `year.topic.money.power`, `year.topic.work.power`, `year.practice.power`.
+- 검사: `{"passed":true,"character_count":302,"forbidden_matches":[],"term_count":0,"length_passed":true,"forbidden_passed":true,"terms_passed":true,"questions_passed":true,"no_hanja":true,"no_parentheses":true,"no_numeric_score":true,"daman_passed":true,"minute_time_passed":true,"connector_passed":true,"endings_passed":true,"repeated_endings":{},"consecutive_endings":[],"limitation":"Lexical/template checks, not personality truth or semantic safety proof","headings_passed":true,"flow_words_passed":true}`.
+
+```text
+### 올해 · 책임 속에서 내 자리를 지키는 해
+
+맡은 일과 책임은 무거워지는데, 내 방식도 지키고 싶어요. 역할과 내 뜻이 부딪칠 때 어디에 선을 그을지 고민하게 돼요.
+
+**눈여겨볼 점**
+- 익숙한 생활 방식을 바꿔야 할 때가 올 수 있어요. 일상의 리듬을 새로 짜게 되는 거죠.
+
+**연애**
+연애에서는 가볍게 만나기보다, 이 관계를 어떻게 이어 갈지 진지하게 고민하게 돼요.
+
+**돈**
+돈에서는 꼭 필요한 곳에 써야 하는 돈이 늘어날 수 있어요.
+
+**일**
+일에서는 팀을 이끌거나 책임자 역할을 맡게 될 수 있어요. 그만큼 내 결과를 지켜보는 사람도 많아져요.
+
+**이렇게 해 보세요**
+지금 맡은 일을 적어 보고, 그중 줄이거나 넘길 수 있는 것 하나를 골라 보세요.
+```
+
+#### ipchun_before / next_year
+
+- 상태: ok; 사유: 없음; 원래 엔진 사유: [].
+- 갈래: power|resource; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2025-02-03T23:10:28.141027+09:00","end_exclusive":"2026-02-04T05:02:07.996240+09:00","start_date":"2025-02-03","end_date":"2026-02-04","solar_year":2025,"reference_date":"2025-02-04","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root","requested_reference_date":"2024-06-15"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: `year.summary.power|resource.headline`, `year.summary.power|resource.text`, `year.topic.love.power`, `year.topic.money.power`, `year.topic.work.power`, `year.practice.power`.
+- 검사: `{"passed":true,"character_count":252,"forbidden_matches":[],"term_count":0,"length_passed":true,"forbidden_passed":true,"terms_passed":true,"questions_passed":true,"no_hanja":true,"no_parentheses":true,"no_numeric_score":true,"daman_passed":true,"minute_time_passed":true,"connector_passed":true,"endings_passed":true,"repeated_endings":{},"consecutive_endings":[],"limitation":"Lexical/template checks, not personality truth or semantic safety proof","headings_passed":true,"flow_words_passed":true}`.
+
+```text
+### 내년 · 배우며 책임을 감당하는 해
+
+맡은 일이 늘어나는 만큼, 그 일을 잘하려고 배우고 준비하게 돼요. 혼자 버티기보다 도움받을 곳을 찾아 두는 게 좋아요.
+
+**연애**
+연애에서는 가볍게 만나기보다, 이 관계를 어떻게 이어 갈지 진지하게 고민하게 돼요.
+
+**돈**
+돈에서는 꼭 필요한 곳에 써야 하는 돈이 늘어날 수 있어요.
+
+**일**
+일에서는 팀을 이끌거나 책임자 역할을 맡게 될 수 있어요. 그만큼 내 결과를 지켜보는 사람도 많아져요.
+
+**이렇게 해 보세요**
+지금 맡은 일을 적어 보고, 그중 줄이거나 넘길 수 있는 것 하나를 골라 보세요.
+```
+
+#### ipchun_before / month
+
+- 상태: ok; 사유: 없음; 원래 엔진 사유: [].
+- 갈래: output|resource; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2024-06-05T13:09:53.503477+09:00","end_exclusive":"2024-07-06T23:20:03.079549+09:00","start_date":"2024-06-05","end_date":"2024-07-06","solar_year":2024,"reference_date":"2024-06-15","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `["love","money","work"]`; 이유: month_has_no_topic_cards.
+- 선택 관계: `[]`.
+- 사용 조각: `month.headline.output`, `month.opener.output`, `year.practice.output`.
+- 검사: `{"passed":true,"character_count":73,"forbidden_matches":[],"term_count":0,"length_passed":true,"forbidden_passed":true,"terms_passed":true,"questions_passed":true,"no_hanja":true,"no_parentheses":true,"no_numeric_score":true,"daman_passed":true,"minute_time_passed":true,"connector_passed":true,"endings_passed":true,"repeated_endings":{},"consecutive_endings":[],"limitation":"Lexical/template checks, not personality truth or semantic safety proof","headings_passed":true,"flow_words_passed":true}`.
+
+```text
+### 이번 달 · 말과 일이 많아지는 달
+
+이번 달은 하고 싶은 말이나 일이 많아지는 달이에요.
+
+**이렇게 해 보세요**
+하고 싶은 일을 쭉 적어 보고, 그중 끝까지 해낼 것 하나에만 표시해 보세요.
+```
+
+#### lunar_1940 / year
+
+- 상태: abstain; 사유: flow_checker_failed; 원래 엔진 사유: [].
+- 갈래: wealth|resource; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2024-02-04T17:27:07.586468+09:00","end_exclusive":"2025-02-03T23:10:28.141027+09:00","start_date":"2024-02-04","end_date":"2025-02-03","solar_year":2024,"reference_date":"2024-06-15","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: `year.summary.wealth|resource.headline`, `year.summary.wealth|resource.text`, `year.topic.love.wealth`, `year.topic.money.wealth`, `year.topic.work.wealth`, `year.practice.wealth`.
+- 검사: `{"passed":false,"character_count":229,"forbidden_matches":[],"term_count":0,"length_passed":true,"forbidden_passed":true,"terms_passed":true,"questions_passed":true,"no_hanja":true,"no_parentheses":true,"no_numeric_score":true,"daman_passed":true,"minute_time_passed":true,"connector_passed":true,"endings_passed":false,"repeated_endings":{},"consecutive_endings":[{"sentence_start1":2,"word":"돼요"},{"sentence_start1":3,"word":"돼요"}],"limitation":"Lexical/template checks, not personality truth or semantic safety proof","headings_passed":true,"flow_words_passed":true}`.
+
+```text
+### 올해 · 벌기와 채우기 사이에서 고민하는 해
+
+현실적인 결과를 챙기고 싶은 마음과, 잠시 쉬며 배우고 싶은 마음이 함께 와요. 지금 벌 것인지, 나중을 위해 배울 것인지 고민하게 돼요.
+
+**연애**
+연애에서는 좋아하는 마음과 현실적인 조건을 함께 따져 보게 돼요.
+
+**돈**
+돈에서는 들어오고 나가는 돈을 자주 들여다보게 돼요.
+
+**일**
+일에서는 새로 벌이기보다, 해 둔 일을 마무리하고 결과를 챙기게 돼요.
+
+**이렇게 해 보세요**
+휴대폰 메모장이나 가계부 앱에 한 달 동안 들어온 돈과 나간 돈을 적어 보세요.
+```
+
+#### lunar_1940 / next_year
+
+- 상태: abstain; 사유: flow_checker_failed; 원래 엔진 사유: [].
+- 갈래: wealth|power; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2025-02-03T23:10:28.141027+09:00","end_exclusive":"2026-02-04T05:02:07.996240+09:00","start_date":"2025-02-03","end_date":"2026-02-04","solar_year":2025,"reference_date":"2025-02-04","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root","requested_reference_date":"2024-06-15"}`.
+- 무시된 주제: `[]`; 이유: 없음.
+- 선택 관계: `[]`.
+- 사용 조각: `year.summary.wealth|power.headline`, `year.summary.wealth|power.text`, `year.topic.love.wealth`, `year.topic.money.wealth`, `year.topic.work.wealth`, `year.practice.wealth`.
+- 검사: `{"passed":false,"character_count":215,"forbidden_matches":[],"term_count":0,"length_passed":true,"forbidden_passed":true,"terms_passed":true,"questions_passed":true,"no_hanja":true,"no_parentheses":true,"no_numeric_score":true,"daman_passed":true,"minute_time_passed":true,"connector_passed":true,"endings_passed":false,"repeated_endings":{},"consecutive_endings":[{"sentence_start1":3,"word":"돼요"}],"limitation":"Lexical/template checks, not personality truth or semantic safety proof","headings_passed":true,"flow_words_passed":true}`.
+
+```text
+### 내년 · 결과와 책임을 함께 챙기는 해
+
+돈과 결과를 따지는 동시에, 마감과 규칙도 신경 써야 해요. 할 일도 늘고, 돈 관리에 쓰는 신경도 함께 늘어요.
+
+**연애**
+연애에서는 좋아하는 마음과 현실적인 조건을 함께 따져 보게 돼요.
+
+**돈**
+돈에서는 들어오고 나가는 돈을 자주 들여다보게 돼요.
+
+**일**
+일에서는 새로 벌이기보다, 해 둔 일을 마무리하고 결과를 챙기게 돼요.
+
+**이렇게 해 보세요**
+휴대폰 메모장이나 가계부 앱에 한 달 동안 들어온 돈과 나간 돈을 적어 보세요.
+```
+
+#### lunar_1940 / month
+
+- 상태: ok; 사유: 없음; 원래 엔진 사유: [].
+- 갈래: peer|power; basis: engine_stem_and_branch_main_ten_gods.
+- 기간 메타데이터: `{"start":"2024-06-05T13:09:53.503477+09:00","end_exclusive":"2024-07-06T23:20:03.079549+09:00","start_date":"2024-06-05","end_date":"2024-07-06","solar_year":2024,"reference_date":"2024-06-15","boundary_source":"engine_solar_term_provider","time_mode":"observed","boundary_precision":"engine_numerical_root"}`.
+- 무시된 주제: `["love","money","work"]`; 이유: month_has_no_topic_cards.
+- 선택 관계: `[]`.
+- 사용 조각: `month.headline.peer`, `month.opener.peer`, `year.practice.peer`.
+- 검사: `{"passed":true,"character_count":59,"forbidden_matches":[],"term_count":0,"length_passed":true,"forbidden_passed":true,"terms_passed":true,"questions_passed":true,"no_hanja":true,"no_parentheses":true,"no_numeric_score":true,"daman_passed":true,"minute_time_passed":true,"connector_passed":true,"endings_passed":true,"repeated_endings":{},"consecutive_endings":[],"limitation":"Lexical/template checks, not personality truth or semantic safety proof","headings_passed":true,"flow_words_passed":true}`.
+
+```text
+### 이번 달 · 내 속도를 챙기는 달
+
+이번 달은 내 속도를 챙기고 싶어지는 달이에요.
+
+**이렇게 해 보세요**
+달력에 내 일정만 있는 날을 한 달에 하루씩 정해 두세요.
+```
+
+### v0.4.0 검증 기록
+
+- 신규 금지 패턴 테스트를 먼저 실행: 4개 테스트, 31개 하위 실패. `tests-v13-v040-red.log` 보존. 검사 추가 후 해당 실패 해소.
+- 중간 단위 실행: 32개 테스트 중 29개 통과, 엔진 환경 변수 없는 실행에서 통합 3개 의도된 생략. `tests-v13-v040-unit-final.log`.
+- 전체 테스트: **220건 통과, 생략 0건, 286.693초**. `tests-v13-v040-all.log`. 엔진 통합 3건 및 기존 모든 풀이 회귀 포함. 표시 9건 통과가 아니라 현재 6건 표시/6건 보류를 정확히 유지하는지 검사했다.
+- 종료 해시 재확인: 승인 흐름 해시 및 기본·생활·빈자리·기질 카드 기존 해시 모두 일치. 엔진 Git 상태 무변경.
+- 보관소 검사: 68개 사본, 12개 오류 기록, 204개 로컬 링크 검사 통과. 질문 오탐 E-014는 미해결 상태이며 이번 회귀 통과를 수정 완료로 올리지 않았다.
+- 개인 입력 실행/저장 없음, push 없음. 엔진 원문 출처 및 운영 판정 승인 상태 변경 없음.

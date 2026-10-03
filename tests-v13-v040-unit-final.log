@@ -1,0 +1,37 @@
+test_engine_solar_term_boundaries_and_january_next_year (test_v13_flow.FlowEngineTests.test_engine_solar_term_boundaries_and_january_next_year) ... skipped 'Set SAJU_ENGINE_PATH for flow integration'
+test_real_cli_month_ignores_topics (test_v13_flow.FlowEngineTests.test_real_cli_month_ignores_topics) ... skipped 'Set SAJU_ENGINE_PATH for flow integration'
+test_twelve_flow_goldens_replay (test_v13_flow.FlowEngineTests.test_twelve_flow_goldens_replay) ... skipped 'Set SAJU_ENGINE_PATH for flow integration'
+test_cli_flow_and_topic_dedup_and_no_forwarding (test_v13_flow.FlowTests.test_cli_flow_and_topic_dedup_and_no_forwarding) ... ok
+test_disagreeing_period_and_duplicate_coverage_abstain (test_v13_flow.FlowTests.test_disagreeing_period_and_duplicate_coverage_abstain) ... ok
+test_engine_abstention_never_rendered (test_v13_flow.FlowTests.test_engine_abstention_never_rendered) ... ok
+test_engine_ten_gods_not_recalculated (test_v13_flow.FlowTests.test_engine_ten_gods_not_recalculated) ... ok
+test_exact_length_boundaries_and_valid_year_without_topics (test_v13_flow.FlowTests.test_exact_length_boundaries_and_valid_year_without_topics) ... ok
+test_flow_source_skips_parent_abstention_without_loading_periods (test_v13_flow.FlowTests.test_flow_source_skips_parent_abstention_without_loading_periods) ... ok
+test_hash_pin (test_v13_flow.FlowTests.test_hash_pin) ... ok
+test_missing_observation_never_fabricates_absence (test_v13_flow.FlowTests.test_missing_observation_never_fabricates_absence) ... ok
+test_month_ignores_topics (test_v13_flow.FlowTests.test_month_ignores_topics) ... ok
+test_month_matches_layout_and_has_no_dates (test_v13_flow.FlowTests.test_month_matches_layout_and_has_no_dates) ... ok
+test_noncommon_hour_clash_is_not_used (test_v13_flow.FlowTests.test_noncommon_hour_clash_is_not_used) ... ok
+test_optional_error_isolated_and_not_echoed (test_v13_flow.FlowTests.test_optional_error_isolated_and_not_echoed) ... ok
+test_relation_priority_and_year_month_caps (test_v13_flow.FlowTests.test_relation_priority_and_year_month_caps) ... ok
+test_same_inputs_are_deterministic_and_unchanged (test_v13_flow.FlowTests.test_same_inputs_are_deterministic_and_unchanged) ... ok
+test_self_punishment_is_not_requested_three_punishment_pair (test_v13_flow.FlowTests.test_self_punishment_is_not_requested_three_punishment_pair) ... ok
+test_short_general_is_omitted_without_padding (test_v13_flow.FlowTests.test_short_general_is_omitted_without_padding) ... ok
+test_three_combination_requires_three_distinct_members (test_v13_flow.FlowTests.test_three_combination_requires_three_distinct_members) ... ok
+test_title_and_markdown_not_endings_but_digits_still_rejected (test_v13_flow.FlowTests.test_title_and_markdown_not_endings_but_digits_still_rejected) ... ok
+test_unapproved_ten_god_and_wrong_day_abstain (test_v13_flow.FlowTests.test_unapproved_ten_god_and_wrong_day_abstain) ... ok
+test_unknown_or_missing_reference_candidate_abstains (test_v13_flow.FlowTests.test_unknown_or_missing_reference_candidate_abstains) ... ok
+test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) ... ok
+test_approved_hash_and_version (test_v13_life.V13LifeTests.test_approved_hash_and_version) ... ok
+test_updated_wording_keeps_context_specific_meaning (test_v13_life.V13LifeTests.test_updated_wording_keeps_context_specific_meaning) ... ok
+test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) ... ok
+test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) ... ok
+test_card_scan_has_only_reported_existing_collision (test_v13_style.StyleTests.test_card_scan_has_only_reported_existing_collision) ... ok
+test_existing_life_card_collision_is_not_exempted_or_rewritten (test_v13_style.StyleTests.test_existing_life_card_collision_is_not_exempted_or_rewritten) ... ok
+test_flow_headings_are_not_exempt (test_v13_style.StyleTests.test_flow_headings_are_not_exempt) ... ok
+test_similar_approved_phrases_are_not_banned (test_v13_style.StyleTests.test_similar_approved_phrases_are_not_banned) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.634s
+
+OK (skipped=3)

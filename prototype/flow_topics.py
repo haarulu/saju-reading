@@ -7,7 +7,7 @@ from reading import MATERIALS, STEMS, active_ten
 from main_qi import MAIN_STEMS
 from topics import check_topic, load_topic_cards
 
-FLOW_HASH='7a19006ccdad904b66c22650aa6b2e4acd497bedfb4755518e5df59d2d4d2a2b'
+FLOW_HASH='464eba3f17506fbbb9a86e0fc71728e2e0b32967b55fbfa66050a4cd6965cfff'
 LABELS={'year':'올해','next_year':'내년','month':'이번 달'}
 TOPICS={'love':'연애','money':'돈','work':'일'}
 # Reading-only topology, not transformation: 통용 표, 원문 출처 확인 필요.
@@ -33,7 +33,7 @@ def prose(body):
 
 def check_flow(body, mode, with_topics):
     text=prose(body)
-    minimum,maximum=(60,250) if mode=='month' else (120,650 if with_topics else 450)
+    minimum,maximum=(50,250) if mode=='month' else (80,650 if with_topics else 450)
     checks=check_topic(text,minimum,maximum)
     # Headings are exempt only from sentence endings/length, never lexical safety.
     lexical=check_topic(body,0,10000)

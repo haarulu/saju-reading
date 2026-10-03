@@ -1,0 +1,74 @@
+[
+  {
+    "fixture": "ordinary",
+    "mode": "year",
+    "status": "ok",
+    "sha256": "9c8656eab63116a34200aed5a7b715c37451657d1f5d317a1800f77a68c9f6c6"
+  },
+  {
+    "fixture": "ordinary",
+    "mode": "next_year",
+    "status": "abstain",
+    "sha256": "b604b9f1ee6d9310525abc3c2a15997eb61f4284fb3e1f03043541573f6588ee"
+  },
+  {
+    "fixture": "ordinary",
+    "mode": "month",
+    "status": "ok",
+    "sha256": "2f4b91f06c584c97cb8836864187ee62f24f508f470a411f337c7d357cc2de6d"
+  },
+  {
+    "fixture": "unknown_classified",
+    "mode": "year",
+    "status": "abstain",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "fixture": "unknown_classified",
+    "mode": "next_year",
+    "status": "abstain",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "fixture": "unknown_classified",
+    "mode": "month",
+    "status": "abstain",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "fixture": "ipchun_before",
+    "mode": "year",
+    "status": "ok",
+    "sha256": "1ef7478685ed260cb9c7ff2186bbf26b004c1105e0c4e4c032ee754267726f22"
+  },
+  {
+    "fixture": "ipchun_before",
+    "mode": "next_year",
+    "status": "ok",
+    "sha256": "b4bf15f4a3446493a2386e2e3b54254be68d20fea29245bf8a61566c928c3c41"
+  },
+  {
+    "fixture": "ipchun_before",
+    "mode": "month",
+    "status": "ok",
+    "sha256": "bcf223395b1834e5c6e0101cd488c66f6d179f87004db5958d262a131af53a9d"
+  },
+  {
+    "fixture": "lunar_1940",
+    "mode": "year",
+    "status": "abstain",
+    "sha256": "111c5fc53116c786f9eafaf611a3212312434d380277c4ddad5f99f356225397"
+  },
+  {
+    "fixture": "lunar_1940",
+    "mode": "next_year",
+    "status": "abstain",
+    "sha256": "336363068862fdb69b08f8a4a2e56698f3a723151bf21ef910b70a4417b00777"
+  },
+  {
+    "fixture": "lunar_1940",
+    "mode": "month",
+    "status": "ok",
+    "sha256": "d2c53b3c6831b1111fb3afb6bd2a92226cd1731856988660e67f10f031674b56"
+  }
+]

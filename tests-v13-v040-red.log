@@ -1,0 +1,287 @@
+test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) ... 
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_topic at 0x0000025C756339C0>, pattern='지기 쉬워요') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_topic at 0x0000025C756339C0>, pattern='일이 생길 수') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_topic at 0x0000025C756339C0>, pattern='필요해지') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_topic at 0x0000025C756339C0>, pattern='자리에 설') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_topic at 0x0000025C756339C0>, pattern='할 일이 생기기 쉬워') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAA20>, pattern='지기 쉬워요') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAA20>, pattern='일이 생길 수') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAA20>, pattern='필요해지') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAA20>, pattern='자리에 설') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAA20>, pattern='할 일이 생기기 쉬워') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_lack at 0x0000025C756C8540>, pattern='지기 쉬워요') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_lack at 0x0000025C756C8540>, pattern='일이 생길 수') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_lack at 0x0000025C756C8540>, pattern='필요해지') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_lack at 0x0000025C756C8540>, pattern='자리에 설') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_lack at 0x0000025C756C8540>, pattern='할 일이 생기기 쉬워') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAAC0>, pattern='지기 쉬워요') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAAC0>, pattern='일이 생길 수') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAAC0>, pattern='필요해지') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAAC0>, pattern='자리에 설') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAAC0>, pattern='할 일이 생기기 쉬워') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAB60>, pattern='지기 쉬워요') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAB60>, pattern='일이 생길 수') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAB60>, pattern='필요해지') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAB60>, pattern='자리에 설') ... FAIL
+  test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAB60>, pattern='할 일이 생기기 쉬워') ... FAIL
+test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) ... 
+  test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) (pattern='지기 쉬워요') ... FAIL
+  test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) (pattern='일이 생길 수') ... FAIL
+  test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) (pattern='필요해지') ... FAIL
+  test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) (pattern='자리에 설') ... FAIL
+  test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) (pattern='할 일이 생기기 쉬워') ... FAIL
+test_flow_headings_are_not_exempt (test_v13_style.StyleTests.test_flow_headings_are_not_exempt) ... FAIL
+test_similar_approved_phrases_are_not_banned (test_v13_style.StyleTests.test_similar_approved_phrases_are_not_banned) ... ok
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_topic at 0x0000025C756339C0>, pattern='지기 쉬워요')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '지기 쉬워요' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_topic at 0x0000025C756339C0>, pattern='일이 생길 수')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '일이 생길 수' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_topic at 0x0000025C756339C0>, pattern='필요해지')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '필요해지' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_topic at 0x0000025C756339C0>, pattern='자리에 설')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '자리에 설' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_topic at 0x0000025C756339C0>, pattern='할 일이 생기기 쉬워')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '할 일이 생기기 쉬워' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAA20>, pattern='지기 쉬워요')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '지기 쉬워요' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAA20>, pattern='일이 생길 수')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '일이 생길 수' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAA20>, pattern='필요해지')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '필요해지' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAA20>, pattern='자리에 설')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '자리에 설' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAA20>, pattern='할 일이 생기기 쉬워')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '할 일이 생기기 쉬워' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_lack at 0x0000025C756C8540>, pattern='지기 쉬워요')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '지기 쉬워요' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_lack at 0x0000025C756C8540>, pattern='일이 생길 수')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '일이 생길 수' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_lack at 0x0000025C756C8540>, pattern='필요해지')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '필요해지' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_lack at 0x0000025C756C8540>, pattern='자리에 설')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '자리에 설' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function check_lack at 0x0000025C756C8540>, pattern='할 일이 생기기 쉬워')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '할 일이 생기기 쉬워' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAAC0>, pattern='지기 쉬워요')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '지기 쉬워요' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAAC0>, pattern='일이 생길 수')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '일이 생길 수' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAAC0>, pattern='필요해지')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '필요해지' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAAC0>, pattern='자리에 설')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '자리에 설' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAAC0>, pattern='할 일이 생기기 쉬워')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '할 일이 생기기 쉬워' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAB60>, pattern='지기 쉬워요')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '지기 쉬워요' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAB60>, pattern='일이 생길 수')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '일이 생길 수' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAB60>, pattern='필요해지')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '필요해지' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAB60>, pattern='자리에 설')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '자리에 설' not found in []
+
+======================================================================
+FAIL: test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) (check=<function StyleTests.test_all_topic_checkers_reject_each_literal_pattern.<locals>.<lambda> at 0x0000025C756CAB60>, pattern='할 일이 생기기 쉬워')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 35, in test_all_topic_checkers_reject_each_literal_pattern
+    self.assertIn(pattern,result['forbidden_matches'])
+AssertionError: '할 일이 생기기 쉬워' not found in []
+
+======================================================================
+FAIL: test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) (pattern='지기 쉬워요')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 24, in test_basic_rejects_each_literal_pattern
+    self.assertIn(pattern,checks['forbidden_matches'])
+AssertionError: '지기 쉬워요' not found in []
+
+======================================================================
+FAIL: test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) (pattern='일이 생길 수')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 24, in test_basic_rejects_each_literal_pattern
+    self.assertIn(pattern,checks['forbidden_matches'])
+AssertionError: '일이 생길 수' not found in []
+
+======================================================================
+FAIL: test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) (pattern='필요해지')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 24, in test_basic_rejects_each_literal_pattern
+    self.assertIn(pattern,checks['forbidden_matches'])
+AssertionError: '필요해지' not found in []
+
+======================================================================
+FAIL: test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) (pattern='자리에 설')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 24, in test_basic_rejects_each_literal_pattern
+    self.assertIn(pattern,checks['forbidden_matches'])
+AssertionError: '자리에 설' not found in []
+
+======================================================================
+FAIL: test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) (pattern='할 일이 생기기 쉬워')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 24, in test_basic_rejects_each_literal_pattern
+    self.assertIn(pattern,checks['forbidden_matches'])
+AssertionError: '할 일이 생기기 쉬워' not found in []
+
+======================================================================
+FAIL: test_flow_headings_are_not_exempt (test_v13_style.StyleTests.test_flow_headings_are_not_exempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v13_style.py", line 41, in test_flow_headings_are_not_exempt
+    self.assertFalse(result['headings_passed'])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.056s
+
+FAILED (failures=31)
