@@ -31,23 +31,30 @@ pinned dependencies; do not install or download data implicitly.
 - `--reference-date`: today in Korea by default; `none` disables this optional
   calculation for exact historical fixture replay. An unavailable reference must
   not discard the natal reading.
-- `--topic temperament relationship work`: append any selected topics in input
+- `--topic temperament love money work`: append any selected topics in input
   order after the basic reading, with one final disclaimer. The option can repeat;
   duplicates are removed. Omit it for exactly the v07 output. No topics are sent
   to the engine, and no LLM is called.
 
-Topic selection uses explicit visible stem ten gods (year/month/hour, excluding
-the day master). The current engine does **not** label principal-qi branch ten gods,
-so metadata records `basis=stems_only`; hidden-stem order is never used to invent
-that field. Without month principal qi, count ties use peer/output/wealth/power/
-resource priority from the approved topic card. For unknown time, disagreeing
-candidates are recounted without the hour; continued disagreement omits the topic.
-The family is a card-selection count, not a strength or useful-god verdict.
+Topic counts use year/month/hour stems plus four main-qi branches, reusing the
+engine's explicit ten gods. The user-approved reading-only main table and its
+limited provenance are documented in prototype/MAIN-QI-SOURCE.md. Metadata records
+`basis=stems_and_branch_main`; hidden-stem list order never selects main qi.
+Invalid main matches are excluded and recorded. Month main family breaks ties
+among the leaders, then peer/output/wealth/power/resource order applies.
+Unknown-time dominant-family disagreement retries without both hour stem and
+branch. Other life fragments use only common results of original candidates.
+Partial counts cannot establish zero-count life claims. Counts are not force,
+useful-god selection or predictive evidence.
 
-Each topic has its own 100..250-character/no-question check plus the existing
+Temperament has a 100..250-character budget; love/money/work have 100..450.
+Each topic has its own no-question check plus the existing
 forbidden vocabulary, terminology and ending rules. The base reading keeps its
 original separate length budget; combined output may exceed 800 characters.
 Rejected/ambiguous topics are omitted without discarding a valid base reading.
+Only exact approved life flow fragments permit the duration `10년`; other digits
+and numeric scores are rejected. The old relationship/work cards remain as
+historical data, not active CLI topics. Health is not a topic.
 Structured selection/count/reason metadata is available from `topics.assemble_topic`;
 the CLI prints text only and does not save metadata or personal data.
 
@@ -83,6 +90,8 @@ in the repository. The bundled fixtures are synthetic regression inputs only.
 - `REPORT-repo-setup.md`: setup scope, verification and remaining historical paths.
 - `REPORT-v07.md`: engine invocation, approved wording changes and end-to-end checks.
 - `REPORT-v08.md`: topic selection, twelve complete synthetic examples and checks.
+- `REPORT-v09.md`: approved main table and family-selection changes.
+- `REPORT-v10.md`: life-topic rules, twelve complete examples and checks.
 
 Start with this README. Copied historical reports and instructions retain their
 original workspace paths as evidence, not as current executable setup commands.

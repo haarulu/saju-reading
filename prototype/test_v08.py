@@ -160,27 +160,27 @@ class V08Tests(unittest.TestCase):
         out = io.StringIO()
         with patch.object(cli, 'load_engine', return_value=engine), contextlib.redirect_stdout(out):
             code = cli.main(['--date', '1990-05-17', '--place', '126.978', '--gender', 'male',
-                             '--topic', 'relationship', 'work', '--topic', 'relationship'])
+                             '--topic', 'temperament', '--topic', 'temperament'])
         self.assertEqual(code, 0)
         self.assertNotIn('topic', capture[0])
         self.assertNotIn('topics', capture[0])
         self.assertTrue(out.getvalue().startswith(assemble(p)['body']))
-        self.assertEqual(out.getvalue().count('관계에서 드러나는 모습'), 1)
+        self.assertEqual(out.getvalue().count('내 기질 더 깊이'), 1)
         self.assertEqual(out.getvalue().count(self.cards['required_disclaimer']), 1)
 
     def test_failed_topic_keeps_base_reading(self):
         out = io.StringIO()
         with patch.object(cli, 'load_engine', return_value=lambda _: self.sources['ordinary']), \
                 patch('topics.check_topic', return_value={'passed': False}), contextlib.redirect_stdout(out):
-            code = cli.main(['--date', '1990-05-17', '--place', '126.978', '--gender', 'male', '--topic', 'work'])
+            code = cli.main(['--date', '1990-05-17', '--place', '126.978', '--gender', 'male', '--topic', 'temperament'])
         self.assertEqual(code, 0)
         self.assertIn(assemble(self.sources['ordinary'])['body'], out.getvalue())
-        self.assertNotIn('일과 재능', out.getvalue())
+        self.assertNotIn('내 기질 더 깊이', out.getvalue())
 
 
 @unittest.skipUnless(os.environ.get('SAJU_ENGINE_PATH'), 'Set SAJU_ENGINE_PATH for topic integration')
 class V08EngineTests(unittest.TestCase):
-    def test_four_real_engine_runs_with_all_three_topics(self):
+    def test_four_real_engine_runs_with_current_topics(self):
         from test_v07 import arguments
         folder = Path(__file__).resolve().parent
         requests = {}
@@ -189,14 +189,17 @@ class V08EngineTests(unittest.TestCase):
                 requests[case['id']] = case['input']
         base = json.loads((folder / 'goldens-v07.json').read_text(encoding='utf-8'))['cases']
         saved = json.loads((folder / 'goldens-v09-topics.json').read_text(encoding='utf-8'))['cases']
+        life = json.loads((folder / 'goldens-v10-life.json').read_text(encoding='utf-8'))['cases']
         for case in base:
             key = case['fixture']
             with self.subTest(fixture=key):
                 run = subprocess.run([sys.executable, '-B', '-s', '-X', 'utf8', str(folder / 'run_reading.py'),
-                                      *arguments(requests[key]), '--topic', 'temperament', 'relationship', 'work'],
+                                      *arguments(requests[key]), '--topic', 'temperament', 'love', 'money', 'work'],
                                      capture_output=True, text=True, encoding='utf-8', timeout=240)
                 parts = [case['reading']['body']]
-                parts += [c['label'] + '\n' + c['body'] for c in saved if c['fixture'] == key and c['status'] == 'ok']
+                parts += [c['label'] + '\n' + c['body'] for c in saved if c['fixture'] == key
+                          and c['topic']=='temperament' and c['status'] == 'ok']
+                parts += [c['label'] + '\n' + c['body'] for c in life if c['fixture']==key and c['status']=='ok']
                 parts += [case['reading']['disclaimer']]
                 self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
                 self.assertEqual(run.stderr, '')

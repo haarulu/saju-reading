@@ -59,14 +59,14 @@ def select_family(payload, cards):
     return result
 
 
-def check_topic(body):
+def check_topic(body, minimum=100, maximum=250):
     """Existing lexical/end-word rules, with independent 100..250/no-question budget."""
     forbidden = [word for word in FORBIDDEN if word in body]
     terms = re.findall('|'.join(sorted(map(re.escape, TERMS), key=len, reverse=True)), body)
     # A standalone "나요" in "힘이 나요" is a declarative verb, not a question.
     question = bool(re.search(r'[?？]|[가-힣]+(?:나요|까요|습니까)\s*[.!。]?(?:\s|$)', body))
     endings = check_endings(body)
-    checks = dict(length_passed=100 <= len(body) <= 250,
+    checks = dict(length_passed=minimum <= len(body) <= maximum,
                   forbidden_passed=not forbidden, terms_passed=len(terms) <= 2,
                   questions_passed=not question,
                   no_hanja=not re.search('[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U000323af]', body),
