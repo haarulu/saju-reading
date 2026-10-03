@@ -12,7 +12,7 @@ class V04Tests(unittest.TestCase):
         cls.cases = fixtures()
 
     def test_card_pin_and_version(self):
-        self.assertEqual(load_cards()['version'], '0.3.2')
+        self.assertEqual(load_cards()['version'], '0.3.3')
 
     def test_multiple_dominant_largest_and_tie(self):
         for counts, expected in [([4, 3, 1, 0, 0], 'dominant_wood'),

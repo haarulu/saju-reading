@@ -15,7 +15,7 @@ class V06Tests(unittest.TestCase):
         return next(s for s in assemble(p, cards)['sections'] if s['id'] == name)
 
     def test_card_version(self):
-        self.assertEqual(self.cards['version'], '0.3.2')
+        self.assertEqual(self.cards['version'], '0.3.3')
 
     def test_punishment_variant_is_deterministic(self):
         for key in ('ordinary', 'ipchun_before', 'lunar_1940'):

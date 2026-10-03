@@ -1,0 +1,13 @@
+sssss.............F.....
+======================================================================
+FAIL: test_optional_abstention_preserves_other_sections (test_v07.V07UnitTests.test_optional_abstention_preserves_other_sections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v07.py", line 158, in test_optional_abstention_preserves_other_sections
+    self.assertEqual(code, 0)
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.134s
+
+FAILED (failures=1, skipped=5)

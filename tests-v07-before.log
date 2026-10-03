@@ -1,0 +1,799 @@
+EEEEEEEEEEEEEEE.EEEE.EEEEEEEEEEEEE.EEEEEEEEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: setUpClass (test_reading.ReadingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_reading.py", line 24, in setUpClass
+    cls.cards = load_cards()
+                ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_abstained_parent_stays_abstained_even_with_multiple_days (test_v02.RevisionTests.test_abstained_parent_stays_abstained_even_with_multiple_days)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 54, in test_abstained_parent_stays_abstained_even_with_multiple_days
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_aggregate_strength_is_not_rescored_for_day_groups (test_v02.RevisionTests.test_aggregate_strength_is_not_rescored_for_day_groups)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 102, in test_aggregate_strength_is_not_rescored_for_day_groups
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_combination_claim_needs_real_day_endpoint (test_v02.RevisionTests.test_combination_claim_needs_real_day_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 115, in test_combination_claim_needs_real_day_endpoint
+    self.assertNotIn('relations.stem_combination_day_master', assemble(source)['used_card_ids'])
+                                                              ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_coverage_does_not_count_duplicate_interval (test_v02.RevisionTests.test_coverage_does_not_count_duplicate_interval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 62, in test_coverage_does_not_count_duplicate_interval
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_coverage_overlap_abstains_not_probability (test_v02.RevisionTests.test_coverage_overlap_abstains_not_probability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 70, in test_coverage_overlap_abstains_not_probability
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_day_combination_used_only_if_observed (test_v02.RevisionTests.test_day_combination_used_only_if_observed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 29, in test_day_combination_used_only_if_observed
+    self.assertIn('relations.stem_combination_day_master', assemble(source)['used_card_ids'])
+                                                           ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_equal_luck_themes_keep_two_sources_without_repeating_phrase (test_v02.RevisionTests.test_equal_luck_themes_keep_two_sources_without_repeating_phrase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 122, in test_equal_luck_themes_keep_two_sources_without_repeating_phrase
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_fake_percentage_and_score_rejected (test_v02.RevisionTests.test_fake_percentage_and_score_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 93, in test_fake_percentage_and_score_rejected
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_image_full_phrase_only_once (test_v02.RevisionTests.test_image_full_phrase_only_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 19, in test_image_full_phrase_only_once
+    result = assemble(self.cases['ordinary'])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_missing_intervals_cannot_get_percentage (test_v02.RevisionTests.test_missing_intervals_cannot_get_percentage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 78, in test_missing_intervals_cannot_get_percentage
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_no_developer_phrases_or_unrelated_closing (test_v02.RevisionTests.test_no_developer_phrases_or_unrelated_closing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 14, in test_no_developer_phrases_or_unrelated_closing
+    result = assemble(self.cases['ordinary'])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_no_representative_hour_inside_large_group (test_v02.RevisionTests.test_no_representative_hour_inside_large_group)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 107, in test_no_representative_hour_inside_large_group
+    result = assemble(self.cases['unknown_classified'])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_normal_lower_bound_is_400 (test_v02.RevisionTests.test_normal_lower_bound_is_400)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 48, in test_normal_lower_bound_is_400
+    result = assemble(self.cases['ipchun_before'])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_groups_and_coverage (test_v02.RevisionTests.test_unknown_groups_and_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v02.py", line 34, in test_unknown_groups_and_coverage
+    result = assemble(self.cases['unknown_classified'])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_abstained_parent_does_not_select_balance (test_v03.V03Tests.test_abstained_parent_does_not_select_balance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v03.py", line 64, in test_abstained_parent_does_not_select_balance
+    self.assertFalse(any(x.startswith('element_balance.') for x in assemble(source)['used_card_ids']))
+                                                                   ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_balance_is_last_and_at_most_one (test_v03.V03Tests.test_balance_is_last_and_at_most_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v03.py", line 68, in test_balance_is_last_and_at_most_one
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_card_version (test_v03.V03Tests.test_card_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v03.py", line 13, in test_card_version
+    self.assertEqual(load_cards()['version'], '0.3.2')
+                     ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_clear_closing_and_no_connector (test_v03.V03Tests.test_clear_closing_and_no_connector)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v03.py", line 38, in test_clear_closing_and_no_connector
+    result = assemble(self.cases['ordinary'])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_dominant_beats_missing (test_v03.V03Tests.test_dominant_beats_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v03.py", line 52, in test_dominant_beats_missing
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_element_selection (test_v03.V03Tests.test_element_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v03.py", line 21, in test_element_selection
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_missing_counts_do_not_mean_zero (test_v03.V03Tests.test_missing_counts_do_not_mean_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v03.py", line 47, in test_missing_counts_do_not_mean_zero
+    self.assertFalse(any(x.startswith('element_balance.') for x in assemble(source)['used_card_ids']))
+                                                                   ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_time_label_tampering_and_health_rejected (test_v03.V03Tests.test_time_label_tampering_and_health_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v03.py", line 90, in test_time_label_tampering_and_health_rejected
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_two_dominant_elements_use_approved_pair (test_v03.V03Tests.test_two_dominant_elements_use_approved_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v03.py", line 28, in test_two_dominant_elements_use_approved_pair
+    self.assertIn('element_balance.pair_wood_fire', assemble(source)['used_card_ids'])
+                                                    ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_uses_card_time_label_not_percentage (test_v03.V03Tests.test_unknown_uses_card_time_label_not_percentage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v03.py", line 32, in test_unknown_uses_card_time_label_not_percentage
+    result = assemble(source)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unsupported_method_no_new_force_inference (test_v03.V03Tests.test_unsupported_method_no_new_force_inference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v03.py", line 59, in test_unsupported_method_no_new_force_inference
+    self.assertFalse(any(x.startswith('element_balance.') for x in assemble(source)['used_card_ids']))
+                                                                   ^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_all_ten_pair_cards_and_order (test_v04.V04Tests.test_all_ten_pair_cards_and_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 89, in test_all_ten_pair_cards_and_order
+    cards = load_cards()
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_all_three_length_steps_in_order (test_v04.V04Tests.test_all_three_length_steps_in_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 106, in test_all_three_length_steps_in_order
+    cards = copy.deepcopy(load_cards())
+                          ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_card_pin_and_version (test_v04.V04Tests.test_card_pin_and_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 15, in test_card_pin_and_version
+    self.assertEqual(load_cards()['version'], '0.3.2')
+                     ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_checker_additions_independently_reported (test_v04.V04Tests.test_checker_additions_independently_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 51, in test_checker_additions_independently_reported
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_disclaimer_tampering_fails (test_v04.V04Tests.test_disclaimer_tampering_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 57, in test_disclaimer_tampering_fails
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_length_removals_order_and_no_padding (test_v04.V04Tests.test_length_removals_order_and_no_padding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 73, in test_length_removals_order_and_no_padding
+    cards = copy.deepcopy(load_cards())
+                          ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_minute_labels_approximate_shared_boundary (test_v04.V04Tests.test_minute_labels_approximate_shared_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 35, in test_minute_labels_approximate_shared_boundary
+    r = assemble(self.cases['unknown_classified'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_multiple_dominant_largest_and_tie (test_v04.V04Tests.test_multiple_dominant_largest_and_tie)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 23, in test_multiple_dominant_largest_and_tie
+    self.assertEqual(select_element_balance([c], load_cards())[0], expected)
+                                                 ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_portrait_and_flow_are_card_templates (test_v04.V04Tests.test_portrait_and_flow_are_card_templates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 26, in test_portrait_and_flow_are_card_templates
+    r = assemble(self.cases['ordinary'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_same_day_unknown_varying_balance_stays_common_v05 (test_v04.V04Tests.test_same_day_unknown_varying_balance_stays_common_v05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 128, in test_same_day_unknown_varying_balance_stays_common_v05
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_temperament_card_order (test_v04.V04Tests.test_temperament_card_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 80, in test_temperament_card_order
+    r = assemble(self.cases['ordinary'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_differing_balance_omitted_by_v05 (test_v04.V04Tests.test_unknown_differing_balance_omitted_by_v05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 41, in test_unknown_differing_balance_omitted_by_v05
+    r = assemble(self.cases['unknown_classified'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_layout_keeps_all_candidate_members (test_v04.V04Tests.test_unknown_layout_keeps_all_candidate_members)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 119, in test_unknown_layout_keeps_all_candidate_members
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_noon_zero_minute_and_floor (test_v04.V04Tests.test_unknown_noon_zero_minute_and_floor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 141, in test_unknown_noon_zero_minute_and_floor
+    body = assemble(p)['body']
+           ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_variant_index_uses_known_indices_not_hash_or_random (test_v04.V04Tests.test_variant_index_uses_known_indices_not_hash_or_random)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v04.py", line 63, in test_variant_index_uses_known_indices_not_hash_or_random
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_common_endings_seven_pass_eight_fail (test_v05.V05Tests.test_common_endings_seven_pass_eight_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 28, in test_common_endings_seven_pass_eight_fail
+    self.assertTrue(self.ending_check(seven), word)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 16, in ending_check
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_common_tension_only_when_all_candidates_agree (test_v05.V05Tests.test_common_tension_only_when_all_candidates_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 78, in test_common_tension_only_when_all_candidates_agree
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_disjoint_portraits_have_separate_labels_not_bridged (test_v05.V05Tests.test_disjoint_portraits_have_separate_labels_not_bridged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 163, in test_disjoint_portraits_have_separate_labels_not_bridged
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_historical_same_element_intro (test_v05.V05Tests.test_historical_same_element_intro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 62, in test_historical_same_element_intro
+    body = assemble(self.cases['lunar_1940'])['body']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_other_final_word_two_pass_three_fail (test_v05.V05Tests.test_other_final_word_two_pass_three_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 36, in test_other_final_word_two_pass_three_fail
+    self.assertTrue(self.ending_check('함께 걸어요. 천천히 쉬어요. 다시 걸어요.'))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 16, in ending_check
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_same_day_unknown_is_not_split_for_element_difference (test_v05.V05Tests.test_same_day_unknown_is_not_split_for_element_difference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 55, in test_same_day_unknown_is_not_split_for_element_difference
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_second_same_element_intro (test_v05.V05Tests.test_second_same_element_intro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 70, in test_second_same_element_intro
+    self.assertIn('같은 결의 기운도 곁에 있어요.', assemble(p)['body'])
+                                                   ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_three_consecutive_common_endings_fail (test_v05.V05Tests.test_three_consecutive_common_endings_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 32, in test_three_consecutive_common_endings_fail
+    self.assertFalse(self.ending_check('빛이 있어요. 결이 있어요. 길이 있어요.'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 16, in ending_check
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_common_balance_once (test_v05.V05Tests.test_unknown_common_balance_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 133, in test_unknown_common_balance_once
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_common_flow_once_and_all_pointers (test_v05.V05Tests.test_unknown_common_flow_once_and_all_pointers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 105, in test_unknown_common_flow_once_and_all_pointers
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_flow_wrong_day_or_parent_abstention_not_promoted (test_v05.V05Tests.test_unknown_flow_wrong_day_or_parent_abstention_not_promoted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 126, in test_unknown_flow_wrong_day_or_parent_abstention_not_promoted
+    self.assertNotIn('flow', [s['id'] for s in assemble(p)['sections']])
+                                               ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_length_limits (test_v05.V05Tests.test_unknown_length_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 148, in test_unknown_length_limits
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_noncommon_flow_not_borrowed (test_v05.V05Tests.test_unknown_noncommon_flow_not_borrowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 117, in test_unknown_noncommon_flow_not_borrowed
+    self.assertNotIn('flow', [s['id'] for s in assemble(p)['sections']])
+                                               ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_only_portraits_in_day_sections (test_v05.V05Tests.test_unknown_only_portraits_in_day_sections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 41, in test_unknown_only_portraits_in_day_sections
+    r = assemble(self.cases['unknown_classified'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_unknown_shortfall_not_padded (test_v05.V05Tests.test_unknown_shortfall_not_padded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 140, in test_unknown_shortfall_not_padded
+    r = assemble(p)
+        ^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 161, in assemble
+    cards = load_cards() if cards is None else cards
+            ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: test_version (test_v05.V05Tests.test_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v05.py", line 21, in test_version
+    self.assertEqual(load_cards()['version'], '0.3.2')
+                     ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+======================================================================
+ERROR: setUpClass (test_v06.V06Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v06.py", line 12, in setUpClass
+    cls.cards = load_cards()
+                ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\reading.py", line 34, in load_cards
+    raise ValueError('Material changed; review the draft before updating its pin: ' + name)
+ValueError: Material changed; review the draft before updating its pin: reading-cards-draft-v0.3.json
+
+----------------------------------------------------------------------
+Ran 59 tests in 0.227s
+
+FAILED (errors=58)

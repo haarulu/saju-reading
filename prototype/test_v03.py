@@ -10,7 +10,7 @@ class V03Tests(unittest.TestCase):
         cls.cases = fixtures()
 
     def test_card_version(self):
-        self.assertEqual(load_cards()['version'], '0.3.2')
+        self.assertEqual(load_cards()['version'], '0.3.3')
 
     def test_element_selection(self):
         for counts, expected in [([3, 2, 1, 1, 1], 'dominant_wood'),

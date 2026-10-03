@@ -6,7 +6,7 @@ import re
 
 MATERIALS = Path(__file__).resolve().parent.parent / 'cards'
 SOURCE_HASHES = {
-    'reading-cards-draft-v0.3.json': '954b4ab7e2edfd23dcf28c96cd692ba849016e709d8782bcd31126dcd75ffbeb',
+    'reading-cards-draft-v0.3.json': '40a750c4f8bbce0f00214c6c72f69f01d5e036f4eeae73f3ac0b680c88a87f01',
     'VOICE-GUIDE.md': '4b02bf7369d0507bc9b8d92b7581415229ca5bab45d8891d6b68e7a34c89aa51',
     'CARD-CONTRACT.md': '97b2fc0ed607f96ea756e48fe86b9d9735be8c1e5492e3c2bdd6141d57bd803b',
 }
@@ -161,7 +161,7 @@ def assemble(payload, cards=None, *, _split_days=True):
     cards = load_cards() if cards is None else cards
     sections, omissions = [], []
     calc = payload.get('calculation', {})
-    candidates = calc.get('data', {}).get('candidates', [])
+    candidates = (calc.get('data') or {}).get('candidates', [])
     usable = calc.get('status') == 'ok' and bool(candidates)
     if _split_days and usable and len({c['pillars']['day']['index0'] for c in candidates}) > 1:
         # Keep original parent status and original candidate pointers; never select one day.
@@ -254,7 +254,7 @@ def assemble(payload, cards=None, *, _split_days=True):
                     omit('temperament.' + position, 'unknown_time_also_omitted_by_v031_layout')
                     continue
                 text = ('같은 결의 기운도 곁에 있어요.' if same_element
-                        else '그 기운은 이런 모습으로도 나타나요.' if element in shown_elements
+                        else f'같은 {word} 기운이 이런 모습으로도 나타나요.' if element in shown_elements
                         else f'{word} 기운도 곁에 있어요.') + ' ' + card['also']
                 template = 'ten_second_v04'
             shown_elements.append(element)
@@ -268,7 +268,7 @@ def assemble(payload, cards=None, *, _split_days=True):
         temperament.append(fragment(combination.get('lead', '') + first_sentence(combination['light']), combination_ids,
                                     combination_refs, 'observed_day_combination_v02'))
     strength = payload.get('strength', {})
-    strength_key = STRENGTH_KEYS.get(strength.get('data', {}).get('verdict'))
+    strength_key = STRENGTH_KEYS.get((strength.get('data') or {}).get('verdict'))
     strength_card = cards.get('strength_lee2019', {}).get(strength_key)
     strength_available = bool(usable and strength.get('status') == 'ok' and strength.get('method') == LEE_METHOD and strength_card)
     if strength_available:
@@ -341,7 +341,7 @@ def assemble(payload, cards=None, *, _split_days=True):
         omit('tension', 'no_common_active_clash_or_punishment_card')
 
     luck = payload.get('current_luck', {})
-    results = luck.get('data', {}).get('candidate_results', [])
+    results = (luck.get('data') or {}).get('candidate_results', [])
     choices = []
     choice_days = {}
     candidate_days = {c.get('candidate_id'): STEMS[c['pillars']['day']['stem_index0']] for c in candidates} if usable else {}

@@ -1,0 +1,46 @@
+test_file_write_guard (test_v07.V07EngineTests.test_file_write_guard) ... ok
+test_four_actual_engine_goldens (test_v07.V07EngineTests.test_four_actual_engine_goldens) ... 
+  test_four_actual_engine_goldens (test_v07.V07EngineTests.test_four_actual_engine_goldens) (fixture='ordinary') ... FAIL
+test_nonexistent_lunar_leap_month (test_v07.V07EngineTests.test_nonexistent_lunar_leap_month) ... ok
+test_out_of_range_date_short_message (test_v07.V07EngineTests.test_out_of_range_date_short_message) ... ok
+test_card_hash_version (test_v07.V07UnitTests.test_card_hash_version) ... ok
+test_checker_failure_does_not_publish_body (test_v07.V07UnitTests.test_checker_failure_does_not_publish_body) ... ok
+test_default_today_korea (test_v07.V07UnitTests.test_default_today_korea) ... ok
+test_engine_exception_and_diagnostics_are_private (test_v07.V07UnitTests.test_engine_exception_and_diagnostics_are_private) ... ok
+test_invalid_inputs_do_not_echo_values (test_v07.V07UnitTests.test_invalid_inputs_do_not_echo_values) ... ok
+test_longitude_forwarded (test_v07.V07UnitTests.test_longitude_forwarded) ... ok
+test_lunar_day_30_not_validated_as_solar_february (test_v07.V07UnitTests.test_lunar_day_30_not_validated_as_solar_february) ... ok
+test_lunar_unspecified_leap_stays_unknown (test_v07.V07UnitTests.test_lunar_unspecified_leap_stays_unknown) ... ok
+test_missing_engine_environment (test_v07.V07UnitTests.test_missing_engine_environment) ... ok
+test_missing_engine_path (test_v07.V07UnitTests.test_missing_engine_path) ... ok
+test_only_approved_golden_body_changes (test_v07.V07UnitTests.test_only_approved_golden_body_changes) ... 
+  test_only_approved_golden_body_changes (test_v07.V07UnitTests.test_only_approved_golden_body_changes) (case='ordinary') ... FAIL
+test_optional_abstention_preserves_other_sections (test_v07.V07UnitTests.test_optional_abstention_preserves_other_sections) ... ok
+test_parent_abstention_has_no_natal_prose (test_v07.V07UnitTests.test_parent_abstention_has_no_natal_prose) ... ok
+test_reference_none_omits_field (test_v07.V07UnitTests.test_reference_none_omits_field) ... ok
+test_same_relative_element_new_connector (test_v07.V07UnitTests.test_same_relative_element_new_connector) ... ok
+test_seconds_preserved (test_v07.V07UnitTests.test_seconds_preserved) ... ok
+test_unknown_time_is_none (test_v07.V07UnitTests.test_unknown_time_is_none) ... ok
+
+======================================================================
+FAIL: test_four_actual_engine_goldens (test_v07.V07EngineTests.test_four_actual_engine_goldens) (fixture='ordinary')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v07.py", line 176, in test_four_actual_engine_goldens
+    self.assertEqual(result.stdout, approved_body(case['reading']['body']) + '\n\n' + case['reading']['disclaimer'] + '\n')
+AssertionError: '볕이 무[175 chars]있어요. 같은 쇠 기운이 이런 모습으로도 나타나요. 배운 걸 자기 것으로 익히는 힘[422 chars]다.\n' != '볕이 무[175 chars]있어요. 그 기운은 이런 모습으로도 나타나요. 배운 걸 자기 것으로 익히는 힘도 있[419 chars]다.\n'
+Diff is 1199 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_only_approved_golden_body_changes (test_v07.V07UnitTests.test_only_approved_golden_body_changes) (case='ordinary')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v07.py", line 71, in test_only_approved_golden_body_changes
+    self.assertEqual(result['body'], approved_body(case['reading']['body']))
+AssertionError: '볕이 무[175 chars]있어요. 같은 쇠 기운이 이런 모습으로도 나타나요. 배운 걸 자기 것으로 익히는 힘[368 chars]어줘요.' != '볕이 무[175 chars]있어요. 그 기운은 이런 모습으로도 나타나요. 배운 걸 자기 것으로 익히는 힘도 있[365 chars]어줘요.'
+Diff is 1145 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 21 tests in 54.258s
+
+FAILED (failures=2)

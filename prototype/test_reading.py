@@ -186,9 +186,9 @@ class ReadingTests(unittest.TestCase):
     def test_material_hashes_verified(self):
         self.assertEqual(load_cards()['review_status'], 'draft')
 
-    def test_v06_golden_quality_baseline(self):
+    def test_v07_golden_quality_baseline(self):
         # v04 failures remain in goldens-v04.json and its report.
-        expected = {'ordinary': (586, True), 'unknown_classified': (311, True),
+        expected = {'ordinary': (589, True), 'unknown_classified': (311, True),
                     'ipchun_before': (523, True), 'lunar_1940': (504, True)}
         for key, baseline in expected.items():
             source = self.cases[key]

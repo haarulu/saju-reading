@@ -18,7 +18,7 @@ class V05Tests(unittest.TestCase):
         return validate(p, r)['endings_passed']
 
     def test_version(self):
-        self.assertEqual(load_cards()['version'], '0.3.2')
+        self.assertEqual(load_cards()['version'], '0.3.3')
 
     def test_common_endings_seven_pass_eight_fail(self):
         for word in ('있어요', '있죠', '커요', '이에요', '해요', '줘요', '돼요', '나요'):
