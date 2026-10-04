@@ -19,13 +19,13 @@ class V16Tests(unittest.TestCase):
         cli.load_engine(); cls.payload=fixtures()['ordinary']
 
     def test_approved_versions(self):
-        self.assertEqual(load_life_cards()['version'],'0.2.0')
-        self.assertEqual(load_flow_cards()['version'],'0.5.0')
-        self.assertEqual(load_report_cards()['version'],'0.3.2')
+        self.assertEqual(load_life_cards()['version'],'0.2.1')
+        self.assertEqual(load_flow_cards()['version'],'0.5.1')
+        self.assertEqual(load_report_cards()['version'],'0.3.3')
 
     def test_life_goldens_only_allow_headline_and_status_pair(self):
-        from check_v16_goldens import life_cases, read
-        self.assertEqual(life_cases(),read('goldens-v16-life.json'))
+        from check_v16b_goldens import life_cases, read
+        self.assertEqual(life_cases(),read('goldens-v16b-life.json'))
 
     def test_headline_and_both_pair_items_in_order(self):
         cards=load_life_cards()

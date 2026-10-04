@@ -189,7 +189,7 @@ class V08EngineTests(unittest.TestCase):
                 requests[case['id']] = case['input']
         base = json.loads((folder / 'goldens-v07.json').read_text(encoding='utf-8'))['cases']
         saved = json.loads((folder / 'goldens-v09-topics.json').read_text(encoding='utf-8'))['cases']
-        life = json.loads((folder / 'goldens-v16-life.json').read_text(encoding='utf-8'))['cases']
+        life = json.loads((folder / 'goldens-v16b-life.json').read_text(encoding='utf-8'))['cases']
         lack = json.loads((folder / 'goldens-v11-lack.json').read_text(encoding='utf-8'))['cases']
         for case in base:
             key = case['fixture']

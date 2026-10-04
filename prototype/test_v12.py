@@ -6,7 +6,7 @@ from test_reading import fixtures
 from life_topics import assemble_life, load_life_cards, card_value, candidate_rows
 from reading import variant
 
-PIN='4df7d93ccab6a41b60204a64d5ef80f681f3bc8b046c350faea5ef0100248dc5'
+PIN='9cec34009a2bd2ec50b26ff4cb7809aa06faef933d36b02b2a740bb1ebc0fdc2'
 
 
 class V12Tests(unittest.TestCase):

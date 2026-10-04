@@ -19,7 +19,7 @@ class FlowTests(unittest.TestCase):
                          solar_year=1999,reference_date='2000-01-01')
 
     def test_hash_pin(self):
-        self.assertEqual(load_flow_cards()['version'],'0.5.0')
+        self.assertEqual(load_flow_cards()['version'],'0.5.1')
         self.assertEqual(load_flow_cards()['assembly']['length'],
                          'year_general 본문(제목 제외) 80~450자, 주제 포함 최대 900자, month 50~250자')
         with patch('flow_topics.FLOW_HASH','wrong'),self.assertRaises(ValueError): load_flow_cards()
@@ -214,8 +214,8 @@ class FlowEngineTests(unittest.TestCase):
 
     def test_twelve_flow_goldens_replay(self):
         from check_flow_goldens import collect, fingerprints
-        from check_v16_goldens import verify_flow
-        saved=json.loads(Path(__file__).with_name('goldens-v16-flow.json').read_text(encoding='utf-8'))
+        from check_v16b_goldens import verify_flow
+        saved=json.loads(Path(__file__).with_name('goldens-v16b-flow.json').read_text(encoding='utf-8'))
         expected=saved['cases']
         cases=collect()
         self.assertEqual(fingerprints(cases),expected)

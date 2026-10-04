@@ -1,0 +1,44 @@
+test_flow_pin_and_version (test_v16b.V16bTests.test_flow_pin_and_version) ... ERROR
+test_life_pin_and_version (test_v16b.V16bTests.test_life_pin_and_version) ... ERROR
+test_report_pin_and_version (test_v16b.V16bTests.test_report_pin_and_version) ... ERROR
+
+======================================================================
+ERROR: test_flow_pin_and_version (test_v16b.V16bTests.test_flow_pin_and_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16b.py", line 13, in test_flow_pin_and_version
+    self.assertEqual(load_flow_cards()['version'],'0.5.1')
+                     ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\flow_topics.py", line 21, in load_flow_cards
+    if hashlib.sha256(raw).hexdigest()!=FLOW_HASH: raise ValueError('Flow card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Flow card hash mismatch
+
+======================================================================
+ERROR: test_life_pin_and_version (test_v16b.V16bTests.test_life_pin_and_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16b.py", line 10, in test_life_pin_and_version
+    self.assertEqual(load_life_cards()['version'],'0.2.1')
+                     ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_report_pin_and_version (test_v16b.V16bTests.test_report_pin_and_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16b.py", line 16, in test_report_pin_and_version
+    self.assertEqual(load_report_cards()['version'],'0.3.3')
+                     ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+FAILED (errors=3)

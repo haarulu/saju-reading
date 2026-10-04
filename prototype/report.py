@@ -14,7 +14,7 @@ from life_topics import assemble_life, load_life_cards
 from flow_topics import assemble_flow, load_flow_cards, summary_choice
 from kasi_flow import KasiPeriods, FlowUnavailable
 
-REPORT_HASH='62e1f85c32acc40bcdb899b945958e146744aa33b5d6845a9f38932374bceeb1'
+REPORT_HASH='ee983554d8cc5a3b68a3b016ac7f9e086e9bb06d235cd1e626a0d2bd676620bb'
 HOLD='이 부분은 지금 정보로는 판단하지 않아요.'
 HOLDS={
     'candidate':'가능한 사주 후보의 근거가 달라 이 부분은 판단하지 않아요.',

@@ -7,7 +7,7 @@ from reading import MATERIALS, STEMS, active_ten
 from main_qi import MAIN_STEMS
 from topics import check_topic, load_topic_cards
 
-FLOW_HASH='99f6c4bd23fdd7ba96f7aacdff1f9e4a4459224405fde4636ab5647fed11b839'
+FLOW_HASH='310a61044b7a2d4204027a8e8c9bb294d527a403fd0f7b709fd558f71f018b2c'
 LABELS={'year':'올해','next_year':'내년','month':'이번 달'}
 TOPICS={'love':'연애','money':'돈','work':'일'}
 # Reading-only topology, not transformation: 통용 표, 원문 출처 확인 필요.

@@ -1,0 +1,77 @@
+{
+  "basis": "previous_approved_v16_prose_for_synthetic_regression",
+  "previous_pins": {
+    "life": "4df7d93ccab6a41b60204a64d5ef80f681f3bc8b046c350faea5ef0100248dc5",
+    "flow": "99f6c4bd23fdd7ba96f7aacdff1f9e4a4459224405fde4636ab5647fed11b839",
+    "report": "62e1f85c32acc40bcdb899b945958e146744aa33b5d6845a9f38932374bceeb1"
+  },
+  "changed_paths": {
+    "life": [
+      ".version",
+      ".assembly.status_rule",
+      ".love.status_pair.peer.0",
+      ".love.status_pair.peer.1",
+      ".love.status_pair.output.0",
+      ".love.status_pair.wealth.0",
+      ".love.status_pair.wealth.1",
+      ".love.status_pair.power.0",
+      ".love.status_pair.resource.0",
+      ".love.status_pair.resource.1",
+      ".work.status_pair.structure.0",
+      ".work.status_pair.independent.0",
+      ".work.status_pair.independent.1",
+      ".work.status_pair.balanced.0",
+      ".changelog"
+    ],
+    "flow": [
+      ".version",
+      ".year.topic.money.wealth",
+      ".changelog"
+    ],
+    "report": [
+      ".version",
+      ".timeline.tags.serious_relationship.check_alt",
+      ".changelog"
+    ]
+  },
+  "life": {
+    "love": {
+      "peer": [
+        "만나는 사람이 있다면 서로의 시간을 존중해 줄 때 관계가 편해져요.",
+        "혼자라면 친구처럼 지내다 가까워지는 만남이 잘 맞아요."
+      ],
+      "output": [
+        "만나는 사람이 있다면 서운한 건 쌓기 전에 가볍게 꺼내는 게 좋아요.",
+        "혼자라면 대화가 잘 통하는 사람에게 먼저 마음이 가요."
+      ],
+      "wealth": [
+        "만나는 사람이 있다면 생활 습관과 돈 쓰는 방식을 맞춰 가는 게 중요해요.",
+        "혼자라면 생활 리듬이 비슷한 사람을 만날 때 오래 가요."
+      ],
+      "power": [
+        "만나는 사람이 있다면 서로 지킬 선을 말로 정해 두면 덜 부딪쳐요.",
+        "혼자라면 서두르기보다 믿을 만한 사람인지 충분히 지켜봐도 괜찮아요."
+      ],
+      "resource": [
+        "만나는 사람이 있다면 고마운 마음을 말로 자주 전해 주세요.",
+        "혼자라면 편하게 기댈 수 있는 사람이 곁에 있을 때 마음이 열려요."
+      ]
+    },
+    "work": {
+      "structure": [
+        "회사에 다닌다면 맡은 역할과 평가 기준을 먼저 분명히 해 두면 실력이 잘 드러나요.",
+        "내 일을 하거나 준비 중이라면 하루 일과와 마감을 스스로 정해 두는 게 도움이 돼요."
+      ],
+      "independent": [
+        "회사에 다닌다면 작더라도 내가 결정할 수 있는 일을 맡을 때 오래 버텨요.",
+        "내 일을 하거나 준비 중이라면 혼자 정하는 힘이 큰 장점이에요. 숫자와 일정만큼은 따로 챙겨 줄 사람을 두면 든든해요."
+      ],
+      "balanced": [
+        "회사에 다닌다면 혼자 맡을 일과 함께할 일을 처음부터 나눠 두면 편해요.",
+        "내 일을 하거나 준비 중이라면 믿을 만한 사람 한 명과 역할을 나눠 보세요."
+      ]
+    }
+  },
+  "flow": "돈에서는 들어오고 나가는 돈에 자꾸 눈이 가요.",
+  "report": "만나는 사람이 있다면 서로 바라는 것을 하나씩 이야기해 보고, 혼자라면 놓치기 싫은 조건 하나를 정해 두세요."
+}

@@ -27,8 +27,8 @@ class V15cTests(unittest.TestCase):
                                    copy.deepcopy(self.payload),periods=self.periods)
 
     def test_pins_and_versions(self):
-        self.assertEqual(flow_topics.load_flow_cards()['version'],'0.5.0')
-        self.assertEqual(report.load_report_cards()['version'],'0.3.2')
+        self.assertEqual(flow_topics.load_flow_cards()['version'],'0.5.1')
+        self.assertEqual(report.load_report_cards()['version'],'0.3.3')
 
     def test_two_three_four_consecutive_years_alternate(self):
         previous=None
