@@ -1,0 +1,10 @@
+test_actual_rendered_ui_only_card_sentences (test_v17c.ZodiacCopyTests.test_actual_rendered_ui_only_card_sentences) ... ok
+test_only_approved_card_delta (test_v17c.ZodiacCopyTests.test_only_approved_card_delta) ... ok
+test_preview_label_is_projected_and_checked (test_v17c.ZodiacCopyTests.test_preview_label_is_projected_and_checked) ... ok
+test_runtime_pin (test_v17c.ZodiacCopyTests.test_runtime_pin) ... ok
+test_actual_dom_manual_switching_prefill_clear_and_disclaimer (test_v17b.ZodiacTests.test_actual_dom_manual_switching_prefill_clear_and_disclaimer) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.535s
+
+OK

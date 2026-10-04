@@ -7,7 +7,7 @@ from reading import MATERIALS
 from topics import check_topic
 from flow_topics import prose
 
-ZODIAC_HASH='a0adc86ae1bc101dc4279f1c615208164da64782c76a1437cd48a0d64f896049'
+ZODIAC_HASH='82ed24571d4a6e90b9aaa4b6dcd03302b8625fd700363becdeccc32f2fee7891'
 
 
 def load_zodiac_cards():
@@ -97,7 +97,7 @@ def build_zodiac(request=None,payload=None):
     years=nominal_years(periods)
     selected,state=preselection(request,payload,periods)
     annual=cards['yearly']['2027']
-    notices=[annual[k] for k in ('intro','period_note','notice_once')]
+    notices=[annual[k] for k in ('intro','period_note','notice_once','preview_label')]
     notices += [cards['zodiac_basis']['notice'],cards['required_disclaimer'],annual['title']]
     notices += list(cards['zodiac_basis']['states'].values())
     if not all(check_topic(text,0,10000)['passed'] for text in notices):
@@ -108,6 +108,6 @@ def build_zodiac(request=None,payload=None):
     return dict(key='zodiac',tab_label='띠운세',label='띠운세',status='ok',
                 state=state,selected=selected,message=cards['zodiac_basis']['states'].get(state,''),
                 options=[dict(branch=b,label=c['label']) for b,c in cards['branches'].items()],
-                cards=items,title=annual['title'],intro=annual['intro'],period_note=annual['period_note'],
+                cards=items,title=annual['title'],preview_label=annual['preview_label'],intro=annual['intro'],period_note=annual['period_note'],
                 notice_once=annual['notice_once'],notice=cards['zodiac_basis']['notice'],
                 disclaimer=cards['required_disclaimer'])

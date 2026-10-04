@@ -1,0 +1,60 @@
+test_actual_rendered_ui_only_card_sentences (test_v17c.ZodiacCopyTests.test_actual_rendered_ui_only_card_sentences) ... FAIL
+test_only_approved_card_delta (test_v17c.ZodiacCopyTests.test_only_approved_card_delta) ... ok
+test_preview_label_is_projected_and_checked (test_v17c.ZodiacCopyTests.test_preview_label_is_projected_and_checked) ... ERROR
+test_runtime_pin (test_v17c.ZodiacCopyTests.test_runtime_pin) ... FAIL
+
+======================================================================
+ERROR: test_preview_label_is_projected_and_checked (test_v17c.ZodiacCopyTests.test_preview_label_is_projected_and_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17c.py", line 37, in test_preview_label_is_projected_and_checked
+    self.assertEqual(zodiac.build_zodiac()['preview_label'],cards['yearly']['2027']['preview_label'])
+                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'preview_label'
+
+======================================================================
+FAIL: test_actual_rendered_ui_only_card_sentences (test_v17c.ZodiacCopyTests.test_actual_rendered_ui_only_card_sentences)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17c.py", line 49, in test_actual_rendered_ui_only_card_sentences
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+AssertionError: 1 != 0 : node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: Non-card UI text: 띠를 직접 골라 주세요.
+    at audit (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17c_dom.js:27:10)
+    at Object.<anonymous> (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17c_dom.js:30:28)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+
+
+======================================================================
+FAIL: test_runtime_pin (test_v17c.ZodiacCopyTests.test_runtime_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17c.py", line 18, in test_runtime_pin
+    self.assertEqual(zodiac.ZODIAC_HASH,PIN)
+AssertionError: 'a0adc86ae1bc101dc4279f1c615208164da64782c76a1437cd48a0d64f896049' != '82ed24571d4a6e90b9aaa4b6dcd03302b8625fd700363becdeccc32f2fee7891'
+- a0adc86ae1bc101dc4279f1c615208164da64782c76a1437cd48a0d64f896049
++ 82ed24571d4a6e90b9aaa4b6dcd03302b8625fd700363becdeccc32f2fee7891
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.416s
+
+FAILED (failures=2, errors=1)
