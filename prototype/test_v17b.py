@@ -21,7 +21,7 @@ class ZodiacTests(unittest.TestCase):
         cls.catalog=zodiac.build_zodiac()
 
     def test_pin_and_all_twelve(self):
-        self.assertEqual(self.cards['version'],'0.2.1')
+        self.assertEqual(self.cards['version'],'0.2.2')
         self.assertEqual(len(self.catalog['options']),12)
         self.assertIsNone(self.catalog['selected'])
         for branch in self.cards['branches']:

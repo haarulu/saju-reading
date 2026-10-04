@@ -13,7 +13,8 @@ const html=fs.readFileSync(__dirname+'/local_web.html','utf8');
 const nodes=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element('div')]));
 const document={getElementById:id=>nodes.get(id),createElement:tag=>new Element(tag)};
 const context=vm.createContext({document,window:{addEventListener(){}},location:{reload(){}},AbortController});
-vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1],context);
+const ui=JSON.parse(fs.readFileSync(__dirname+'/../cards/zodiac-cards-draft-v0.1.json','utf8')).ui_text;
+vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(ui)),context);
 context.catalog=JSON.parse(fs.readFileSync(0,'utf8'));
 const run=code=>vm.runInContext(code,context),walk=e=>[e,...e.children.flatMap(walk)];
 const body=nodes.get('topic-body');
@@ -22,7 +23,7 @@ assert.equal(nodes.get('summary-section').hidden,true);
 assert.equal(nodes.get('base-section').hidden,true);
 assert.equal(nodes.get('tabs').children[0].textContent,'띠운세');
 assert.equal(nodes.get('disclaimer').hidden,true);
-assert.ok(body.textContent.includes('띠 미선택'));
+assert.ok(body.textContent.includes(ui.empty));
 let buttons=walk(body).filter(e=>e.tagName==='button');assert.equal(buttons.length,12);
 for(const [i,option] of context.catalog.options.entries()){
  buttons[i].listeners.click();const card=context.catalog.cards[option.branch];
@@ -37,7 +38,7 @@ for(const [i,option] of context.catalog.options.entries()){
  assert.ok(body.textContent.indexOf(context.catalog.notice_once)<body.textContent.indexOf('2027년'));
  const table=walk(body).find(e=>e.tagName==='table');
  assert.deepEqual(walk(table).filter(e=>e.tagName==='td').map(e=>e.textContent),[card.nominal_birth_years.join(' · ')]);
- assert.ok(body.textContent.indexOf(context.catalog.notice)>body.textContent.indexOf('이 띠로 시작하는 해'));
+ assert.ok(body.textContent.indexOf(context.catalog.notice)>body.textContent.indexOf(ui.year_list_header));
 }
 let prevented=false;buttons[0].listeners.keydown({key:'End',preventDefault(){prevented=true;}});
 assert.equal(prevented,true);assert.equal(buttons[11].focused,true);
@@ -49,7 +50,7 @@ assert.equal(nodes.get('disclaimer').hidden,true);
 assert.equal(walk(body).find(e=>e.tagName==='button'&&e.attrs['aria-pressed']==='true').textContent,'말띠');
 assert.ok(!body.textContent.includes('합성 사주 면책'));
 run('activate(0)');assert.equal(body.textContent,'합성 연애');assert.equal(nodes.get('disclaimer').hidden,false);
-assert.notEqual(nodes.get('status').textContent,'띠 직접 선택');
+assert.notEqual(nodes.get('status').textContent,ui.select_hint);
 run('activate(1)');assert.ok(body.textContent.includes('말띠'));
 context.catalog.message='<script>합성 상태</script>';
 run('showZodiac(catalog)');assert.ok(body.textContent.includes(context.catalog.message));assert.equal(walk(body).filter(e=>e.tagName==='script').length,0);
@@ -58,9 +59,9 @@ assert.ok(!/innerHTML|localStorage|sessionStorage|document.cookie/.test(html));
 (async()=>{
  let complete;
  context.fetch=async(url,options)=>{assert.equal(url,'/api/zodiac');assert.equal(options.method,'POST');assert.equal(options.body,'{}');assert.equal(options.cache,'no-store');return await new Promise(resolve=>complete=resolve);};
- const pending=run('loadZodiac()');assert.ok(nodes.get('status').textContent.includes('로딩 중'));
+ const pending=run('loadZodiac()');assert.equal(nodes.get('status').textContent,ui.loading);
  complete({ok:true,json:async()=>({...context.catalog,selected:null,message:''})});await pending;
- assert.ok(body.textContent.includes('띠 미선택'));
+ assert.ok(body.textContent.includes(ui.empty));
  context.fetch=async()=>{throw new Error('PRIVATE_SENTINEL');};await run('loadZodiac()');
  assert.equal(nodes.get('error').hidden,false);assert.ok(!nodes.get('error-message').textContent.includes('PRIVATE_SENTINEL'));
  context.fetch=async()=>({ok:true,json:async()=>({...context.catalog,selected:null,message:''})});

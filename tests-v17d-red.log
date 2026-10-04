@@ -1,0 +1,133 @@
+test_bootstrap_escapes_script_closing_and_pin_failure_is_private (test_v17d.ZodiacUiTests.test_bootstrap_escapes_script_closing_and_pin_failure_is_private) ... ERROR
+test_initial_html_bootstrap_equals_post_ui_without_birth (test_v17d.ZodiacUiTests.test_initial_html_bootstrap_equals_post_ui_without_birth) ... FAIL
+test_pin_and_ui_projection (test_v17d.ZodiacUiTests.test_pin_and_ui_projection) ... FAIL
+test_shared_markup_and_non_ui_cards_unchanged (test_v17d.ZodiacUiTests.test_shared_markup_and_non_ui_cards_unchanged) ... ok
+test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) ... 
+  test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='subtitle') ... ERROR
+  test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='empty') ... ERROR
+  test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='select_hint') ... ERROR
+  test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='loading') ... ERROR
+  test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='error') ... ERROR
+  test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='retry') ... ERROR
+  test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='reload') ... ERROR
+  test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='section_personality') ... ERROR
+  test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='year_list_header') ... ERROR
+
+======================================================================
+ERROR: test_bootstrap_escapes_script_closing_and_pin_failure_is_private (test_v17d.ZodiacUiTests.test_bootstrap_escapes_script_closing_and_pin_failure_is_private)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 60, in test_bootstrap_escapes_script_closing_and_pin_failure_is_private
+    with patch('local_web.load_zodiac_ui',return_value=ui),running() as server:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\unittest\mock.py", line 1467, in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\unittest\mock.py", line 1437, in get_original
+    raise AttributeError(
+AttributeError: <module 'local_web' from 'C:\\Users\\user\\Documents\\Codex\\2026-09-09\\files-mentioned-by-the-user-saju\\work\\saju-reading\\prototype\\local_web.py'> does not have the attribute 'load_zodiac_ui'
+
+======================================================================
+ERROR: test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='subtitle')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 30, in test_ui_units_and_invalid_ui_rejected
+    zodiac.load_zodiac_ui()
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'zodiac_topics' has no attribute 'load_zodiac_ui'. Did you mean: 'load_zodiac_cards'?
+
+======================================================================
+ERROR: test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='empty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 30, in test_ui_units_and_invalid_ui_rejected
+    zodiac.load_zodiac_ui()
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'zodiac_topics' has no attribute 'load_zodiac_ui'. Did you mean: 'load_zodiac_cards'?
+
+======================================================================
+ERROR: test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='select_hint')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 30, in test_ui_units_and_invalid_ui_rejected
+    zodiac.load_zodiac_ui()
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'zodiac_topics' has no attribute 'load_zodiac_ui'. Did you mean: 'load_zodiac_cards'?
+
+======================================================================
+ERROR: test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='loading')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 30, in test_ui_units_and_invalid_ui_rejected
+    zodiac.load_zodiac_ui()
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'zodiac_topics' has no attribute 'load_zodiac_ui'. Did you mean: 'load_zodiac_cards'?
+
+======================================================================
+ERROR: test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='error')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 30, in test_ui_units_and_invalid_ui_rejected
+    zodiac.load_zodiac_ui()
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'zodiac_topics' has no attribute 'load_zodiac_ui'. Did you mean: 'load_zodiac_cards'?
+
+======================================================================
+ERROR: test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='retry')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 30, in test_ui_units_and_invalid_ui_rejected
+    zodiac.load_zodiac_ui()
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'zodiac_topics' has no attribute 'load_zodiac_ui'. Did you mean: 'load_zodiac_cards'?
+
+======================================================================
+ERROR: test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='reload')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 30, in test_ui_units_and_invalid_ui_rejected
+    zodiac.load_zodiac_ui()
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'zodiac_topics' has no attribute 'load_zodiac_ui'. Did you mean: 'load_zodiac_cards'?
+
+======================================================================
+ERROR: test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='section_personality')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 30, in test_ui_units_and_invalid_ui_rejected
+    zodiac.load_zodiac_ui()
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'zodiac_topics' has no attribute 'load_zodiac_ui'. Did you mean: 'load_zodiac_cards'?
+
+======================================================================
+ERROR: test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) (key='year_list_header')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 30, in test_ui_units_and_invalid_ui_rejected
+    zodiac.load_zodiac_ui()
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'zodiac_topics' has no attribute 'load_zodiac_ui'. Did you mean: 'load_zodiac_cards'?
+
+======================================================================
+FAIL: test_initial_html_bootstrap_equals_post_ui_without_birth (test_v17d.ZodiacUiTests.test_initial_html_bootstrap_equals_post_ui_without_birth)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 39, in test_initial_html_bootstrap_equals_post_ui_without_birth
+    self.assertIsNotNone(match,'No pinned UI before the first POST')
+AssertionError: unexpectedly None : No pinned UI before the first POST
+
+======================================================================
+FAIL: test_pin_and_ui_projection (test_v17d.ZodiacUiTests.test_pin_and_ui_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17d.py", line 19, in test_pin_and_ui_projection
+    self.assertEqual(zodiac.ZODIAC_HASH,PIN)
+AssertionError: '82ed24571d4a6e90b9aaa4b6dcd03302b8625fd700363becdeccc32f2fee7891' != '91f04fac63fc7df7eaad40005e3ecddf3989e95bb2ddb8e372ebe986fff58e92'
+- 82ed24571d4a6e90b9aaa4b6dcd03302b8625fd700363becdeccc32f2fee7891
++ 91f04fac63fc7df7eaad40005e3ecddf3989e95bb2ddb8e372ebe986fff58e92
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.115s
+
+FAILED (failures=2, errors=10)

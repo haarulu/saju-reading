@@ -7,7 +7,7 @@ from reading import MATERIALS
 from topics import check_topic
 from flow_topics import prose
 
-ZODIAC_HASH='82ed24571d4a6e90b9aaa4b6dcd03302b8625fd700363becdeccc32f2fee7891'
+ZODIAC_HASH='91f04fac63fc7df7eaad40005e3ecddf3989e95bb2ddb8e372ebe986fff58e92'
 
 
 def load_zodiac_cards():
@@ -15,6 +15,17 @@ def load_zodiac_cards():
     if hashlib.sha256(raw).hexdigest()!=ZODIAC_HASH:
         raise ValueError('Zodiac card hash mismatch')
     return json.loads(raw.decode('utf-8'))
+
+
+def load_zodiac_ui(cards=None):
+    """Public authored UI only; safe to bootstrap without loading the engine."""
+    cards=load_zodiac_cards() if cards is None else cards
+    keys=('subtitle','empty','select_hint','loading','error','retry','reload',
+          'section_personality','year_list_header')
+    ui={key:cards['ui_text'][key] for key in keys}
+    if not all(isinstance(text,str) and check_topic(text,0,10000)['passed'] for text in ui.values()):
+        raise ValueError('Zodiac UI checker failed')
+    return ui
 
 
 def engine_periods():
@@ -93,6 +104,7 @@ def check_zodiac(item,branch,cards=None,years=None):
 
 def build_zodiac(request=None,payload=None):
     cards=load_zodiac_cards()
+    ui=load_zodiac_ui(cards)
     periods=engine_periods()
     years=nominal_years(periods)
     selected,state=preselection(request,payload,periods)
@@ -105,7 +117,7 @@ def build_zodiac(request=None,payload=None):
     items={branch:assemble_zodiac(branch,cards,years) for branch in cards['branches']}
     if not all(check_zodiac(item,branch,cards,years)['passed'] for branch,item in items.items()):
         raise ValueError('Zodiac card checker failed')
-    return dict(key='zodiac',tab_label='띠운세',label='띠운세',status='ok',
+    return dict(key='zodiac',tab_label='띠운세',label='띠운세',status='ok',ui_text=ui,
                 state=state,selected=selected,message=cards['zodiac_basis']['states'].get(state,''),
                 options=[dict(branch=b,label=c['label']) for b,c in cards['branches'].items()],
                 cards=items,title=annual['title'],preview_label=annual['preview_label'],intro=annual['intro'],period_note=annual['period_note'],

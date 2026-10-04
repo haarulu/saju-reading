@@ -17,7 +17,7 @@ import math
 
 import run_reading as cli
 from reading import active_ten, LEE_METHOD, load_cards
-from zodiac_topics import build_zodiac
+from zodiac_topics import build_zodiac, load_zodiac_ui
 
 HOLD='이 부분은 지금 정보로는 판단하지 않아요'
 FLOW_HOLDS={
@@ -252,9 +252,18 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.valid_host(): return self.send_error(403)
         if self.path!='/': return self.send_error(404)
+        try:
+            ui=json.dumps(load_zodiac_ui(),ensure_ascii=False)
+        except (OSError,ValueError,KeyError,TypeError):
+            return self.send_error(500)
+        # Only public card copy, never user input; prevent script-element breakouts.
+        for char,escaped in (('<',r'\u003c'),('>',r'\u003e'),('&',r'\u0026'),
+                             ('\u2028',r'\u2028'),('\u2029',r'\u2029')):
+            ui=ui.replace(char,escaped)
         page=Path(__file__).with_name('local_web.html').read_text(encoding='utf-8')
         options=''.join(f'<option value="{html.escape(k)}">{k} · {v:.2f}° (근사값)</option>' for k,v in CITIES.items())
         page=page.replace('__CITIES__',options).replace('__TODAY__',cli.today_korea()).replace('__TOKEN__',self.server.token)
+        page=page.replace('__ZODIAC_UI__',ui)
         self.reply(200,page.encode(),'text/html; charset=utf-8')
 
     def do_POST(self):

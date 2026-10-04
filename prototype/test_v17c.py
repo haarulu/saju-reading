@@ -9,14 +9,14 @@ from unittest.mock import patch
 
 import zodiac_topics as zodiac
 
-PIN='82ed24571d4a6e90b9aaa4b6dcd03302b8625fd700363becdeccc32f2fee7891'
+PIN='91f04fac63fc7df7eaad40005e3ecddf3989e95bb2ddb8e372ebe986fff58e92'
 ROOT=Path(__file__).resolve().parent.parent
 
 
 class ZodiacCopyTests(unittest.TestCase):
     def test_runtime_pin(self):
         self.assertEqual(zodiac.ZODIAC_HASH,PIN)
-        self.assertEqual(zodiac.load_zodiac_cards()['version'],'0.2.1')
+        self.assertEqual(zodiac.load_zodiac_cards()['version'],'0.2.2')
 
     def test_only_approved_card_delta(self):
         old=json.loads(subprocess.check_output(['git','show','9111cf8:cards/zodiac-cards-draft-v0.1.json'],cwd=ROOT))
