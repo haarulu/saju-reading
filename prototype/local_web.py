@@ -17,6 +17,7 @@ import math
 
 import run_reading as cli
 from reading import active_ten, LEE_METHOD, load_cards
+from zodiac_topics import build_zodiac
 
 HOLD='이 부분은 지금 정보로는 판단하지 않아요'
 FLOW_HOLDS={
@@ -179,6 +180,7 @@ def build_response(form,calculate=None):
     from report import build_report, project_report
     with contextlib.redirect_stdout(cli.Discard()),contextlib.redirect_stderr(cli.Discard()):
         report=project_report(build_report(request,output['payload']))
+        zodiac=build_zodiac(request,output['payload'])
     # Send no drafts, provenance, input dates, raw traces, or engine exception strings.
     return dict(status='ok' if ok else 'empty',summary=summary(output['payload'],form['unknown_time']),
                 base=dict(status='ok' if ok else 'abstain',body=output['reading']['body'] if ok else HOLD),
@@ -186,7 +188,7 @@ def build_response(form,calculate=None):
                                status=sections.get(k,{}).get('status','abstain'),
                                body=sections[k]['body'] if sections.get(k,{}).get('status')=='ok'
                                else hold_message(sections.get(k,{})))
-                          for k in TOPICS+FLOWS],report=report,disclaimer=load_cards()['required_disclaimer'])
+                          for k in TOPICS+FLOWS],report=report,zodiac=zodiac,disclaimer=load_cards()['required_disclaimer'])
 
 
 class LocalServer(HTTPServer):
@@ -260,7 +262,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         if not secrets.compare_digest(self.headers.get('X-Local-Token',''),self.server.token):
             return self.send_error(403)
-        if self.path!='/api/reading': return self.send_error(404)
+        if self.path not in ('/api/reading','/api/zodiac'): return self.send_error(404)
         if self.headers.get_content_type()!='application/json': return self.send_error(415)
         lengths=self.headers.get_all('Content-Length') or []
         if self.headers.get('Transfer-Encoding') or len(lengths)!=1 or not lengths[0].isdigit():
@@ -272,7 +274,10 @@ class Handler(BaseHTTPRequestHandler):
                 raw=self.rfile.read(size)
                 if len(raw)!=size: raise ValueError('incomplete')
                 form=json.loads(raw)
-                response=self.server.renderer(form)
+                if self.path=='/api/zodiac':
+                    if form!={}: raise ValueError('No input accepted')
+                    response=build_zodiac()
+                else: response=self.server.renderer(form)
                 body=json.dumps(response,ensure_ascii=False).encode()
             self.reply(200,body)
         except FormError as error:

@@ -1,0 +1,9 @@
+test_length_boundaries_and_all_lexical_rules (test_v17b.ZodiacTests.test_length_boundaries_and_all_lexical_rules) ... ok
+test_notice_failure_is_not_silently_displayed (test_v17b.ZodiacTests.test_notice_failure_is_not_silently_displayed) ... ok
+test_existing_golden_files_are_byte_identical_to_v16b (test_v17b.ZodiacTests.test_existing_golden_files_are_byte_identical_to_v16b) ... ok
+test_existing_response_has_independent_safe_zodiac_projection (test_v17b.ZodiacTests.test_existing_response_has_independent_safe_zodiac_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.645s
+
+OK

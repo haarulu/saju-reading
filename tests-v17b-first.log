@@ -1,0 +1,42 @@
+test_actual_dom_manual_switching_prefill_clear_and_disclaimer (test_v17b.ZodiacTests.test_actual_dom_manual_switching_prefill_clear_and_disclaimer) ... FAIL
+test_card_units_and_notices_separate_no_global_relaxation (test_v17b.ZodiacTests.test_card_units_and_notices_separate_no_global_relaxation) ... ok
+test_fixed_preview_ignores_reference_date (test_v17b.ZodiacTests.test_fixed_preview_ignores_reference_date) ... ok
+test_forged_numbers_headers_prose_and_metadata_are_rejected (test_v17b.ZodiacTests.test_forged_numbers_headers_prose_and_metadata_are_rejected) ... ok
+test_http_manual_no_input_privacy_and_security (test_v17b.ZodiacTests.test_http_manual_no_input_privacy_and_security) ... ok
+test_ipchun_states_original_and_normalized_dates (test_v17b.ZodiacTests.test_ipchun_states_original_and_normalized_dates) ... ok
+test_nominal_years_are_metadata_not_birth_selection (test_v17b.ZodiacTests.test_nominal_years_are_metadata_not_birth_selection) ... ok
+test_pin_and_all_twelve (test_v17b.ZodiacTests.test_pin_and_all_twelve) ... ok
+test_preselection_requires_ok_and_every_candidate_year (test_v17b.ZodiacTests.test_preselection_requires_ok_and_every_candidate_year) ... ok
+test_real_engine_birth_boundary_and_range (test_v17b.ZodiacTests.test_real_engine_birth_boundary_and_range) ... ok
+test_tradition_note_is_not_used_or_exposed (test_v17b.ZodiacTests.test_tradition_note_is_not_used_or_exposed) ... ok
+
+======================================================================
+FAIL: test_actual_dom_manual_switching_prefill_clear_and_disclaimer (test_v17b.ZodiacTests.test_actual_dom_manual_switching_prefill_clear_and_disclaimer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17b.py", line 138, in test_actual_dom_manual_switching_prefill_clear_and_disclaimer
+    self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
+AssertionError: 1 != 0 : node:internal/modules/cjs/loader:1520
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17b_dom.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1517:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1122:12)
+    at Module._load (node:internal/modules/cjs/loader:1294:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.19.0
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 55.372s
+
+FAILED (failures=1)
