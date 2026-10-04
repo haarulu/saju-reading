@@ -1,0 +1,125 @@
+test_approved_versions (test_v16.V16Tests.test_approved_versions) ... ERROR
+test_candidate_day_family_disagreement_does_not_pick_one_pair (test_v16.V16Tests.test_candidate_day_family_disagreement_does_not_pick_one_pair) ... ERROR
+test_flow_900_cap_and_general_450_unchanged (test_v16.V16Tests.test_flow_900_cap_and_general_450_unchanged) ... FAIL
+test_headline_and_both_pair_items_in_order (test_v16.V16Tests.test_headline_and_both_pair_items_in_order) ... ERROR
+test_headline_endings_excluded_but_forbidden_and_digits_checked (test_v16.V16Tests.test_headline_endings_excluded_but_forbidden_and_digits_checked) ... ERROR
+test_life_body_length_excludes_headline_and_has_650_cap (test_v16.V16Tests.test_life_body_length_excludes_headline_and_has_650_cap) ... ERROR
+test_missing_day_family_omits_love_pair (test_v16.V16Tests.test_missing_day_family_omits_love_pair) ... ERROR
+test_no_state_inputs_added (test_v16.V16Tests.test_no_state_inputs_added) ... ok
+test_report_life_has_no_headline_and_keeps_pair (test_v16.V16Tests.test_report_life_has_no_headline_and_keeps_pair) ... ERROR
+test_unknown_autonomy_disagreement_omits_headline_and_pair (test_v16.V16Tests.test_unknown_autonomy_disagreement_omits_headline_and_pair) ... ERROR
+
+======================================================================
+ERROR: test_approved_versions (test_v16.V16Tests.test_approved_versions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16.py", line 22, in test_approved_versions
+    self.assertEqual(load_life_cards()['version'],'0.2.0')
+                     ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_candidate_day_family_disagreement_does_not_pick_one_pair (test_v16.V16Tests.test_candidate_day_family_disagreement_does_not_pick_one_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16.py", line 52, in test_candidate_day_family_disagreement_does_not_pick_one_pair
+    cards=load_life_cards(); candidates,rows=candidate_rows(self.payload,cards['counting']['family_of_ten_god'])
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_headline_and_both_pair_items_in_order (test_v16.V16Tests.test_headline_and_both_pair_items_in_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16.py", line 27, in test_headline_and_both_pair_items_in_order
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_headline_endings_excluded_but_forbidden_and_digits_checked (test_v16.V16Tests.test_headline_endings_excluded_but_forbidden_and_digits_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16.py", line 77, in test_headline_endings_excluded_but_forbidden_and_digits_checked
+    cards=load_life_cards(); headline=cards['assembly']['headline_layout'].format(headline=cards['love']['headline_by_family']['peer'])
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_life_body_length_excludes_headline_and_has_650_cap (test_v16.V16Tests.test_life_body_length_excludes_headline_and_has_650_cap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16.py", line 70, in test_life_body_length_excludes_headline_and_has_650_cap
+    cards=load_life_cards(); headline=cards['assembly']['headline_layout'].format(headline=cards['love']['headline_by_family']['peer'])
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_missing_day_family_omits_love_pair (test_v16.V16Tests.test_missing_day_family_omits_love_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16.py", line 47, in test_missing_day_family_omits_love_pair
+    r=assemble_life(p,'love')
+      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 53, in assemble_life
+    cards=load_life_cards()
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+ERROR: test_report_life_has_no_headline_and_keeps_pair (test_v16.V16Tests.test_report_life_has_no_headline_and_keeps_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16.py", line 90, in test_report_life_has_no_headline_and_keeps_pair
+    r=build_report(dict(reference_date='2026-10-03',birth_time='12:00'),copy.deepcopy(self.payload))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 253, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_unknown_autonomy_disagreement_omits_headline_and_pair (test_v16.V16Tests.test_unknown_autonomy_disagreement_omits_headline_and_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16.py", line 61, in test_unknown_autonomy_disagreement_omits_headline_and_pair
+    cards=load_life_cards(); candidates,rows=candidate_rows(p,cards['counting']['family_of_ten_god'])
+          ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\life_topics.py", line 13, in load_life_cards
+    if hashlib.sha256(raw).hexdigest()!=LIFE_HASH: raise ValueError('Life card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Life card hash mismatch
+
+======================================================================
+FAIL: test_flow_900_cap_and_general_450_unchanged (test_v16.V16Tests.test_flow_900_cap_and_general_450_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v16.py", line 86, in test_flow_900_cap_and_general_450_unchanged
+    self.assertEqual(check_flow('가'*length,'year',True)['length_passed'],length<=900)
+AssertionError: False != True
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.353s
+
+FAILED (failures=1, errors=8)

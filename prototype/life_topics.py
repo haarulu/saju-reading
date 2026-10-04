@@ -5,7 +5,7 @@ from reading import MATERIALS, LEE_METHOD, STRENGTH_KEYS, assemble, variant
 from topics import check_topic, load_topic_cards, select_family
 from main_qi import BASIS, count_candidate
 
-LIFE_HASH='abf14d1d0166a0f27783844cac7f6138261284b496f07e1b593f802b61bac747'
+LIFE_HASH='4df7d93ccab6a41b60204a64d5ef80f681f3bc8b046c350faea5ef0100248dc5'
 
 
 def load_life_cards():
@@ -16,12 +16,20 @@ def load_life_cards():
 
 def card_value(cards, path):
     value=cards
-    for key in path.split('.'): value=value[key]
+    for key in path.split('.'): value=value[int(key)] if isinstance(value,list) else value[key]
     return value
 
 
 def check_life(body, fragments, cards):
-    checks=check_topic(body,100,450)
+    first,separator,rest=body.partition('\n')
+    has_headline=first.startswith('**한 줄로:** ')
+    prose=rest.lstrip('\n') if has_headline and separator else body
+    checks=check_topic(prose,100,650)
+    headlines={cards['assembly']['headline_layout'].format(headline=text)
+               for topic,key in (('love','headline_by_family'),('money','headline_by_pattern'),('work','headline_by_autonomy'))
+               for text in cards[topic][key].values()}
+    checks['headline_passed']=not has_headline or (bool(separator) and first in headlines)
+    checks['forbidden_passed']=checks['forbidden_passed'] and check_topic(body,0,10000)['forbidden_passed']
     numeric=body
     # Only exact pinned flow fragments license their own duration, once each.
     for f in fragments:
@@ -31,7 +39,7 @@ def check_life(body, fragments, cards):
             except KeyError: continue
             if f['text']==original and original in numeric:
                 numeric=numeric.replace(original,original.replace('10년','십년'),1)
-    checks['no_numeric_score']=check_topic(numeric,100,450)['no_numeric_score']
+    checks['no_numeric_score']=check_topic(numeric,0,10000)['no_numeric_score']
     checks['passed']=all(v for k,v in checks.items() if k.endswith('_passed') or k in
                          ('no_hanja','no_parentheses','no_numeric_score'))
     return checks
@@ -56,7 +64,7 @@ def assemble_life(payload, topic):
     r=dict(topic=topic,label=cards[topic]['label'],status='abstain',body='',draft_body='',
            basis=BASIS,source_hash=LIFE_HASH,claim_kind='tradition_interpretation',
            source_kind='authored_general',review_status='draft',production_eligible=False,
-           count_details=rows,fragments=[],omissions=[],reasons=[],
+           count_details=rows,headline=None,fragments=[],omissions=[],reasons=[],
            caveats=['counts_are_not_strength_or_useful_god','main_table_full_primary_source_unverified'])
     if not candidates:
         r['reasons']=['calculation_unavailable_or_abstained']
@@ -151,9 +159,29 @@ def assemble_life(payload, topic):
         ids=[c for c in flow['card_ids'] if c.startswith('flow.themes.')] if flow else []
         if ids: add(topic+'.flow.'+ids[0].split('.')[-1],flow['evidence_refs'])
         else: omit(topic+'.flow','unavailable_abstained_transition_or_noncommon_cycle')
-    body=' '.join(f['text'] for f in r['fragments'])
+    # New prose follows the already selected facts; it must not change old
+    # fragment selection, deterministic variants or money's first-link rule.
+    selector,headline_group={'love':('opener_by_family','headline_by_family'),
+                             'money':('pattern','headline_by_pattern'),
+                             'work':('autonomy','headline_by_autonomy')}[topic]
+    selected=next((f for f in r['fragments'] if f['card_id'].startswith(topic+'.'+selector+'.')),None)
+    if selected:
+        path=topic+'.'+headline_group+'.'+selected['card_id'].split('.')[-1]
+        r['headline']=dict(card_id=path,text=cards['assembly']['headline_layout'].format(headline=card_value(cards,path)),
+                           evidence_refs=selected['evidence_refs'])
+    else: omit(topic+'.'+headline_group,'selection_unavailable_or_noncommon')
+    if topic in ('love','work'):
+        prefix='love.day_branch.' if topic=='love' else 'work.autonomy.'
+        source=next((f for f in r['fragments'] if f['card_id'].startswith(prefix)),None)
+        if source:
+            path=topic+'.status_pair.'+source['card_id'].split('.')[-1]
+            # Unlike authored variants, both indexed strings must be included.
+            for index in range(len(card_value(cards,path))): add(path+'.'+str(index),source['evidence_refs'],True)
+        else: omit(topic+'.status_pair','selection_unavailable_or_noncommon')
+    prose=' '.join(f['text'] for f in r['fragments'])
+    body=(r['headline']['text']+'\n\n' if r['headline'] else '')+prose
     checks=check_life(body,r['fragments'],cards)
     r.update(draft_body=body,validation=checks)
     if checks['passed']: r.update(status='ok',body=body)
-    else: r['reasons']=['insufficient_information' if len(body)<100 else 'topic_checker_failed']
+    else: r['reasons']=['insufficient_information' if len(prose)<100 else 'topic_checker_failed']
     return r

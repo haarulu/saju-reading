@@ -1,0 +1,282 @@
+Command: check_v16_goldens.py life
+Exit: 0
+Verified changes (12 cases; full snapshots in goldens-v16-life.json):
+[
+  {
+    "case": "ordinary/love",
+    "headline": "love.headline_by_family.wealth",
+    "status_pair": [
+      "love.status_pair.wealth.0",
+      "love.status_pair.wealth.1"
+    ],
+    "other_changes": false
+  },
+  {
+    "case": "ordinary/money",
+    "headline": "money.headline_by_pattern.both",
+    "status_pair": [],
+    "other_changes": false
+  },
+  {
+    "case": "ordinary/work",
+    "headline": "work.headline_by_autonomy.balanced",
+    "status_pair": [
+      "work.status_pair.balanced.0",
+      "work.status_pair.balanced.1"
+    ],
+    "other_changes": false
+  },
+  {
+    "case": "unknown_classified/love",
+    "headline": "love.headline_by_family.resource",
+    "status_pair": [
+      "love.status_pair.resource.0",
+      "love.status_pair.resource.1"
+    ],
+    "other_changes": false
+  },
+  {
+    "case": "unknown_classified/money",
+    "headline": null,
+    "status_pair": [],
+    "other_changes": false
+  },
+  {
+    "case": "unknown_classified/work",
+    "headline": null,
+    "status_pair": [],
+    "other_changes": false
+  },
+  {
+    "case": "ipchun_before/love",
+    "headline": "love.headline_by_family.peer",
+    "status_pair": [
+      "love.status_pair.peer.0",
+      "love.status_pair.peer.1"
+    ],
+    "other_changes": false
+  },
+  {
+    "case": "ipchun_before/money",
+    "headline": "money.headline_by_pattern.zheng_only",
+    "status_pair": [],
+    "other_changes": false
+  },
+  {
+    "case": "ipchun_before/work",
+    "headline": "work.headline_by_autonomy.independent",
+    "status_pair": [
+      "work.status_pair.independent.0",
+      "work.status_pair.independent.1"
+    ],
+    "other_changes": false
+  },
+  {
+    "case": "lunar_1940/love",
+    "headline": "love.headline_by_family.wealth",
+    "status_pair": [
+      "love.status_pair.power.0",
+      "love.status_pair.power.1"
+    ],
+    "other_changes": false
+  },
+  {
+    "case": "lunar_1940/money",
+    "headline": "money.headline_by_pattern.zheng_only",
+    "status_pair": [],
+    "other_changes": false
+  },
+  {
+    "case": "lunar_1940/work",
+    "headline": "work.headline_by_autonomy.structure",
+    "status_pair": [
+      "work.status_pair.structure.0",
+      "work.status_pair.structure.1"
+    ],
+    "other_changes": false
+  }
+]
+
+Command: check_v16_goldens.py flow --previous-ref 953a552f119c98cf7531de075402715f58cefe5e
+Exit: 0
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "taiutc" yielded 1 of "dubious year (Note 4)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "d2dtf" yielded 1 of "dubious year (Note 5)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "dtf2d" yielded 1 of "dubious year (Note 6)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "utctai" yielded 1 of "dubious year (Note 3)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+{
+  "basis": "synthetic_implementation_regression_not_independent_truth",
+  "previous_topic_cards": {
+    "love": {
+      "peer": "연애에서는 맞춰 주기보다 내 생활을 지키고 싶어져서, 상대와의 거리를 다시 조절하게 돼요.",
+      "output": "연애에서는 그동안 못 했던 말을 꺼내게 돼요. 그 한마디로 관계 분위기가 달라지기도 해요.",
+      "wealth": "연애에서도 마음만큼 현실적인 조건이 눈에 들어와요.",
+      "power": "연애에서는 가벼운 만남보다 오래 갈 수 있는 관계에 마음이 가요.",
+      "resource": "연애에서는 설레는 사람보다 편하게 기댈 수 있는 사람이 더 그리워져요."
+    },
+    "work": {
+      "peer": "일에서는 내 이름을 걸고, 내 방식대로 해 보고 싶어져요.",
+      "output": "일에서는 새로 해 보고 싶은 게 늘어요. 벌인 만큼 마무리 계획도 같이 세워 두세요.",
+      "wealth": "일에서는 새로 벌이기보다, 해 둔 일을 마무리하고 결과를 챙기는 데 힘을 쏟아요.",
+      "power": "일에서는 팀을 이끌거나 책임자 역할을 맡게 될 수 있어요. 그만큼 내 결과를 지켜보는 사람도 많아져요.",
+      "resource": "일에서는 새 기술이나 자격을 배우고 싶어져요. 준비하는 해로 삼아 보세요."
+    }
+  },
+  "cases": [
+    {
+      "fixture": "ordinary",
+      "mode": "year",
+      "status": "ok",
+      "sha256": "b483173255834f55ff176a037ecd220c968bf6dab46574873b26a929a547b7b7"
+    },
+    {
+      "fixture": "ordinary",
+      "mode": "next_year",
+      "status": "ok",
+      "sha256": "3e5e3068bdd03c59a6fcec2fff5c975cbb4fea43458ed77753aed45191443e78"
+    },
+    {
+      "fixture": "ordinary",
+      "mode": "month",
+      "status": "ok",
+      "sha256": "010555af39c4193e2d37ca727dbf1bc91022a46c507d00b0957052a7387bc369"
+    },
+    {
+      "fixture": "unknown_classified",
+      "mode": "year",
+      "status": "abstain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "fixture": "unknown_classified",
+      "mode": "next_year",
+      "status": "abstain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "fixture": "unknown_classified",
+      "mode": "month",
+      "status": "abstain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "fixture": "ipchun_before",
+      "mode": "year",
+      "status": "ok",
+      "sha256": "3c67e5ff219aa749e99079766a2652c6af1ca77ebc745868179c10abf6c16327"
+    },
+    {
+      "fixture": "ipchun_before",
+      "mode": "next_year",
+      "status": "ok",
+      "sha256": "08ae163245c16fa03d74c69916a8a4e92bb7b5662401df94a14661e32d70b0d2"
+    },
+    {
+      "fixture": "ipchun_before",
+      "mode": "month",
+      "status": "ok",
+      "sha256": "bcf223395b1834e5c6e0101cd488c66f6d179f87004db5958d262a131af53a9d"
+    },
+    {
+      "fixture": "lunar_1940",
+      "mode": "year",
+      "status": "ok",
+      "sha256": "b0272e00cb66b96a5dfe84a38db27f3c5998e1bef881bc83adcb02b4faafeaba"
+    },
+    {
+      "fixture": "lunar_1940",
+      "mode": "next_year",
+      "status": "ok",
+      "sha256": "0d41b3fa892e0e762a4545b54bfbd7fca9841e4226d52c516ff22fcef53e1f70"
+    },
+    {
+      "fixture": "lunar_1940",
+      "mode": "month",
+      "status": "ok",
+      "sha256": "d2c53b3c6831b1111fb3afb6bd2a92226cd1731856988660e67f10f031674b56"
+    }
+  ],
+  "changes": [
+    {
+      "case": "ordinary/year",
+      "topic": [
+        "year.topic.love.power",
+        "year.topic.work.power"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "ordinary/next_year",
+      "topic": [
+        "year.topic.love.resource",
+        "year.topic.work.resource"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "ordinary/month",
+      "topic": [],
+      "other_changes": false
+    },
+    {
+      "case": "unknown_classified/year",
+      "topic": [],
+      "other_changes": false
+    },
+    {
+      "case": "unknown_classified/next_year",
+      "topic": [],
+      "other_changes": false
+    },
+    {
+      "case": "unknown_classified/month",
+      "topic": [],
+      "other_changes": false
+    },
+    {
+      "case": "ipchun_before/year",
+      "topic": [
+        "year.topic.love.power",
+        "year.topic.work.power"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "ipchun_before/next_year",
+      "topic": [
+        "year.topic.love.power",
+        "year.topic.work.power"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "ipchun_before/month",
+      "topic": [],
+      "other_changes": false
+    },
+    {
+      "case": "lunar_1940/year",
+      "topic": [
+        "year.topic.love.wealth",
+        "year.topic.work.wealth"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "lunar_1940/next_year",
+      "topic": [
+        "year.topic.love.wealth",
+        "year.topic.work.wealth"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "lunar_1940/month",
+      "topic": [],
+      "other_changes": false
+    }
+  ]
+}

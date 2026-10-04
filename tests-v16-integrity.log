@@ -1,0 +1,30 @@
+warning: unable to access 'C:\Users\user/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\user/.config/git/ignore': Permission denied
+APPROVED CARD life-topic-cards-draft-v0.1.json 4df7d93ccab6a41b60204a64d5ef80f681f3bc8b046c350faea5ef0100248dc5
+APPROVED CARD flow-cards-draft-v0.1.json 99f6c4bd23fdd7ba96f7aacdff1f9e4a4459224405fde4636ab5647fed11b839
+APPROVED CARD report-cards-draft-v0.1.json 62e1f85c32acc40bcdb899b945958e146744aa33b5d6845a9f38932374bceeb1
+OLD GOLDEN UNCHANGED prototype/golden-summary-v02.json 6128d679737a8636a204d994bc73843a23a3336d858364cb60412075d76aedc5
+OLD GOLDEN UNCHANGED prototype/golden-summary.json ee6e21fd2a9b76281c9c9d34462d463f4924339d3ed1a1cd9cb2fec2a1dbe8e9
+OLD GOLDEN UNCHANGED prototype/goldens-v03.json 94ded2509ba6be51a16a82717c0e6f740075eae50bff43613b99a767e66e7d18
+OLD GOLDEN UNCHANGED prototype/goldens-v04.json 85ebfc93916c3792f7b56863251f871ff5b3f343896c83ee2dbe4b4e436dbf27
+OLD GOLDEN UNCHANGED prototype/goldens-v05.json f507fb84c2cbb680b129a4a1624495b92badf2025c3210f77c38a8f33fb3949f
+OLD GOLDEN UNCHANGED prototype/goldens-v06.json 43ed0ba62665b4a471aee375337a8b75e59787edfcf665fca240b6498b4a8a4f
+OLD GOLDEN UNCHANGED prototype/goldens-v07.json ed38a17b4eaef5cb08c163c3afb0143f567b2ff1e3ecd7891f991e8def518a68
+OLD GOLDEN UNCHANGED prototype/goldens-v08-topics.json db7c476e777b9b867a86d7aebf93f005ba41f4710cf9cb3f2293dc55b55cdeba
+OLD GOLDEN UNCHANGED prototype/goldens-v09-topics.json 4709a936c52a30602fef611b1db39b92bbf0e99c5b15bb4783751d52f7411069
+OLD GOLDEN UNCHANGED prototype/goldens-v10-life.json ff5f4c50533b810714dcf499ec7618bbd05fe86adbd1d73c7a4d845ca6e04e39
+OLD GOLDEN UNCHANGED prototype/goldens-v11-lack.json 5f8999dc863749e0937c3c35566b005848ef8fc575c4b15f51b5f82b9e1cc0b2
+OLD GOLDEN UNCHANGED prototype/goldens-v12-life.json 63f44db7e2e3a13eeb494633d1f1f9bd5e8531bbb5790c3fd49d9ed30bc86fc6
+OLD GOLDEN UNCHANGED prototype/goldens-v13-flow-hashes.json 15b559f0b48fae08006d06f4fbda26fcb4610df99f31504fc6ea3fc6bc190b14
+OLD GOLDEN UNCHANGED prototype/goldens-v13-flow-v040-hashes.json 2ea78101a783ab95d3e091ad044a67f32829c787559e8e5afcedce9a58d71fd4
+OLD GOLDEN UNCHANGED prototype/goldens-v13-flow-v041-hashes.json cb22c8e86cf2f3950aa979fe204bc6f13cd8c11f1a9ad78c6d2c809c5450174b
+OLD GOLDEN UNCHANGED prototype/goldens-v13-flow-v042-hashes.json 9b0c692e86b8e6b1780aba64c7326d2dd7ee2d6dd5315c0cab86e0c363c63212
+OLD GOLDEN UNCHANGED prototype/goldens-v13-life.json 7d9434d4a6ca6022691c3c0a00dc1bda9072f5037d4aefacdd58970c5a211a44
+OLD GOLDEN UNCHANGED prototype/goldens-v15c-flow-hashes.json 9b0c692e86b8e6b1780aba64c7326d2dd7ee2d6dd5315c0cab86e0c363c63212
+OTHER CARD UNCHANGED cards/lack-cards-draft-v0.1.json 6cd7121e2882d98953f7b3b980736ec47e6a6c0fe99073ab4c086ced93aeca26
+OTHER CARD UNCHANGED cards/reading-cards-draft-v0.1.json c9f7787b492accccec1b649c5209473896107e2ebedabd1634d68ca91bcd6250
+OTHER CARD UNCHANGED cards/reading-cards-draft-v0.2.json 032416ac878343a98fd18da7e7a7ade5ecb6a9e846287b4abbd4b0c000ee85d8
+OTHER CARD UNCHANGED cards/reading-cards-draft-v0.3.json 40a750c4f8bbce0f00214c6c72f69f01d5e036f4eeae73f3ac0b680c88a87f01
+OTHER CARD UNCHANGED cards/topic-cards-draft-v0.1.json 64f1968f7d5787f6a407959c8fa1a5de2c332feeb1e369453975e6fcda7bc176
+ENGINE HEAD CLEAN 3012c1e65d2b6f1e372df205c9947fa084780fde
+PASS: 3 approved cards; all 18 old golden files and other cards unchanged; engine untouched

@@ -19,9 +19,9 @@ class FlowTests(unittest.TestCase):
                          solar_year=1999,reference_date='2000-01-01')
 
     def test_hash_pin(self):
-        self.assertEqual(load_flow_cards()['version'],'0.4.3')
+        self.assertEqual(load_flow_cards()['version'],'0.5.0')
         self.assertEqual(load_flow_cards()['assembly']['length'],
-                         'year_general 본문(제목 제외) 80~450자, 주제 포함 최대 650자, month 50~250자')
+                         'year_general 본문(제목 제외) 80~450자, 주제 포함 최대 900자, month 50~250자')
         with patch('flow_topics.FLOW_HASH','wrong'),self.assertRaises(ValueError): load_flow_cards()
 
     def test_month_ignores_topics(self):
@@ -185,7 +185,7 @@ class FlowTests(unittest.TestCase):
             self.assertFalse(check_flow(text+word,'year',False)['passed'])
 
     def test_exact_length_boundaries_and_valid_year_without_topics(self):
-        for mode,has_topics,low,high in [('year',False,80,450),('year',True,80,650),('month',False,50,250)]:
+        for mode,has_topics,low,high in [('year',False,80,450),('year',True,80,900),('month',False,50,250)]:
             for size,want in [(low-1,False),(low,True),(high,True),(high+1,False)]:
                 body='### 올해 · 제목\n\n'+'가'*(size-3)+'해요.'
                 self.assertEqual(check_flow(body,mode,has_topics)['passed'],want)
@@ -214,19 +214,12 @@ class FlowEngineTests(unittest.TestCase):
 
     def test_twelve_flow_goldens_replay(self):
         from check_flow_goldens import collect, fingerprints
-        expected=json.loads(Path(__file__).with_name('goldens-v15c-flow-hashes.json').read_text(encoding='utf-8'))
+        from check_v16_goldens import verify_flow
+        saved=json.loads(Path(__file__).with_name('goldens-v16-flow.json').read_text(encoding='utf-8'))
+        expected=saved['cases']
         cases=collect()
         self.assertEqual(fingerprints(cases),expected)
-        legacy=json.loads(Path(__file__).with_name('goldens-v13-flow-v042-hashes.json').read_text(encoding='utf-8'))
-        import hashlib
-        cards=load_flow_cards()
-        for case,old,new in zip(cases,legacy,expected):
-            body=case['draft_body']
-            if case.get('summary_alt'):
-                summary=cards['year']['summary'][case['summary_key']]
-                body=body.replace(summary['headline_alt'],summary['headline'],1).replace(summary['text_alt'],summary['text'],1)
-            else: self.assertEqual(new,old)
-            self.assertEqual(hashlib.sha256(body.encode('utf-8')).hexdigest(),old['sha256'])
+        self.assertEqual(verify_flow(cases,saved['previous_topic_cards']),saved)
         self.assertEqual(sum(c['status']=='ok' for c in cases),9)
         self.assertEqual([(c['fixture'],c['mode']) for c in cases
                           if c['reasons']==['natal_day_stem_candidates_differ']],

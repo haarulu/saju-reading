@@ -242,7 +242,7 @@ class ReportTests(unittest.TestCase):
         from life_topics import assemble_life
         r=self.report()
         for key,topic in (('work_style','work'),('money_style','money')):
-            self.assertEqual(item(r,key)['body'],assemble_life(self.payloads['ordinary'],topic)['body'])
+            self.assertEqual(item(r,key)['body'],' '.join(f['text'] for f in assemble_life(self.payloads['ordinary'],topic)['fragments']))
         self.assertNotIn('money_way',[i['id'] for c in r['chapters'] for i in c['items']])
 
     def test_source_exception_does_not_escape_or_leak(self):

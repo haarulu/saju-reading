@@ -14,7 +14,7 @@ from life_topics import assemble_life, load_life_cards
 from flow_topics import assemble_flow, load_flow_cards, summary_choice
 from kasi_flow import KasiPeriods, FlowUnavailable
 
-REPORT_HASH='dcf0fb96b99d6274efcdf5f274c179a9e6c855b84e382f7f10bfaa62d5e9793d'
+REPORT_HASH='62e1f85c32acc40bcdb899b945958e146744aa33b5d6845a9f38932374bceeb1'
 HOLD='이 부분은 지금 정보로는 판단하지 않아요.'
 HOLDS={
     'candidate':'가능한 사주 후보의 근거가 달라 이 부분은 판단하지 않아요.',
@@ -365,6 +365,7 @@ def build_report(request,payload,*,periods=None):
         source=life[topic]
         if source['status']!='ok': hold(key,'life_topic_abstained','source'); continue
         fragments=source['fragments']
+        # The life headline is separate metadata; reuse its full prose only.
         if not fragments: hold(key,'life_pattern_unavailable'); continue
         add(key,' '.join(f['text'] for f in fragments),fragments=fragments,
             durations=[f['text'] for f in fragments if f['card_id'].startswith('work.flow.')])

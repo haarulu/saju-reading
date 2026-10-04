@@ -29,8 +29,8 @@ class ReportV15bTests(unittest.TestCase):
 
     def test_approved_pin(self):
         raw=(Path(__file__).parents[1]/'cards/report-cards-draft-v0.1.json').read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(),'dcf0fb96b99d6274efcdf5f274c179a9e6c855b84e382f7f10bfaa62d5e9793d')
-        self.assertEqual(load_report_cards()['version'],'0.3.1')
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),'62e1f85c32acc40bcdb899b945958e146744aa33b5d6845a9f38932374bceeb1')
+        self.assertEqual(load_report_cards()['version'],'0.3.2')
 
     def test_four_pillars_prose_and_family_cells(self):
         r=self.report(); chart=item(r,'chart')

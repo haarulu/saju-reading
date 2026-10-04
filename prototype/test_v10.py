@@ -15,7 +15,7 @@ class LifeTests(unittest.TestCase):
         self.p = copy.deepcopy(fixtures()['ordinary'])
 
     def test_hash_pin(self):
-        self.assertEqual(load_life_cards()['version'], '0.1.3')
+        self.assertEqual(load_life_cards()['version'], '0.2.0')
         with patch('life_topics.LIFE_HASH', 'wrong'), self.assertRaises(ValueError): load_life_cards()
 
     def test_wealth_four_patterns(self):
@@ -32,7 +32,7 @@ class LifeTests(unittest.TestCase):
         for topic in ('love','money','work'):
             r=assemble_life(self.p,topic)
             self.assertEqual(r,assemble_life(self.p,topic))
-            self.assertEqual(r['draft_body'],' '.join(f['text'] for f in r['fragments']))
+            self.assertEqual(r['draft_body'],(r['headline']['text']+'\n\n' if r['headline'] else '')+' '.join(f['text'] for f in r['fragments']))
             self.assertTrue(all(f['basis']=='stems_and_branch_main' for f in r['fragments'] if f['count_based']))
         self.assertEqual(self.p,before)
 
@@ -46,7 +46,7 @@ class LifeTests(unittest.TestCase):
         self.assertFalse(check_life(text,[dict(f,text=text+' changed')],cards)['no_numeric_score'])
 
     def test_question_forbidden_and_length(self):
-        for text in ('짧아요.','가'*451,'가'*150+' 건강','가'*150+' 질문?','가'*150+' 맞나요?'):
+        for text in ('짧아요.','가'*651,'가'*150+' 건강','가'*150+' 질문?','가'*150+' 맞나요?'):
             self.assertFalse(check_life(text,[],load_life_cards())['passed'])
 
     def test_missing_branch_no_false_zero_claim(self):
@@ -110,10 +110,11 @@ class LifeTests(unittest.TestCase):
         self.assertFalse(any(f['card_id'].startswith('love.day_branch') for f in r['fragments']))
 
     def test_saved_twelve_outputs(self):
-        saved=json.loads(Path(__file__).with_name('goldens-v13-life.json').read_text(encoding='utf-8'))['cases']
+        saved=json.loads(Path(__file__).with_name('goldens-v16-life.json').read_text(encoding='utf-8'))['cases']
         self.assertEqual(len(saved),12)
         for c in saved:
-            self.assertEqual(c,dict(fixture=c['fixture'],**assemble_life(fixtures()[c['fixture']],c['topic'])))
+            from check_v16_goldens import life_snapshot
+            self.assertEqual(c,life_snapshot(dict(fixture=c['fixture'],**assemble_life(fixtures()[c['fixture']],c['topic']))))
 
     def test_cli_legacy_relationship_rejected_and_failed_life_keeps_base(self):
         import run_reading as cli

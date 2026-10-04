@@ -1,0 +1,196 @@
+{
+  "basis": "synthetic_implementation_regression_not_independent_truth",
+  "cases": [
+    {
+      "fixture": "ordinary",
+      "topic": "love",
+      "label": "연애",
+      "status": "ok",
+      "body": "**한 줄로:** 말보다 챙김으로 마음을 보여 주는 사람이에요.\n\n좋아하는 사람이 생기면 티를 크게 내기보다, 그 사람의 일정과 필요를 먼저 챙기는 쪽이에요. 가까워질수록 생활의 리듬을 맞추는 데 마음을 써요. 현실이 맞아야 마음도 편해지죠. 작은 서운함도 마음속에서 여러 번 곱씹다가, 정작 말할 때는 생각보다 날카롭게 나오기도 해요. 지금 지나는 10년은 나를 세우는 시기라, 관계에서도 내 자리를 지키는 법을 배우게 되는 결이에요. 만나는 사람이 있다면 생활 습관과 돈 쓰는 방식을 맞춰 가는 게 중요해요. 혼자라면 생활 리듬이 비슷한 사람을 만날 때 오래 가요.",
+      "result_sha256": "9932103fe83aa7df4646ae222df50691a0c84285cf3865ef4655d460c53d409b"
+    },
+    {
+      "fixture": "ordinary",
+      "topic": "money",
+      "label": "돈",
+      "status": "ok",
+      "body": "**한 줄로:** 꾸준한 돈과 기회의 돈을 함께 보는 사람이에요.\n\n돈의 흐름을 읽는 눈이 밝은 편이에요. 꼬박꼬박 들어오는 돈과 한 번에 크게 들어오는 돈, 둘 다에 마음이 가는 구조예요. 벌 수 있는 기회보다 지킬 수 있는 범위가 먼저예요. 감당할 만큼만 벌여야 오래 가요. 들어오는 통로를 하나 정해 두고, 나머지는 기록만 해 두세요.",
+      "result_sha256": "f94f1389cd0782a6d2c7a1004cb0c37feaff0828759b4799441b11f5564c115a"
+    },
+    {
+      "fixture": "ordinary",
+      "topic": "work",
+      "label": "일·사업",
+      "status": "ok",
+      "body": "**한 줄로:** 역할이 분명할 때 편하게 움직이는 사람이에요.\n\n새로 만들기보다 이미 있는 걸 다듬고 지켜 내는 데 강해요. 혼자 할 일과 함께 할 일의 경계가 분명할 때 가장 편하게 움직여요. 새 일을 시작하기 전에 충분히 알아보고 배우는 편이라, 준비가 끝나면 흔들림이 적어요. 시작하는 힘에 비해 마무리하고 관리하는 힘을 따로 챙겨야 하는 사람이죠. 지금 지나는 10년은 내 이름으로 서 보는 시기라, 일에서도 주도권을 어디에 둘지 고민하게 되는 결이에요. 회사에 다닌다면 혼자 맡을 일과 함께할 일을 처음부터 나눠 두면 편해요. 내 일을 하거나 준비 중이라면 믿을 만한 사람 한 명과 역할을 나눠 보세요.",
+      "result_sha256": "387086ad55ab69ef404670e5fc95836110c87aceb4ff4549a3817fcad1ffc05e"
+    },
+    {
+      "fixture": "unknown_classified",
+      "topic": "love",
+      "label": "연애",
+      "status": "ok",
+      "body": "**한 줄로:** 편안함 속에서 마음을 여는 사람이에요.\n\n말을 많이 하기보다 이야기를 들어 주면서 가까워지는 편이에요. 편안하다는 느낌이 들어야 마음이 열리죠. 가까워질수록 기대고 기대지는 관계를 원해요. 돌봄을 주고받는 데서 안정을 느끼죠. 만나는 사람이 있다면 고마운 마음을 말로 자주 전해 주세요. 혼자라면 편하게 기댈 수 있는 사람이 곁에 있을 때 마음이 열려요.",
+      "result_sha256": "3c66c2be081b09e82b6518f9dee582ec183db22fb78588af811c6fd540158d32"
+    },
+    {
+      "fixture": "unknown_classified",
+      "topic": "money",
+      "label": "돈",
+      "status": "ok",
+      "body": "솜씨나 아이디어를 돈과 연결하는 감각이 있어요. 다만 사람이 얽히면 계산이 흐려져요. 가까운 사람의 부탁이나 \"같이 해 보자\"는 말 앞에서 지갑이 먼저 열리곤 하죠. 밀어붙이는 힘이 커서, 마음먹으면 크게 움직이기도 해요. 그만큼 멈출 기준을 미리 정해 두면 좋아요.",
+      "result_sha256": "e78a0adfec0502f1f4d9f2b1c7c8d6c7a1a6eb1a1a446bbe0c5773807296065f"
+    },
+    {
+      "fixture": "unknown_classified",
+      "topic": "work",
+      "label": "일·사업",
+      "status": "ok",
+      "body": "동업이나 공동 작업은 처음엔 호흡이 잘 맞다가, 몫을 나누는 단계에서 생각이 갈리기 쉬운 구조예요. 새 일을 시작하기 전에 충분히 알아보고 배우는 편이라, 준비가 끝나면 흔들림이 적어요. 한번 붙잡은 일은 끝까지 밀고 가는 힘이 있어요. 다만 혼자 다 떠안기 전에 나눌 일을 먼저 정해 두세요.",
+      "result_sha256": "54c2eda9575b17440d2568a41a47b1aebf0dfc49faf283841e249c0c5c8e49db"
+    },
+    {
+      "fixture": "ipchun_before",
+      "topic": "love",
+      "label": "연애",
+      "status": "ok",
+      "body": "**한 줄로:** 내 생활을 지키면서 사랑하는 사람이에요.\n\n좋아하는 사람이 생겨도 내 생활의 중심은 쉽게 내주지 않는 편이에요. 같이 있어도 각자의 시간이 있어야 오히려 오래 가죠. 한번 마음이 가면 쉽게 거두지 못해서, 관계가 흔들려도 먼저 손을 놓는 일은 드물죠. 가까워질수록 친구 같은 관계를 원해요. 서로 대등해야 편하고, 한쪽으로 기울면 마음이 불편해지죠. 서운함을 바로 말하지 않고 쌓아 두다가, 엉뚱한 순간에 날이 서기도 해요. 만나는 사람이 있다면 서로의 시간을 존중해 줄 때 관계가 편해져요. 혼자라면 친구처럼 지내다 가까워지는 만남이 잘 맞아요.",
+      "result_sha256": "c62ab6d3fd35fddfcbfd96c1618834eaef469dfed4c8f97fef9a8c598e4157fb"
+    },
+    {
+      "fixture": "ipchun_before",
+      "topic": "money",
+      "label": "돈",
+      "status": "ok",
+      "body": "**한 줄로:** 차곡차곡 모을 때 마음이 편한 사람이에요.\n\n돈은 차곡차곡 모으는 쪽이 마음 편한 사람이에요. 계획한 만큼 들어오고 나가야 안심이 되죠. 솜씨나 아이디어를 돈과 연결하는 감각도 있어요. 다만 사람이 얽히면 계산이 흐려져요. 가까운 사람의 부탁이나 \"같이 해 보자\"는 말 앞에서 지갑이 먼저 열리곤 하죠. 버티는 힘이 있어서, 한번 정한 저축이나 계획은 꾸준히 이어 가는 편이에요. 한 달에 한 번, 모으는 돈 말고 나를 위해 쓰는 돈도 정해 보세요.",
+      "result_sha256": "3cc58e5cb3804e33f2636f09e2ab57fcd78973e39df7f6e5bb388376db6fdd18"
+    },
+    {
+      "fixture": "ipchun_before",
+      "topic": "work",
+      "label": "일·사업",
+      "status": "ok",
+      "body": "**한 줄로:** 내 영역이 있을 때 힘이 나는 사람이에요.\n\n아이디어를 내고 판을 짜는 데는 손이 빨라요. 대신 남이 짠 판에서 시키는 대로만 하면 금방 지루해지죠. 혼자 결정할 수 있는 자리에서 힘이 나는 편이라, 조직 안에서도 \"내 영역\"이 있어야 오래 버텨요. 동업이나 공동 작업은 처음엔 호흡이 잘 맞다가, 몫을 나누는 단계에서 생각이 갈리기 쉬운 구조예요. 한번 붙잡은 일은 끝까지 밀고 가는 힘이 있어요. 다만 혼자 다 떠안기 전에 나눌 일을 먼저 정해 두세요. 회사에 다닌다면 작더라도 내가 결정할 수 있는 일을 맡을 때 오래 버텨요. 내 일을 하거나 준비 중이라면 혼자 정하는 힘이 큰 장점이에요. 숫자와 일정만큼은 따로 챙겨 줄 사람을 두면 든든해요.",
+      "result_sha256": "bcd751ac1a92a7f0c1a3c0407b4263e7bd49c17198f09d27f4db620778a986d8"
+    },
+    {
+      "fixture": "lunar_1940",
+      "topic": "love",
+      "label": "연애",
+      "status": "ok",
+      "body": "**한 줄로:** 말보다 챙김으로 마음을 보여 주는 사람이에요.\n\n좋아하는 사람이 생기면 티를 크게 내기보다, 그 사람의 일정과 필요를 먼저 챙기는 쪽이에요. 가까워질수록 \"이 관계에도 지킬 선이 있다\"는 기준이 단단해져요. 상대가 그 선을 가볍게 넘으면 겉으로는 웃어도 속에 오래 남아요. 작은 서운함도 마음속에서 여러 번 곱씹다가, 정작 말할 때는 생각보다 날카롭게 나오기도 해요. 만나는 사람이 있다면 서로 지킬 선을 말로 정해 두면 덜 부딪쳐요. 혼자라면 서두르기보다 믿을 만한 사람인지 충분히 지켜봐도 괜찮아요.",
+      "result_sha256": "f1b6d0d6f6266ce3b9dbea198d2168a3ce2e29f45a800b381596ff6c778ce866"
+    },
+    {
+      "fixture": "lunar_1940",
+      "topic": "money",
+      "label": "돈",
+      "status": "ok",
+      "body": "**한 줄로:** 차곡차곡 모을 때 마음이 편한 사람이에요.\n\n돈은 차곡차곡 모으는 쪽이 마음 편한 사람이에요. 계획한 만큼 들어오고 나가야 안심이 되죠. 다만 가까운 사이일수록 돈 이야기를 꺼내기 어려워해요. 정에 밀려 계산을 뒤로 미루다가 나중에 마음이 무거워지곤 하죠. 벌 수 있는 기회보다 지킬 수 있는 범위가 먼저예요. 감당할 만큼만 벌여야 오래 가요. 한 달에 한 번, 모으는 돈 말고 나를 위해 쓰는 돈도 정해 보세요.",
+      "result_sha256": "52f9e1d390fa8e8f19319d76ca6a75bf0e44862b09de67f8fff7dac0f92ac909"
+    },
+    {
+      "fixture": "lunar_1940",
+      "topic": "work",
+      "label": "일·사업",
+      "status": "ok",
+      "body": "**한 줄로:** 기준이 분명한 곳에서 실력을 내는 사람이에요.\n\n새로 만들기보다 이미 있는 걸 다듬고 지켜 내는 데 강해요. 규칙과 역할이 분명한 곳에서 실력을 내요. 기준이 정해져 있으면 끝까지 책임지죠. 여럿이 함께하는 일에서는 누가 무엇을 맡는지 처음에 정해 두는 게 중요해요. 역할이 흐려지면 내 몫을 두고 마음이 상하기 쉬운 구조예요. 새 일을 시작하기 전에 충분히 알아보고 배우는 편이라, 준비가 끝나면 흔들림이 적어요. 시작하는 힘에 비해 마무리하고 관리하는 힘을 따로 챙겨야 하는 사람이죠. 회사에 다닌다면 맡은 역할과 평가 기준을 먼저 분명히 해 두면 실력이 잘 드러나요. 내 일을 하거나 준비 중이라면 하루 일과와 마감을 스스로 정해 두는 게 도움이 돼요.",
+      "result_sha256": "94534402a5e75716908981b97fdbb9e0a69b36f779e689e9b6acd76bc5686ef1"
+    }
+  ],
+  "changes": [
+    {
+      "case": "ordinary/love",
+      "headline": "love.headline_by_family.wealth",
+      "status_pair": [
+        "love.status_pair.wealth.0",
+        "love.status_pair.wealth.1"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "ordinary/money",
+      "headline": "money.headline_by_pattern.both",
+      "status_pair": [],
+      "other_changes": false
+    },
+    {
+      "case": "ordinary/work",
+      "headline": "work.headline_by_autonomy.balanced",
+      "status_pair": [
+        "work.status_pair.balanced.0",
+        "work.status_pair.balanced.1"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "unknown_classified/love",
+      "headline": "love.headline_by_family.resource",
+      "status_pair": [
+        "love.status_pair.resource.0",
+        "love.status_pair.resource.1"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "unknown_classified/money",
+      "headline": null,
+      "status_pair": [],
+      "other_changes": false
+    },
+    {
+      "case": "unknown_classified/work",
+      "headline": null,
+      "status_pair": [],
+      "other_changes": false
+    },
+    {
+      "case": "ipchun_before/love",
+      "headline": "love.headline_by_family.peer",
+      "status_pair": [
+        "love.status_pair.peer.0",
+        "love.status_pair.peer.1"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "ipchun_before/money",
+      "headline": "money.headline_by_pattern.zheng_only",
+      "status_pair": [],
+      "other_changes": false
+    },
+    {
+      "case": "ipchun_before/work",
+      "headline": "work.headline_by_autonomy.independent",
+      "status_pair": [
+        "work.status_pair.independent.0",
+        "work.status_pair.independent.1"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "lunar_1940/love",
+      "headline": "love.headline_by_family.wealth",
+      "status_pair": [
+        "love.status_pair.power.0",
+        "love.status_pair.power.1"
+      ],
+      "other_changes": false
+    },
+    {
+      "case": "lunar_1940/money",
+      "headline": "money.headline_by_pattern.zheng_only",
+      "status_pair": [],
+      "other_changes": false
+    },
+    {
+      "case": "lunar_1940/work",
+      "headline": "work.headline_by_autonomy.structure",
+      "status_pair": [
+        "work.status_pair.structure.0",
+        "work.status_pair.structure.1"
+      ],
+      "other_changes": false
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema": "saju-life-topic-cards",
-  "version": "0.1.3",
-  "created": "2026-10-03",
+  "version": "0.2.0",
+  "created": "2026-10-04",
   "review_status": "draft (SJ 말투 승인: 연애·돈·일 샘플)",
   "supersedes": "topic-cards-draft-v0.1.json의 relationship, work 주제. temperament 주제는 유지.",
   "defaults": {
@@ -29,13 +29,16 @@
   },
   "assembly": {
     "love": [
+      "headline_by_family[dominant_family] (headline_layout, 첫 줄 단독)",
       "opener_by_family[dominant_family]",
       "combination_day_master(있을 때)",
       "day_branch[day_branch_family]",
       "tension(clash→punishment 하나)",
-      "flow[현재 대운 천간 테마]"
+      "flow[현재 대운 천간 테마]",
+      "status_pair[day_branch_family] (두 문장 그대로, 순서 유지)"
     ],
     "money": [
+      "headline_by_pattern[wealth_pattern] (headline_layout, 첫 줄 단독)",
       "pattern[wealth_pattern]",
       "output_link(식상≥1 그리고 재성≥1)",
       "peer_link(비겁≥1, 일간 제외)",
@@ -43,15 +46,17 @@
       "practice[wealth_pattern]"
     ],
     "work": [
+      "headline_by_autonomy[autonomy] (headline_layout, 첫 줄 단독)",
       "output_level[식상 개수]",
       "autonomy[규칙 참조]",
       "partnership(겁재≥1 또는 (비겁≥1 그리고 재성≥1))",
       "resource_link(인성≥1)",
       "finish[강약]",
-      "flow[현재 대운 천간 테마]"
+      "flow[현재 대운 천간 테마]",
+      "status_pair[autonomy] (문장 그대로, 순서 유지)"
     ],
     "skip_rule": "조건이 안 맞거나 보류(abstain)면 조각 생략. 대운 없으면 flow 생략.",
-    "length": "주제당 100~450자(len, 공백 포함). 조건이 적은 사주는 짧아질 수 있으며 임의 문장으로 채우지 않음. 100자 미만이면 해당 주제는 \"정보 부족\"으로 생략하고 보고.",
+    "length": "주제당 본문(한 줄로 제외) 100~650자(len, 공백 포함). 조건이 적은 사주는 짧아질 수 있으며 임의 문장으로 채우지 않음. 100자 미만이면 해당 주제는 \"정보 부족\"으로 생략하고 보고.",
     "checker": "기본 풀이 금지어·용어(≤2)·끝맺음 규칙 + 질문 문장 금지 + 숫자 점수 금지.",
     "topic_menu": [
       "temperament(기존 topic-cards)",
@@ -62,7 +67,10 @@
     "excluded_topics": {
       "health": "사주로 질병·체질·수명·임신을 판단하지 않음. 주제 메뉴에 넣지 않음."
     },
-    "variant_rule": "값이 문자열 배열이면 기본 풀이 카드의 assembly.variant_rule과 같은 방식으로 하나 선택(결정적)."
+    "variant_rule": "값이 문자열 배열이면 기본 풀이 카드의 assembly.variant_rule과 같은 방식으로 하나 선택(결정적).",
+    "headline_layout": "**한 줄로:** {headline}",
+    "status_rule": "사용자에게 연애·일 상태를 묻지 않는다. status_pair는 '만나는 사람이 있다면/혼자라면', '회사에 다닌다면/내 일을 하거나 준비 중이라면' 두 경우를 항상 함께 보여 준다. 한쪽만 고르지 않는다. day_branch_family를 식별할 수 없으면 love.status_pair 생략.",
+    "checker_note": "headline 줄은 어미 통계에서 제외하고 금지어·숫자 검사만 적용. status_pair의 '~다면' 조건절은 질문으로 보지 않음(물음표 기준 유지)."
   },
   "love": {
     "label": "연애",
@@ -98,6 +106,35 @@
       "wealth": "지금 지나는 10년은 쌓아 가는 시기라, 관계에서도 함께 꾸려 갈 현실을 그려 보게 되는 결이에요.",
       "power": "지금 지나는 10년은 책임이 커지는 시기라, 관계에서도 약속의 무게를 더 실감하는 결이에요.",
       "resource": "지금 지나는 10년은 채우는 시기라, 관계에서도 설렘보다 \"같이 오래 갈 수 있나\"를 먼저 따져 보게 되는 결이에요."
+    },
+    "headline_by_family": {
+      "peer": "내 생활을 지키면서 사랑하는 사람이에요.",
+      "output": "마음을 표현하며 가까워지는 사람이에요.",
+      "wealth": "말보다 챙김으로 마음을 보여 주는 사람이에요.",
+      "power": "믿음이 쌓여야 천천히 깊어지는 사람이에요.",
+      "resource": "편안함 속에서 마음을 여는 사람이에요."
+    },
+    "status_pair": {
+      "peer": [
+        "만나는 사람이 있다면 서로의 시간을 존중해 줄 때 관계가 편해져요.",
+        "혼자라면 친구처럼 지내다 가까워지는 만남이 잘 맞아요."
+      ],
+      "output": [
+        "만나는 사람이 있다면 서운한 건 쌓기 전에 가볍게 꺼내는 게 좋아요.",
+        "혼자라면 대화가 잘 통하는 사람에게 먼저 마음이 가요."
+      ],
+      "wealth": [
+        "만나는 사람이 있다면 생활 습관과 돈 쓰는 방식을 맞춰 가는 게 중요해요.",
+        "혼자라면 생활 리듬이 비슷한 사람을 만날 때 오래 가요."
+      ],
+      "power": [
+        "만나는 사람이 있다면 서로 지킬 선을 말로 정해 두면 덜 부딪쳐요.",
+        "혼자라면 서두르기보다 믿을 만한 사람인지 충분히 지켜봐도 괜찮아요."
+      ],
+      "resource": [
+        "만나는 사람이 있다면 고마운 마음을 말로 자주 전해 주세요.",
+        "혼자라면 편하게 기댈 수 있는 사람이 곁에 있을 때 마음이 열려요."
+      ]
     }
   },
   "money": {
@@ -131,7 +168,13 @@
       "pian_only": "기회가 보여도 바로 움직이기 전에, 하루만 묵혀 두고 다시 보세요.",
       "none": "휴대폰 메모장이나 가계부 앱에 한 달 동안 들어온 돈과 나간 돈을 적어 보세요."
     },
-    "peer_link_rule": "pattern·output_link 조각이 하나도 없으면 문장 첫 단어 '다만 '을 빼고 사용."
+    "peer_link_rule": "pattern·output_link 조각이 하나도 없으면 문장 첫 단어 '다만 '을 빼고 사용.",
+    "headline_by_pattern": {
+      "both": "꾸준한 돈과 기회의 돈을 함께 보는 사람이에요.",
+      "zheng_only": "차곡차곡 모을 때 마음이 편한 사람이에요.",
+      "pian_only": "기회가 보이는 곳에 먼저 눈이 가는 사람이에요.",
+      "none": "좋아하는 일을 따라가면 돈이 따라오는 사람이에요."
+    }
   },
   "work": {
     "label": "일·사업",
@@ -168,10 +211,30 @@
       "wealth": "지금 지나는 10년은 쌓아 가는 시기라, 새로 벌이기보다 거두고 정리하는 데 마음이 가는 결이에요.",
       "power": "지금 지나는 10년은 역할이 커지는 시기라, 맡는 책임이 늘어나는 결이에요.",
       "resource": "지금 지나는 10년은 채우는 시기라, 새 기술이나 공부에 마음이 가는 결이에요."
+    },
+    "headline_by_autonomy": {
+      "structure": "기준이 분명한 곳에서 실력을 내는 사람이에요.",
+      "independent": "내 영역이 있을 때 힘이 나는 사람이에요.",
+      "balanced": "역할이 분명할 때 편하게 움직이는 사람이에요."
+    },
+    "status_pair": {
+      "structure": [
+        "회사에 다닌다면 맡은 역할과 평가 기준을 먼저 분명히 해 두면 실력이 잘 드러나요.",
+        "내 일을 하거나 준비 중이라면 하루 일과와 마감을 스스로 정해 두는 게 도움이 돼요."
+      ],
+      "independent": [
+        "회사에 다닌다면 작더라도 내가 결정할 수 있는 일을 맡을 때 오래 버텨요.",
+        "내 일을 하거나 준비 중이라면 혼자 정하는 힘이 큰 장점이에요. 숫자와 일정만큼은 따로 챙겨 줄 사람을 두면 든든해요."
+      ],
+      "balanced": [
+        "회사에 다닌다면 혼자 맡을 일과 함께할 일을 처음부터 나눠 두면 편해요.",
+        "내 일을 하거나 준비 중이라면 믿을 만한 사람 한 명과 역할을 나눠 보세요."
+      ]
     }
   },
   "required_disclaimer": "전통 명리 해석을 바탕으로 한 자기 성찰용 풀이이며 성격이나 미래를 증명하지 않습니다.",
   "changelog": [
+    "v0.2.0: 주제별 한 줄 결론(headline), 연애·일 상태별 두 경우를 함께 보여 주는 status_pair 추가(상태 질문 없음), 길이 상한 650자",
     "v0.1.1: 골든 4건 중 3건 이상 반복된 조각(긴장, peer_link, partnership)에 변형 추가, output_link 첫 문장용 형태, day_branch.wealth의 '챙기' 중복 해소",
     "v0.1.2: money.strength.junghwa_sin_yak에서 재성 개수와 무관한 '기회는 많이 보이는데' 제거, peer_link 변형3 '마음 편해요' 중복 해소, partnership 변형3 '판' 중복 해소",
     "v0.1.3: money.practice.none '한 장' → 구체 대상"
