@@ -15,13 +15,15 @@ const ui=source.ui_text;
 vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(ui)),context);
 const run=code=>vm.runInContext(code,context),walk=e=>e.hidden?[]:[e,...e.children.flatMap(walk)];
 const report=fs.readFileSync(__dirname+'/../REPORT-v17d.md','utf8');
+const expandedReport=fs.readFileSync(__dirname+'/../REPORT-v17e.md','utf8');
 for(const value of Object.values(ui))assert.ok(report.includes(value),'Missing ui_text mapping: '+value);
 // Only the existing structural tab name remains literal; UI labels come from the card.
 const approved=new Set(['띠운세',...Object.values(ui),source.required_disclaimer,source.zodiac_basis.notice,...Object.values(source.zodiac_basis.states),annual.title,annual.preview_label,annual.intro,annual.period_note,annual.notice_once]);
+const fill=(layout,values)=>layout.replace(/\{([^}]+)\}/g,(_,key)=>{assert.ok(Object.hasOwn(values,key),'Missing layout field: '+key);return values[key];});
 for(const [branch,meta] of Object.entries(source.branches)){
  approved.add(meta.label);
- for(const layout of [source.personality.layout.replace('{label}',meta.label).replace('{traits}',source.personality.cards[branch].traits).replace('{care}',source.personality.cards[branch].care),
-                      annual.layout.replace('{year}','2027').replace('{label}',meta.label).replace('{headline}',annual.cards[branch].headline).replace('{text}',annual.cards[branch].text).replace('{practice}',annual.cards[branch].practice)])
+ for(const layout of [fill(source.personality.layout,{label:meta.label,...source.personality.cards[branch]}),
+                      fill(annual.layout,{year:'2027',label:meta.label,...annual.cards[branch]})])
   for(const line of layout.split('\n').filter(Boolean))approved.add(line.replace(/^### /,'').replace(/^\*\*|\*\*$/g,''));
 }
 const body=nodes.get('topic-body');
@@ -44,7 +46,12 @@ for(const branch of Object.keys(source.branches)){
  assert.equal(walk(body).find(e=>e.attrs.role==='group').attrs['aria-label'],ui.select_hint);
  assert.deepEqual(walk(tables[0]).filter(e=>e.tagName==='td').map(e=>e.textContent),[data.catalog.cards[branch].nominal_birth_years.join(' · ')]);
  assert.equal(walk(tables[0]).filter(e=>e.tagName==='tr').length,2);
- if(branch==='wu')for(const e of walk(body).filter(e=>e._text))assert.ok(report.split('## 부록 B')[1].includes(e._text),'Missing appendix text: '+e._text);
+ const appendix=expandedReport.split('## '+source.branches[branch].label+' — 성격과 정미년')[1].split('\n## ')[0];
+ for(const kind of ['personality','yearly'])assert.ok(appendix.includes(data.catalog.cards[branch][kind]),'Missing full appendix card: '+branch+'/'+kind);
+ for(const kind of ['personality','yearly'])for(const line of data.catalog.cards[branch][kind].split('\n').filter(Boolean))
+  assert.ok(walk(body).some(e=>e._text===line.replace(/^### /,'').replace(/^\*\*|\*\*$/g,'')),'Missing rendered card text: '+branch+'/'+kind);
+ for(const layout of [source.personality.layout,annual.layout])for(const heading of layout.split('\n').filter(line=>line.startsWith('**')))
+  assert.ok(walk(body).some(e=>e.tagName==='h4'&&e.textContent===heading.slice(2,-2)),'Missing authored subheading: '+heading);
 }
 for(const message of Object.values(source.zodiac_basis.states)){context.catalog.message=message;context.catalog.selected=null;run('showZodiac(catalog)');audit();}
 // The detector itself must reject a plausible sentence, including headings and status.

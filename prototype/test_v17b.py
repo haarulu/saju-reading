@@ -21,7 +21,7 @@ class ZodiacTests(unittest.TestCase):
         cls.catalog=zodiac.build_zodiac()
 
     def test_pin_and_all_twelve(self):
-        self.assertEqual(self.cards['version'],'0.2.2')
+        self.assertEqual(self.cards['version'],'0.3.0')
         self.assertEqual(len(self.catalog['options']),12)
         self.assertIsNone(self.catalog['selected'])
         for branch in self.cards['branches']:
@@ -64,7 +64,7 @@ class ZodiacTests(unittest.TestCase):
 
     def test_length_boundaries_and_all_lexical_rules(self):
         original=self.catalog['cards']['wu']
-        for key,low,high in [('personality',60,220),('yearly',70,260)]:
+        for key,low,high in [('personality',150,450),('yearly',250,650)]:
             for length,valid in [(low-1,False),(low,True),(high,True),(high+1,False)]:
                 body='가'*length
                 layout=(original[key].split('\n')[0]+'\n'+body)

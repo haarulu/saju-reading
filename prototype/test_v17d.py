@@ -10,7 +10,7 @@ from unittest.mock import patch
 import zodiac_topics as zodiac
 from test_v14_web import running, request
 
-PIN='91f04fac63fc7df7eaad40005e3ecddf3989e95bb2ddb8e372ebe986fff58e92'
+PIN='2c43deb4ddd88f5e21491b13ca3d9c3149278f14e6d9c33a51c2864b3c65f564'
 ROOT=Path(__file__).resolve().parent.parent
 
 
@@ -18,7 +18,7 @@ class ZodiacUiTests(unittest.TestCase):
     def test_pin_and_ui_projection(self):
         self.assertEqual(zodiac.ZODIAC_HASH,PIN)
         cards=zodiac.load_zodiac_cards()
-        self.assertEqual(cards['version'],'0.2.2')
+        self.assertEqual(cards['version'],'0.3.0')
         self.assertEqual(zodiac.build_zodiac()['ui_text'],cards['ui_text'])
 
     def test_ui_units_and_invalid_ui_rejected(self):
@@ -50,7 +50,8 @@ class ZodiacUiTests(unittest.TestCase):
         new_html=(ROOT/'prototype/local_web.html').read_text(encoding='utf-8')
         self.assertEqual(old_html.split('<script nonce=')[0],new_html.split('<script nonce=')[0])
         old=json.loads(subprocess.check_output(['git','show',previous+'cards/zodiac-cards-draft-v0.1.json'],cwd=ROOT))
-        new=json.loads((ROOT/'cards/zodiac-cards-draft-v0.1.json').read_bytes())
+        # Retain the historical v17d-only delta; v17e checks today's authored additions.
+        new=json.loads(subprocess.check_output(['git','show','eb0f842:cards/zodiac-cards-draft-v0.1.json'],cwd=ROOT))
         for key,value in old.items():
             if key not in ('version','changelog','ui_text_rule'):
                 self.assertEqual(new[key],value,key)

@@ -9,18 +9,19 @@ from unittest.mock import patch
 
 import zodiac_topics as zodiac
 
-PIN='91f04fac63fc7df7eaad40005e3ecddf3989e95bb2ddb8e372ebe986fff58e92'
+PIN='2c43deb4ddd88f5e21491b13ca3d9c3149278f14e6d9c33a51c2864b3c65f564'
 ROOT=Path(__file__).resolve().parent.parent
 
 
 class ZodiacCopyTests(unittest.TestCase):
     def test_runtime_pin(self):
         self.assertEqual(zodiac.ZODIAC_HASH,PIN)
-        self.assertEqual(zodiac.load_zodiac_cards()['version'],'0.2.2')
+        self.assertEqual(zodiac.load_zodiac_cards()['version'],'0.3.0')
 
     def test_only_approved_card_delta(self):
         old=json.loads(subprocess.check_output(['git','show','9111cf8:cards/zodiac-cards-draft-v0.1.json'],cwd=ROOT))
-        new=json.loads((ROOT/'cards/zodiac-cards-draft-v0.1.json').read_bytes())
+        # Preserve the historical v17c delta; v17e tests the newer expansion separately.
+        new=json.loads(subprocess.check_output(['git','show','eb0f842:cards/zodiac-cards-draft-v0.1.json'],cwd=ROOT))
         self.assertEqual(hashlib.sha256((ROOT/'cards/zodiac-cards-draft-v0.1.json').read_bytes()).hexdigest(),PIN)
         prior=copy.deepcopy(old['yearly']['2027']['cards'])
         for key in ('yin','mao','chen','si','wu','shen','you','xu','hai'):

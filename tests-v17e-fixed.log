@@ -1,0 +1,12 @@
+test_all_twelve_exact_order_both_status_cases_and_units (test_v17e.ExpandedZodiacTests.test_all_twelve_exact_order_both_status_cases_and_units) ... ok
+test_appendix_has_every_full_card_in_branch_order (test_v17e.ExpandedZodiacTests.test_appendix_has_every_full_card_in_branch_order) ... ok
+test_length_edges_without_accepting_noncard_text (test_v17e.ExpandedZodiacTests.test_length_edges_without_accepting_noncard_text) ... ok
+test_missing_added_field_is_not_silently_omitted (test_v17e.ExpandedZodiacTests.test_missing_added_field_is_not_silently_omitted) ... ok
+test_only_approved_expansion_and_shared_ui_unchanged (test_v17e.ExpandedZodiacTests.test_only_approved_expansion_and_shared_ui_unchanged) ... ok
+test_runtime_pin (test_v17e.ExpandedZodiacTests.test_runtime_pin) ... ok
+test_subheadings_excluded_from_body_but_never_from_lexical_checks (test_v17e.ExpandedZodiacTests.test_subheadings_excluded_from_body_but_never_from_lexical_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.138s
+
+OK

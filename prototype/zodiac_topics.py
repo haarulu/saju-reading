@@ -7,7 +7,7 @@ from reading import MATERIALS
 from topics import check_topic
 from flow_topics import prose
 
-ZODIAC_HASH='91f04fac63fc7df7eaad40005e3ecddf3989e95bb2ddb8e372ebe986fff58e92'
+ZODIAC_HASH='2c43deb4ddd88f5e21491b13ca3d9c3149278f14e6d9c33a51c2864b3c65f564'
 
 
 def load_zodiac_cards():
@@ -78,7 +78,8 @@ def assemble_zodiac(branch,cards,years):
     return dict(branch=branch,label=label,
                 personality=cards['personality']['layout'].format(label=label,**personal),
                 yearly=annual['layout'].format(year='2027',label=label,headline=source['headline'],
-                                                text=source['text'],practice=source['practice']),
+                                                text=source['text'],love=source['love'],money=source['money'],
+                                                work=source['work'],practice=source['practice']),
                 nominal_birth_years=years[branch])
 
 
@@ -95,7 +96,10 @@ def check_zodiac(item,branch,cards=None,years=None):
     title_ok=title==approved_title and check_topic(title[len('### 2027년 '):],0,10000)['passed']
     headings=[line for line in (item['personality']+'\n'+'\n'.join(rest)).split('\n')
               if line.startswith(('### ','**'))]
-    headings_ok=all(check_topic(line,0,10000)['passed'] for line in headings)
+    # Check visible heading text: trailing Markdown must not hide a question mark.
+    heading_texts=[line[4:] if line.startswith('### ') else
+                   line[2:-2] if line.endswith('**') else line for line in headings]
+    headings_ok=all(check_topic(line,0,10000)['passed'] for line in heading_texts)
     exact=item==expected and all(type(y) is int for y in item['nominal_birth_years'])
     return dict(passed=exact and title_ok and headings_ok and personal['passed'] and annual['passed'],
                 exact_card_passed=exact,title_passed=title_ok,headings_passed=headings_ok,
