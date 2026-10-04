@@ -167,14 +167,15 @@ class ReportTests(unittest.TestCase):
                          'stem_combines_day_master')
 
     def test_year_without_tags_is_retained_without_invented_why(self):
+        from flow_topics import load_flow_cards
         r=self.report()
         years=r['metadata']['timeline']['years']
         self.assertTrue(any(not e['tags'] for e in years))
         for e in years:
             self.assertLessEqual(len(e['tags']),2)
             if not e['tags']:
-                self.assertEqual(e['body'],e['heading']+'\n'+HOLD)
-                self.assertEqual(e['reasons'],['no_tag_prose_card'])
+                self.assertEqual(e['body'],e['heading']+'\n'+load_flow_cards()['year']['summary'][e['summary_key']]['text'])
+                self.assertEqual(e['reasons'],[])
 
     def test_notice_once_disclaimer_and_move_intro(self):
         r=self.report(); body=render_report(r)
@@ -224,13 +225,12 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(len(item(r,'daeun_all')['rows']),8)
         self.assertTrue(all(row['current'] is None and not row['current_mark'] for row in item(r,'daeun_all')['rows']))
 
-    def test_source_card_checker_conflicts_are_held_without_rewriting(self):
+    def test_approved_card_revision_resolves_previous_checker_conflicts(self):
         r=self.report()
-        self.assertEqual(item(r,'chart')['validation']['repeated_endings'],{'봐요':4})
-        self.assertEqual(item(r,'chart')['status'],'abstain')
+        self.assertEqual(item(r,'chart')['status'],'ok')
         self.assertEqual(len(item(r,'chart')['rows']),4)
-        self.assertFalse(item(r,'pattern')['validation']['daman_passed'])
-        self.assertEqual(item(r,'pattern')['status'],'abstain')
+        self.assertTrue(item(r,'pattern')['validation']['daman_passed'])
+        self.assertEqual(item(r,'pattern')['status'],'ok')
 
     def test_published_range_edge_and_successfully_empty_are_distinct(self):
         r=self.report(reference='2050-12-30')
@@ -242,8 +242,7 @@ class ReportTests(unittest.TestCase):
         r=self.report()
         for key,topic in (('work_style','work'),('money_style','money')):
             self.assertEqual(item(r,key)['body'],assemble_life(self.payloads['ordinary'],topic)['body'])
-        fragments=assemble_life(self.payloads['ordinary'],'money')['fragments']
-        self.assertEqual(item(r,'money_way')['body'],' '.join(f['text'] for f in fragments if f['card_id'].startswith('money.pattern.')))
+        self.assertNotIn('money_way',[i['id'] for c in r['chapters'] for i in c['items']])
 
     def test_source_exception_does_not_escape_or_leak(self):
         with patch('report.KasiPeriods',side_effect=RuntimeError('PRIVATE_SENTINEL')):
@@ -303,9 +302,9 @@ class ReportTests(unittest.TestCase):
         rows[0]['families']=dict(zip(('peer','output','wealth','power','resource'),(3,0,1,2,1)))
         rows[1]['families']=dict(zip(('peer','output','wealth','power','resource'),(0,3,1,2,1)))
         with patch('report.count_candidate',side_effect=rows): r=self.report(payload=p)
-        for key in ('environment','caution','clash_person','pattern','strength_years','match','helper'):
+        for key in ('environment','caution','clash_person','strength_years','match','helper'):
             self.assertEqual(item(r,key)['status'],'abstain',key)
-        for key in ('charm','study','money_way'):
+        for key in ('charm','study','pattern'):
             self.assertEqual(item(r,key)['status'],'ok',key)
 
     def test_empty_tag_list_has_card_intro_and_empty_text(self):

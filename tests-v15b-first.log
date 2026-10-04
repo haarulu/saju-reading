@@ -1,0 +1,46 @@
+test_2050_boundary_omits_outside_years (test_v15.ReportTests.test_2050_boundary_omits_outside_years) ... ok
+test_actual_page_script_dom_render_switch_and_clear (test_v15.ReportTests.test_actual_page_script_dom_render_switch_and_clear) ... ok
+test_all_relations_before_flow_priority_cap_and_pressure_exclusion (test_v15.ReportTests.test_all_relations_before_flow_priority_cap_and_pressure_exclusion) ... ok
+test_all_years_held_is_not_a_claim_that_no_year_matches (test_v15.ReportTests.test_all_years_held_is_not_a_claim_that_no_year_matches) ... ok
+test_approved_card_revision_resolves_previous_checker_conflicts (test_v15.ReportTests.test_approved_card_revision_resolves_previous_checker_conflicts) ... ok
+test_card_hash_and_chapter_order (test_v15.ReportTests.test_card_hash_and_chapter_order) ... ok
+test_checker_covers_table_labels_and_exact_disclaimer (test_v15.ReportTests.test_checker_covers_table_labels_and_exact_disclaimer) ... ok
+test_checker_forbidden_terms_questions_endings_and_excluded (test_v15.ReportTests.test_checker_forbidden_terms_questions_endings_and_excluded) ... ok
+test_current_daeun_ambiguity_does_not_pick_first_choice (test_v15.ReportTests.test_current_daeun_ambiguity_does_not_pick_first_choice) ... ok
+test_daeun_whole_list_current_and_strength_method (test_v15.ReportTests.test_daeun_whole_list_current_and_strength_method) ... ok
+test_dominant_and_least_disagreement_hold_only_dependent_sections (test_v15.ReportTests.test_dominant_and_least_disagreement_hold_only_dependent_sections) ... ok
+test_dominant_and_least_ties_reuse_existing_order (test_v15.ReportTests.test_dominant_and_least_ties_reuse_existing_order) ... ok
+test_empty_tag_list_has_card_intro_and_empty_text (test_v15.ReportTests.test_empty_tag_list_has_card_intro_and_empty_text) ... ok
+test_full_engine_relation_observations_are_reused_before_priority_limit (test_v15.ReportTests.test_full_engine_relation_observations_are_reused_before_priority_limit) ... ok
+test_ipchun_boundary_is_not_shifted_to_next_day (test_v15.ReportTests.test_ipchun_boundary_is_not_shifted_to_next_day) ... ok
+test_january_year_and_ten_year_kasi_only (test_v15.ReportTests.test_january_year_and_ten_year_kasi_only) ... ok
+test_known_synthetic_cases_and_payload_unchanged (test_v15.ReportTests.test_known_synthetic_cases_and_payload_unchanged) ... ok
+test_life_reuse_without_new_prose (test_v15.ReportTests.test_life_reuse_without_new_prose) ... ok
+test_natal_and_different_day_master_abstain_whole_report (test_v15.ReportTests.test_natal_and_different_day_master_abstain_whole_report) ... ok
+test_notice_once_disclaimer_and_move_intro (test_v15.ReportTests.test_notice_once_disclaimer_and_move_intro) ... ok
+test_only_exact_year_title_and_pinned_duration_are_numeric_exceptions (test_v15.ReportTests.test_only_exact_year_title_and_pinned_duration_are_numeric_exceptions) ... ok
+test_published_range_edge_and_successfully_empty_are_distinct (test_v15.ReportTests.test_published_range_edge_and_successfully_empty_are_distinct) ... ok
+test_report_checker_rejects_forged_timeline_title (test_v15.ReportTests.test_report_checker_rejects_forged_timeline_title) ... ok
+test_report_http_no_logs_and_no_raw_metadata (test_v15.ReportTests.test_report_http_no_logs_and_no_raw_metadata) ... ok
+test_report_tab_gothic_and_safe_dom (test_v15.ReportTests.test_report_tab_gothic_and_safe_dom) ... ok
+test_resource_raw_count_difference_with_same_bucket_abstains (test_v15.ReportTests.test_resource_raw_count_difference_with_same_bucket_abstains) ... ok
+test_same_master_relation_disagreement_omits_year_not_intersection (test_v15.ReportTests.test_same_master_relation_disagreement_omits_year_not_intersection) ... ok
+test_same_master_unknown_counts_are_not_retried_without_hour (test_v15.ReportTests.test_same_master_unknown_counts_are_not_retried_without_hour) ... ok
+test_source_exception_does_not_escape_or_leak (test_v15.ReportTests.test_source_exception_does_not_escape_or_leak) ... ok
+test_unapproved_main_ten_god_omits_year (test_v15.ReportTests.test_unapproved_main_ten_god_omits_year) ... ok
+test_why_first_true_key_and_money_branch_main (test_v15.ReportTests.test_why_first_true_key_and_money_branch_main) ... ok
+test_year_without_tags_is_retained_without_invented_why (test_v15.ReportTests.test_year_without_tags_is_retained_without_invented_why) ... ok
+test_approved_pin (test_v15b.ReportV15bTests.test_approved_pin) ... ok
+test_checker_rejects_duplicate_year_and_noncard_summary_or_tag (test_v15b.ReportV15bTests.test_checker_rejects_duplicate_year_and_noncard_summary_or_tag) ... ok
+test_daeun_display_five_columns_only_metadata_keeps_ranges (test_v15b.ReportV15bTests.test_daeun_display_five_columns_only_metadata_keeps_ranges) ... ok
+test_four_pillars_prose_and_family_cells (test_v15b.ReportV15bTests.test_four_pillars_prose_and_family_cells) ... ok
+test_general_years_exact_summary_labels_and_unique_years (test_v15b.ReportV15bTests.test_general_years_exact_summary_labels_and_unique_years) ... ok
+test_helper_new_text_and_special_six (test_v15b.ReportV15bTests.test_helper_new_text_and_special_six) ... ok
+test_pattern_different_candidate_shadow_not_common_fallback (test_v15b.ReportV15bTests.test_pattern_different_candidate_shadow_not_common_fallback) ... ok
+test_pattern_only_first_actual_shadow (test_v15b.ReportV15bTests.test_pattern_only_first_actual_shadow) ... ok
+test_year_unavailable_and_partial_supported_range (test_v15b.ReportV15bTests.test_year_unavailable_and_partial_supported_range) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 4.761s
+
+OK

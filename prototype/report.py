@@ -14,7 +14,7 @@ from life_topics import assemble_life, load_life_cards
 from flow_topics import assemble_flow, load_flow_cards
 from kasi_flow import KasiPeriods, FlowUnavailable
 
-REPORT_HASH='ace04cb05b4669da589cd9a7890005ccc2080f23eda1749b9801a17c91d29855'
+REPORT_HASH='3e762c4de6686387b100c930839e000fe92155be5065d152637803499716a46f'
 HOLD='이 부분은 지금 정보로는 판단하지 않아요.'
 HOLDS={
     'candidate':'가능한 사주 후보의 근거가 달라 이 부분은 판단하지 않아요.',
@@ -24,7 +24,7 @@ HOLDS={
 }
 TIMELINE_ITEMS={'years':None,'strength_years':'strength_use','pressure_years':'pressure',
                 'love_years':'love_focus','serious_years':'serious_relationship',
-                'money_years':'money_focus','change_years':'change_focus','move_years':'change_focus'}
+                'money_years':'money_focus','move_years':'change_focus'}
 FLOW_FORBIDDEN=('좋은 해','나쁜 해','대박','조심해야','위험','화두','점수',
                 '건강','질병','만나는 장소','만날 장소','자녀')
 
@@ -100,6 +100,25 @@ def choose_tags(triggers,cards):
     return selected
 
 
+def annual_body(year,summary,tags,cards):
+    layout=cards['timeline']['years']
+    text=layout['item_layout'].replace('{flow 연간 요약 제목}',summary['headline']).replace(
+        '{flow 연간 요약 text}',summary['text']).format(year=year)
+    if tags:
+        labels=' · '.join(cards['timeline']['tags'][t['id']]['label'] for t in tags)
+        text+='\n'+layout['tag_line'].format(labels=labels)
+    return text
+
+
+def first_shadow(base):
+    for section in base['sections']:
+        for fragment in section['fragments']:
+            if fragment['template_id']=='ten_first_v04':
+                return next((p.removeprefix('ten_god.') for p in fragment['card_ids']
+                             if p.startswith('ten_god.')),None)
+    return None
+
+
 def timeline(payload,reference,dominant,cards,periods):
     result=dict(years=[],omitted=[],start_year=None,reasons=[],time_basis='kasi_published_term')
     try: first=periods.period(reference,'year')
@@ -124,7 +143,8 @@ def timeline(payload,reference,dominant,cards,periods):
                 result['omitted'].append(dict(year=year,reasons=flow['reasons'])); continue
             triggers=tag_triggers(flow['stem_family'],flow['branch_main_family'],flow['all_relations'],dominant)
             tags=choose_tags(triggers,cards)
-            headline=flow_cards['year']['summary'][flow['summary_key']]['headline']
+            summary=flow_cards['year']['summary'][flow['summary_key']]
+            headline=summary['headline']
             heading=f'**{year}년 · {headline}**'
             for tag in tags:
                 card=cards['timeline']['tags'][tag['id']]
@@ -132,14 +152,15 @@ def timeline(payload,reference,dominant,cards,periods):
                 tag.update(label=card['label'],why=why,shows=card['shows'],check=card['check'])
                 tag['body']=cards['timeline']['item_layout'].replace('{flow 연간 요약 제목}',headline).format(
                     year=year,why=why,shows=card['shows'],check=card['check'])
-            if any(not check_section(t['body'],headings=[heading])['passed'] for t in tags):
+            body=annual_body(year,summary,tags,cards)
+            if (not check_section(body,headings=[heading])['passed'] or
+                    any(not check_section(t['body'],headings=[heading])['passed'] for t in tags)):
                 result['omitted'].append(dict(year=year,reasons=['report_checker_failed'])); continue
             result['years'].append(dict(year=year,headline=headline,heading=heading,summary_key=flow['summary_key'],
                 period=period,tags=tags,triggers=triggers,relations=flow['all_relations'],
                 stem_family=flow['stem_family'],branch_main_family=flow['branch_main_family'],
                 evidence_refs=flow['evidence_refs'],
-                body='\n\n'.join(t['body'] for t in tags) if tags else heading+'\n'+HOLD,
-                reasons=[] if tags else ['no_tag_prose_card']))
+                body=body,reasons=[]))
         except FlowUnavailable as exc:
             result['omitted'].append(dict(year=year,reasons=[
                 'reference_outside_supported_range' if str(exc)=='reference_outside_supported_range'
@@ -229,7 +250,8 @@ def build_report(request,payload,*,periods=None):
     sections={}
 
     def hold(key,reason,kind='candidate'):
-        sections[key]=dict(id=key,status='abstain',body=HOLDS[kind],reasons=[reason],rows=[],entries=[])
+        body=cards['timeline']['years']['year_unavailable'] if key=='years' else HOLDS[kind]
+        sections[key]=dict(id=key,status='abstain',body=body,reasons=[reason],rows=[],entries=[])
 
     def add(key,text,fragments=(),durations=(),rows=()):
         checks=check_section(text,durations=durations)
@@ -253,33 +275,41 @@ def build_report(request,payload,*,periods=None):
                               and ten.get('target_stem_id')==STEMS[c['pillars'][pos]['stem_index0']] else None)
             family=common(values)
         text=cards['four_pillars'][pos]
-        if family: text+=' '+cards['four_pillars']['family_line'].format(family_short=cards['family_short'][family])
-        else: text+=' '+HOLDS['candidate']
-        chart.append(dict(position=pos,pillar=pillar,body=text))
+        chart.append(dict(position=pos,pillar=pillar,family_short=cards['family_short'].get(family,'판단 보류')))
         chart_parts.append(text)
     add('chart','\n\n'.join(chart_parts),rows=chart)
     # A prose rejection does not invalidate the independently sourced chart cells.
     sections['chart']['rows']=chart
+    sections['chart']['table_columns']=list(cards['four_pillars']['table_columns'])
 
     # Reuse only cards actually selected by the base renderer, preserving variants.
-    lights=[]; shadows=[]; ids=set()
+    lights=[]; ids=set()
     for section in base['sections']:
         for fragment in section['fragments']:
             if fragment['template_id'] in ('ten_first_v04','ten_second_v04'):
                 path=next((v for v in fragment['card_ids'] if v.startswith('ten_god.') and v not in ids),None)
                 if path:
                     card=pointer(reading_cards,'/'+path.replace('.','/')); ids.add(path)
-                    lights.append(card['light']); shadows.append(card['shadow'])
+                    lights.append(card['light'])
             elif fragment['template_id']=='element_balance_light_v04':
                 path=fragment['card_ids'][0]
                 lights.append(pointer(reading_cards,'/'+path.replace('.','/'))['light'])
-            elif fragment['template_id']=='element_balance_shadow_v04': shadows.append(fragment['text'])
-            elif section['id']=='tension': shadows.append(fragment['text'])
     if lights: add('strength',' '.join(lights))
     else: hold('strength','base_light_unavailable')
+    # Reuse the base selector independently for every candidate; do not let a
+    # noncommon year disappear and silently select the common month instead.
+    shadow_keys=[]
+    for candidate in candidates:
+        single=dict(payload,calculation=dict(calc,data=dict(calc['data'],candidates=[candidate])))
+        shadow_keys.append(first_shadow(assemble(single,_split_days=False)))
+    shadow=common(shadow_keys)
+    if shadow!=first_shadow(base): shadow=None
+    result['metadata']['pattern_ten_god']=shadow
+    if shadow in cards['pattern']['cards']:
+        add('pattern',cards['pattern']['layout'].format(**cards['pattern']['cards'][shadow]))
+    else: hold('pattern','first_shadow_candidates_differ_or_missing')
     if dominant:
         caution=cards['lifelong_caution'][dominant]
-        add('pattern',' '.join(shadows+[caution]))
         add('caution',caution)
         add('clash_person',cards['clash_person']['text'][dominant])
         text=cards['environment']['good'][dominant]+' '+cards['environment']['hard'][dominant]
@@ -291,20 +321,20 @@ def build_report(request,payload,*,periods=None):
             if side: text+=' '+cards['environment']['strength_note'][side]
         add('environment',text)
     else:
-        for key in ('pattern','caution','clash_person','environment'): hold(key,'dominant_candidates_differ_or_missing')
-    for key,lead in (('match','love_lead'),('helper','helper_lead')):
+        for key in ('caution','clash_person','environment'): hold(key,'dominant_candidates_differ_or_missing')
+    for key in ('match','helper'):
         if least:
             c=cards['match_person']
-            add(key,c[lead]+' '+c['text'][least]+' '+c['why'].format(family_short=cards['family_short'][least]))
+            text=(c['love_lead']+' '+c['text'][least] if key=='match' else cards['helper']['text'][least])
+            add(key,text+' '+c['why'].format(family_short=cards['family_short'][least]))
         else: hold(key,'least_candidates_differ_or_missing')
     add('charm',cards['charm'][STEMS[candidates[0]['pillars']['day']['stem_index0']]])
     if resource is not None: add('study',cards['study']['two_plus' if resource>=2 else 'one' if resource else 'zero'])
     else: hold('study','resource_counts_differ_or_missing')
-    for key,topic in (('work_style','work'),('money_style','money'),('money_way','money')):
+    for key,topic in (('work_style','work'),('money_style','money')):
         source=life[topic]
         if source['status']!='ok': hold(key,'life_topic_abstained','source'); continue
         fragments=source['fragments']
-        if key=='money_way': fragments=[f for f in fragments if f['card_id'].startswith('money.pattern.')]
         if not fragments: hold(key,'life_pattern_unavailable'); continue
         add(key,' '.join(f['text'] for f in fragments),fragments=fragments,
             durations=[f['text'] for f in fragments if f['card_id'].startswith('work.flow.')])
@@ -321,6 +351,7 @@ def build_report(request,payload,*,periods=None):
             add('daeun_all','',rows=luck_rows); sections['daeun_all']['reasons']=why
         else: hold('daeun_all','report_checker_failed','checker')
     else: hold('daeun_all',why[0],'source')
+    sections['daeun_all']['table_columns']=list(cards['daeun_list']['table_columns'])
     for key,tag in TIMELINE_ITEMS.items():
         if track['reasons']:
             hold(key,track['reasons'][0],'source'); continue
@@ -335,10 +366,11 @@ def build_report(request,payload,*,periods=None):
                 for match in year['tags']:
                     if match['id']==tag: entries.append(dict(year=year['year'],heading=year['heading'],body=match['body']))
         intro=(cards['timeline']['tags'][tag]['intro_move' if key=='move_years' else 'intro']
-               if tag else HOLDS['card'])
+               if tag else cards['timeline']['years']['intro'])
         text=intro+'\n\n'+('\n\n'.join(e['body'] for e in entries) if entries else cards['timeline']['list_empty'])
+        if tag is None and track['omitted']: text+='\n\n'+cards['timeline']['years']['year_unavailable']
         sections[key]=dict(id=key,status='ok',body=text,entries=entries,rows=[],intro=intro,
-                            reasons=[] if tag else ['general_timeline_intro_missing'])
+                            reasons=[])
     notice_used=False
     for chapter in cards['chapters']:
         items=[]
@@ -367,23 +399,34 @@ def check_report(report):
     for section in flat:
         if section['id'] in TIMELINE_ITEMS and section['status']=='ok':
             checks.append(check_section(section['intro'])['passed'])
-            # Split a two-tag annual entry at its exact title: each is a card item.
+            checks.append(len({e['year'] for e in section['entries']})==len(section['entries']))
             for entry in section['entries']:
                 source=years.get(entry['year'])
                 expected_heading=(f"**{entry['year']}년 · {flow_cards['year']['summary'][source['summary_key']]['headline']}**"
                                   if source else None)
                 checks.append(entry['heading']==expected_heading)
-                for part in entry['body'].split('\n\n'):
-                    checks.append(check_section(part,headings=[entry['heading']])['passed'])
+                checks.append(check_section(entry['body'],headings=[entry['heading']])['passed'])
+                if section['id']=='years' and source:
+                    summary=flow_cards['year']['summary'][source['summary_key']]
+                    checks.append(entry['body']==annual_body(entry['year'],summary,source['tags'],cards))
             rebuilt=section['intro']+'\n\n'+('\n\n'.join(e['body'] for e in section['entries'])
                                             if section['entries'] else cards['timeline']['list_empty'])
+            if section['id']=='years':
+                checks.append([e['year'] for e in section['entries']]==list(years))
+                if report['metadata']['timeline']['omitted']:
+                    rebuilt+='\n\n'+cards['timeline']['years']['year_unavailable']
             checks.append(section['body']==rebuilt)
         elif section['id']=='daeun_all' and section['status']=='ok':
             for row in section['rows']:
                 checks.append(check_section(row['theme'],durations=[row['theme']])['passed'])
                 checks.append(check_section(row['current_mark'],durations=[row['current_mark']])['passed'])
         else: checks.append(check_section(section['body'],durations=section.get('durations',()))['passed'])
+        if section['id'] in ('chart','daeun_all'):
+            key='four_pillars' if section['id']=='chart' else 'daeun_list'
+            checks.append(section.get('table_columns')==cards[key]['table_columns'])
         for row in section.get('rows',[]):
+            if section['id']=='chart':
+                checks.append(row.get('family_short') in [*cards['family_short'].values(),'판단 보류'])
             pillar=row.get('pillar')
             if pillar:
                 checks.append(bool(re.fullmatch('[가-힣]{2}',pillar.get('ko',''))) and
@@ -414,15 +457,13 @@ def render_report(report):
             if section['body']: parts.append(section['body'])
             if section['id']=='chart' and section['rows']:
                 names={'year':'년','month':'월','day':'일','hour':'시'}
-                parts.append('| 기둥 | 간지 |\n|---|---|\n'+'\n'.join(
-                    '| '+names[r['position']]+' | '+(r['pillar']['ko'] if r['pillar'] else '판단 보류')+' |'
+                parts.append('| '+' | '.join(section['table_columns'])+' |\n|---|---|---|\n'+'\n'.join(
+                    '| '+names[r['position']]+' | '+(r['pillar']['ko'] if r['pillar'] else '판단 보류')+' | '+r['family_short']+' |'
                     for r in section['rows']))
             if section['id']=='daeun_all' and section['rows']:
-                lines=['| 순서 | 간지 | 시작 나이 범위 | 종료 나이 범위 | 시작 연도 | 종료 경계 연도 | 테마 | 현재 |',
-                       '|---|---|---|---|---|---|---|---|']
+                lines=['| '+' | '.join(section['table_columns'])+' |','|---|---|---|---|---|']
                 for r in section['rows']:
-                    lines.append('| '+' | '.join((str(r['ordinal']),r['pillar']['ko'],r['start_age_label'],r['end_age_label'],
-                        year_label(r['start_years']),year_label(r['end_years']),r['theme'],
+                    lines.append('| '+' | '.join((str(r['ordinal']),r['pillar']['ko'],year_label(r['start_years']),r['theme'],
                         r['current_mark'] if r['current'] is not None else '판단 보류'))+' |')
                 parts.append('\n'.join(lines))
     return '\n\n'.join(parts+[report['disclaimer']])
@@ -437,14 +478,15 @@ def project_report(report):
         for section in chapter['items']:
             s={key:section[key] for key in ('id','label','status','body')}
             s['notice']=section.get('notice',''); s['rows']=[]
+            if 'table_columns' in section: s['table_columns']=list(section['table_columns'])
             if section['id']=='daeun_all':
                 for row in section['rows']:
                     s['rows'].append(dict(ordinal=row['ordinal'],pillar=row['pillar']['ko'],
-                        start_age=row['start_age_label'],end_age=row['end_age_label'],
-                        start_year=year_label(row['start_years']),end_year=year_label(row['end_years']),
+                        start_year=year_label(row['start_years']),
                         theme=row['theme'],current_mark=row['current_mark'] if row['current'] is not None else '판단 보류'))
             elif section['id']=='chart':
-                s['rows']=[dict(position=r['position'],pillar=r['pillar']['ko'] if r['pillar'] else '판단 보류')
+                s['rows']=[dict(position=r['position'],pillar=r['pillar']['ko'] if r['pillar'] else '판단 보류',
+                                family_short=r['family_short'])
                            for r in section['rows']]
             c['items'].append(s)
         result['chapters'].append(c)

@@ -1,0 +1,170 @@
+test_approved_pin (test_v15b.ReportV15bTests.test_approved_pin) ... ERROR
+test_checker_rejects_duplicate_year_and_noncard_summary_or_tag (test_v15b.ReportV15bTests.test_checker_rejects_duplicate_year_and_noncard_summary_or_tag) ... ERROR
+test_daeun_display_five_columns_only_metadata_keeps_ranges (test_v15b.ReportV15bTests.test_daeun_display_five_columns_only_metadata_keeps_ranges) ... ERROR
+test_four_pillars_prose_and_family_cells (test_v15b.ReportV15bTests.test_four_pillars_prose_and_family_cells) ... ERROR
+test_general_years_exact_summary_labels_and_unique_years (test_v15b.ReportV15bTests.test_general_years_exact_summary_labels_and_unique_years) ... ERROR
+test_helper_new_text_and_special_six (test_v15b.ReportV15bTests.test_helper_new_text_and_special_six) ... ERROR
+test_pattern_different_candidate_shadow_not_common_fallback (test_v15b.ReportV15bTests.test_pattern_different_candidate_shadow_not_common_fallback) ... ERROR
+test_pattern_only_first_actual_shadow (test_v15b.ReportV15bTests.test_pattern_only_first_actual_shadow) ... ERROR
+test_year_unavailable_and_partial_supported_range (test_v15b.ReportV15bTests.test_year_unavailable_and_partial_supported_range) ... ERROR
+
+======================================================================
+ERROR: test_approved_pin (test_v15b.ReportV15bTests.test_approved_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 33, in test_approved_pin
+    self.assertEqual(load_report_cards()['version'],'0.3.0')
+                     ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_checker_rejects_duplicate_year_and_noncard_summary_or_tag (test_v15b.ReportV15bTests.test_checker_rejects_duplicate_year_and_noncard_summary_or_tag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 112, in test_checker_rejects_duplicate_year_and_noncard_summary_or_tag
+    r=self.report()
+      ^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 27, in report
+    return build_report(dict(reference_date=reference,birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 202, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_daeun_display_five_columns_only_metadata_keeps_ranges (test_v15b.ReportV15bTests.test_daeun_display_five_columns_only_metadata_keeps_ranges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 101, in test_daeun_display_five_columns_only_metadata_keeps_ranges
+    r=self.report(); table=item(r,'daeun_all'); public=item(project_report(r),'daeun_all')
+      ^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 27, in report
+    return build_report(dict(reference_date=reference,birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 202, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_four_pillars_prose_and_family_cells (test_v15b.ReportV15bTests.test_four_pillars_prose_and_family_cells)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 36, in test_four_pillars_prose_and_family_cells
+    r=self.report(); chart=item(r,'chart')
+      ^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 27, in report
+    return build_report(dict(reference_date=reference,birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 202, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_general_years_exact_summary_labels_and_unique_years (test_v15b.ReportV15bTests.test_general_years_exact_summary_labels_and_unique_years)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 66, in test_general_years_exact_summary_labels_and_unique_years
+    r=self.report(); section=item(r,'years'); flow=load_flow_cards()
+      ^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 27, in report
+    return build_report(dict(reference_date=reference,birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 202, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_helper_new_text_and_special_six (test_v15b.ReportV15bTests.test_helper_new_text_and_special_six)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 93, in test_helper_new_text_and_special_six
+    r=self.report(); least=r['metadata']['least']; c=self.cards
+      ^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 27, in report
+    return build_report(dict(reference_date=reference,birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 202, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_pattern_different_candidate_shadow_not_common_fallback (test_v15b.ReportV15bTests.test_pattern_different_candidate_shadow_not_common_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 61, in test_pattern_different_candidate_shadow_not_common_fallback
+    r=self.report(payload=p)
+      ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 27, in report
+    return build_report(dict(reference_date=reference,birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 202, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_pattern_only_first_actual_shadow (test_v15b.ReportV15bTests.test_pattern_only_first_actual_shadow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 48, in test_pattern_only_first_actual_shadow
+    r=self.report(); target=item(r,'pattern')
+      ^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 27, in report
+    return build_report(dict(reference_date=reference,birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 202, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_year_unavailable_and_partial_supported_range (test_v15b.ReportV15bTests.test_year_unavailable_and_partial_supported_range)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 84, in test_year_unavailable_and_partial_supported_range
+    r=self.report(reference='2048-10-03')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15b.py", line 27, in report
+    return build_report(dict(reference_date=reference,birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 202, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.311s
+
+FAILED (errors=9)
