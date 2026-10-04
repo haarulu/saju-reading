@@ -7,7 +7,7 @@ from reading import MATERIALS, STEMS, active_ten
 from main_qi import MAIN_STEMS
 from topics import check_topic, load_topic_cards
 
-FLOW_HASH='34c35cf71d331608a9eb90026a891d626253484b0897711251d834234ae07e4e'
+FLOW_HASH='9d9e1f9d4e6351bb6e6e1dcb10011c6cad97aab84808a99919cc44108f92eba5'
 LABELS={'year':'올해','next_year':'내년','month':'이번 달'}
 TOPICS={'love':'연애','money':'돈','work':'일'}
 # Reading-only topology, not transformation: 통용 표, 원문 출처 확인 필요.
@@ -44,7 +44,18 @@ def check_flow(body, mode, with_topics):
     return checks
 
 
-def assemble_flow(payload, mode, period=None, topics=(), *, annual_monthly=None, include_all_relations=False):
+def summary_choice(cards,key,year,previous=None):
+    """Only the adjacent displayed year in this list can select an alternate."""
+    previous=previous or {}
+    prior_year=previous.get('year',(previous.get('period') or {}).get('solar_year'))
+    alt=bool(type(year) is int and prior_year==year-1 and previous.get('status')=='ok'
+             and previous.get('summary_key')==key and not previous.get('summary_alt',False))
+    card=cards['year']['summary'][key]; suffix='_alt' if alt else ''
+    return dict(headline=card['headline'+suffix],text=card['text'+suffix],summary_alt=alt)
+
+
+def assemble_flow(payload, mode, period=None, topics=(), *, annual_monthly=None, include_all_relations=False,
+                  previous_year=None):
     cards=load_flow_cards()
     if mode not in LABELS: raise ValueError('Unsupported flow mode')
     topics=list(dict.fromkeys(topics))
@@ -172,8 +183,11 @@ def assemble_flow(payload, mode, period=None, topics=(), *, annual_monthly=None,
         body=f'### {LABELS[mode]} · {headline}\n\n'+ ' '.join(parts)+'\n\n**이렇게 해 보세요**\n'+fragment('year.practice.'+stem)
     else:
         root='year.summary.'+stem+'|'+branch
-        headline=fragment(root+'.headline')
-        parts=[f'### {LABELS[mode]} · {headline}',fragment(root+'.text')]
+        summary=summary_choice(cards,r['summary_key'],(period or {}).get('solar_year'),previous_year)
+        r['summary_alt']=summary['summary_alt']
+        suffix='_alt' if summary['summary_alt'] else ''
+        headline=fragment(root+'.headline'+suffix)
+        parts=[f'### {LABELS[mode]} · {headline}',fragment(root+'.text'+suffix)]
         if relation_names:
             parts.append('**눈여겨볼 점**\n'+'\n'.join('- '+fragment('year.relations.'+n) for n in relation_names))
         general='\n\n'.join(parts+['**이렇게 해 보세요**\n'+practice])

@@ -174,7 +174,8 @@ class ReportTests(unittest.TestCase):
         for e in years:
             self.assertLessEqual(len(e['tags']),2)
             if not e['tags']:
-                self.assertEqual(e['body'],e['heading']+'\n'+load_flow_cards()['year']['summary'][e['summary_key']]['text'])
+                field='text_alt' if e['summary_alt'] else 'text'
+                self.assertEqual(e['body'],e['heading']+'\n'+load_flow_cards()['year']['summary'][e['summary_key']][field])
                 self.assertEqual(e['reasons'],[])
 
     def test_notice_once_disclaimer_and_move_intro(self):

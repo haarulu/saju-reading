@@ -1,0 +1,160 @@
+test_checker_rejects_wrong_alt_and_topic_parity (test_v15c.V15cTests.test_checker_rejects_wrong_alt_and_topic_parity) ... ERROR
+test_daeun_projection_and_checker_use_actual_bound (test_v15c.V15cTests.test_daeun_projection_and_checker_use_actual_bound) ... ERROR
+test_flow_pair_alt_only_when_current_year_is_shown (test_v15c.V15cTests.test_flow_pair_alt_only_when_current_year_is_shown) ... FAIL
+test_held_current_year_does_not_trigger_next_alt (test_v15c.V15cTests.test_held_current_year_does_not_trigger_next_alt) ... ERROR
+test_held_missing_nonadjacent_or_different_key_resets (test_v15c.V15cTests.test_held_missing_nonadjacent_or_different_key_resets) ... ERROR
+test_pins_and_versions (test_v15c.V15cTests.test_pins_and_versions) ... ERROR
+test_report_general_and_subject_headlines_follow_adjacent_display (test_v15c.V15cTests.test_report_general_and_subject_headlines_follow_adjacent_display) ... ERROR
+test_report_omitted_year_resets_alt (test_v15c.V15cTests.test_report_omitted_year_resets_alt) ... ERROR
+test_start_month_local_bounds_not_utc (test_v15c.V15cTests.test_start_month_local_bounds_not_utc) ... ERROR
+test_subject_ordinal_and_calendar_gap_are_independent (test_v15c.V15cTests.test_subject_ordinal_and_calendar_gap_are_independent) ... ERROR
+test_two_three_four_consecutive_years_alternate (test_v15c.V15cTests.test_two_three_four_consecutive_years_alternate) ... ERROR
+
+======================================================================
+ERROR: test_checker_rejects_wrong_alt_and_topic_parity (test_v15c.V15cTests.test_checker_rejects_wrong_alt_and_topic_parity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 132, in test_checker_rejects_wrong_alt_and_topic_parity
+    r=self.build()
+      ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 26, in build
+    return report.build_report(dict(reference_date='2026-10-03',birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 223, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_daeun_projection_and_checker_use_actual_bound (test_v15c.V15cTests.test_daeun_projection_and_checker_use_actual_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 123, in test_daeun_projection_and_checker_use_actual_bound
+    r=self.build(); table=item(r,'daeun_all'); public=item(report.project_report(r),'daeun_all')
+      ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 26, in build
+    return report.build_report(dict(reference_date='2026-10-03',birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 223, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_held_current_year_does_not_trigger_next_alt (test_v15c.V15cTests.test_held_current_year_does_not_trigger_next_alt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 69, in test_held_current_year_does_not_trigger_next_alt
+    self.assertFalse(rows[1]['summary_alt'])
+                     ~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'summary_alt'
+
+======================================================================
+ERROR: test_held_missing_nonadjacent_or_different_key_resets (test_v15c.V15cTests.test_held_missing_nonadjacent_or_different_key_resets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 45, in test_held_missing_nonadjacent_or_different_key_resets
+    self.assertFalse(flow_topics.summary_choice(self.flow,'peer|peer',2026,previous)['summary_alt'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'flow_topics' has no attribute 'summary_choice'
+
+======================================================================
+ERROR: test_pins_and_versions (test_v15c.V15cTests.test_pins_and_versions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 30, in test_pins_and_versions
+    self.assertEqual(flow_topics.load_flow_cards()['version'],'0.4.3')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\flow_topics.py", line 21, in load_flow_cards
+    if hashlib.sha256(raw).hexdigest()!=FLOW_HASH: raise ValueError('Flow card hash mismatch')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Flow card hash mismatch
+
+======================================================================
+ERROR: test_report_general_and_subject_headlines_follow_adjacent_display (test_v15c.V15cTests.test_report_general_and_subject_headlines_follow_adjacent_display)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 72, in test_report_general_and_subject_headlines_follow_adjacent_display
+    r=self.build(); years=item(r,'years')['entries']; selected={e['year']:e for e in years}
+      ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 26, in build
+    return report.build_report(dict(reference_date='2026-10-03',birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 223, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_report_omitted_year_resets_alt (test_v15c.V15cTests.test_report_omitted_year_resets_alt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 95, in test_report_omitted_year_resets_alt
+    with patch.object(self.periods,'inputs',side_effect=inputs): r=self.build()
+                                                                   ^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 26, in build
+    return report.build_report(dict(reference_date='2026-10-03',birth_time='12:00'),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 223, in build_report
+    cards=load_report_cards()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\report.py", line 34, in load_report_cards
+    if hashlib.sha256(raw).hexdigest()!=REPORT_HASH: raise ValueError('Report card hash mismatch')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Report card hash mismatch
+
+======================================================================
+ERROR: test_start_month_local_bounds_not_utc (test_v15c.V15cTests.test_start_month_local_bounds_not_utc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 117, in test_start_month_local_bounds_not_utc
+    self.assertEqual(report.start_label(bounds,self.cards),expected)
+                     ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'report' has no attribute 'start_label'. Did you mean: 'year_label'?
+
+======================================================================
+ERROR: test_subject_ordinal_and_calendar_gap_are_independent (test_v15c.V15cTests.test_subject_ordinal_and_calendar_gap_are_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 102, in test_subject_ordinal_and_calendar_gap_are_independent
+    summary=flow_topics.summary_choice(self.flow,'power|resource',2030,previous)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'flow_topics' has no attribute 'summary_choice'
+
+======================================================================
+ERROR: test_two_three_four_consecutive_years_alternate (test_v15c.V15cTests.test_two_three_four_consecutive_years_alternate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 36, in test_two_three_four_consecutive_years_alternate
+    selected=flow_topics.summary_choice(self.flow,'peer|peer',year,previous)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'flow_topics' has no attribute 'summary_choice'
+
+======================================================================
+FAIL: test_flow_pair_alt_only_when_current_year_is_shown (test_v15c.V15cTests.test_flow_pair_alt_only_when_current_year_is_shown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15c.py", line 51, in test_flow_pair_alt_only_when_current_year_is_shown
+    self.assertEqual([r['status'] for r in pair],['ok','ok'])
+AssertionError: Lists differ: ['abstain', 'abstain'] != ['ok', 'ok']
+
+First differing element 0:
+'abstain'
+'ok'
+
+- ['abstain', 'abstain']
++ ['ok', 'ok']
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.305s
+
+FAILED (failures=1, errors=10)

@@ -29,8 +29,8 @@ class ReportV15bTests(unittest.TestCase):
 
     def test_approved_pin(self):
         raw=(Path(__file__).parents[1]/'cards/report-cards-draft-v0.1.json').read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(),'3e762c4de6686387b100c930839e000fe92155be5065d152637803499716a46f')
-        self.assertEqual(load_report_cards()['version'],'0.3.0')
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),'dcf0fb96b99d6274efcdf5f274c179a9e6c855b84e382f7f10bfaa62d5e9793d')
+        self.assertEqual(load_report_cards()['version'],'0.3.1')
 
     def test_four_pillars_prose_and_family_cells(self):
         r=self.report(); chart=item(r,'chart')
@@ -70,7 +70,7 @@ class ReportV15bTests(unittest.TestCase):
         self.assertTrue(any(not e['tags'] for e in r['metadata']['timeline']['years']))
         for source,entry in zip(r['metadata']['timeline']['years'],section['entries']):
             summary=flow['year']['summary'][source['summary_key']]
-            expected=source['heading']+'\n'+summary['text']
+            expected=source['heading']+'\n'+summary['text_alt' if source['summary_alt'] else 'text']
             if source['tags']:
                 expected+='\n'+self.cards['timeline']['years']['tag_line'].format(labels=' · '.join(t['label'] for t in source['tags']))
             self.assertEqual(entry['body'],expected)
@@ -103,9 +103,9 @@ class ReportV15bTests(unittest.TestCase):
         self.assertEqual(public['table_columns'],table['table_columns'])
         self.assertIn('end_years',table['rows'][0]); self.assertIn('end_age',table['rows'][0])
         for row in public['rows']:
-            self.assertEqual(set(row),{'ordinal','pillar','start_year','theme','current_mark'})
+            self.assertEqual(set(row),{'ordinal','pillar','start_time','theme','current_mark'})
         text=render_report(r)
-        self.assertIn('| 순서 | 간지 | 시작하는 해 | 테마 | 현재 |',text)
+        self.assertIn('| 순서 | 간지 | 시작하는 때 | 테마 | 현재 |',text)
         self.assertNotIn('종료',text); self.assertNotIn('나이 범위',text)
 
     def test_checker_rejects_duplicate_year_and_noncard_summary_or_tag(self):

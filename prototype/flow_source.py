@@ -81,15 +81,18 @@ def build_flows(request,payload,modes,topics,calculate,periods=None):
         return [unavailable(m,topics,str(exc)) for m in modes]
     except Exception:
         return [unavailable(m,topics,'period_source_unavailable') for m in modes]
-    results=[]
-    for mode in modes:
+    results={}
+    # Compute requested calendar years chronologically, then retain the requested
+    # tab order. An unrequested or held current year never activates next's alt.
+    for mode in sorted(modes,key=lambda m:('year','next_year','month').index(m)):
         try:
             period=periods.period(reference,mode)
             source=periods.inputs(payload,mode,period)
-            results.append(assemble_flow(payload,mode,period,topics,annual_monthly=source))
+            results[mode]=assemble_flow(payload,mode,period,topics,annual_monthly=source,
+                                       previous_year=results.get('year') if mode=='next_year' else None)
         except FlowUnavailable as exc:
-            results.append(unavailable(mode,topics,str(exc)))
+            results[mode]=unavailable(mode,topics,str(exc))
         except Exception:
             # Do not leak exception strings containing input dates/paths.
-            results.append(unavailable(mode,topics,'flow_source_or_boundary_unavailable'))
-    return results
+            results[mode]=unavailable(mode,topics,'flow_source_or_boundary_unavailable')
+    return [results[mode] for mode in modes]

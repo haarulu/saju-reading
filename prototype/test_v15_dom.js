@@ -29,13 +29,16 @@ const daeun=report.chapters.flatMap(c=>c.items).find(i=>i.id==='daeun_all');
 const tables=walk(body).filter(e=>e.tagName==='table');
 assert.equal(tables.length,2);
 assert.deepEqual(walk(tables[0]).filter(e=>e.tagName==='th').map(e=>e.textContent),['기둥','간지','기운']);
-assert.deepEqual(walk(tables[1]).filter(e=>e.tagName==='th').map(e=>e.textContent),['순서','간지','시작하는 해','테마','현재']);
+assert.deepEqual(walk(tables[1]).filter(e=>e.tagName==='th').map(e=>e.textContent),['순서','간지','시작하는 때','테마','현재']);
 for(const [table,count] of [[tables[0],3],[tables[1],5]]){
   for(const row of walk(table).filter(e=>e.tagName==='tr'))assert.equal(row.children.length,count);
 }
 assert.ok(!body.textContent.includes('나이 범위'));
 assert.ok(!body.textContent.includes('종료 연도'));
 assert.equal(walk(tables[1]).filter(e=>e.tagName==='tr').length,daeun.rows.length+1);
+const dataRows=walk(tables[1]).filter(e=>e.tagName==='tr').slice(1);
+dataRows.forEach((row,i)=>assert.equal(row.children[2].textContent,daeun.rows[i].start_time));
+assert.ok(!body.textContent.includes('undefined'));
 assert.equal(body.textContent.split(report.disclaimer).length-1,1);
 vm.runInContext('activate(0);',context);
 assert.equal(nodes.get('disclaimer').hidden,false);

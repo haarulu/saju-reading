@@ -19,7 +19,7 @@ class FlowTests(unittest.TestCase):
                          solar_year=1999,reference_date='2000-01-01')
 
     def test_hash_pin(self):
-        self.assertEqual(load_flow_cards()['version'],'0.4.2')
+        self.assertEqual(load_flow_cards()['version'],'0.4.3')
         self.assertEqual(load_flow_cards()['assembly']['length'],
                          'year_general 본문(제목 제외) 80~450자, 주제 포함 최대 650자, month 50~250자')
         with patch('flow_topics.FLOW_HASH','wrong'),self.assertRaises(ValueError): load_flow_cards()
@@ -214,9 +214,19 @@ class FlowEngineTests(unittest.TestCase):
 
     def test_twelve_flow_goldens_replay(self):
         from check_flow_goldens import collect, fingerprints
-        expected=json.loads(Path(__file__).with_name('goldens-v13-flow-v042-hashes.json').read_text(encoding='utf-8'))
+        expected=json.loads(Path(__file__).with_name('goldens-v15c-flow-hashes.json').read_text(encoding='utf-8'))
         cases=collect()
         self.assertEqual(fingerprints(cases),expected)
+        legacy=json.loads(Path(__file__).with_name('goldens-v13-flow-v042-hashes.json').read_text(encoding='utf-8'))
+        import hashlib
+        cards=load_flow_cards()
+        for case,old,new in zip(cases,legacy,expected):
+            body=case['draft_body']
+            if case.get('summary_alt'):
+                summary=cards['year']['summary'][case['summary_key']]
+                body=body.replace(summary['headline_alt'],summary['headline'],1).replace(summary['text_alt'],summary['text'],1)
+            else: self.assertEqual(new,old)
+            self.assertEqual(hashlib.sha256(body.encode('utf-8')).hexdigest(),old['sha256'])
         self.assertEqual(sum(c['status']=='ok' for c in cases),9)
         self.assertEqual([(c['fixture'],c['mode']) for c in cases
                           if c['reasons']==['natal_day_stem_candidates_differ']],
