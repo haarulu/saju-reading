@@ -10,7 +10,7 @@ from unittest.mock import patch
 import zodiac_topics as zodiac
 from test_v14_web import running, request
 
-PIN='2c43deb4ddd88f5e21491b13ca3d9c3149278f14e6d9c33a51c2864b3c65f564'
+PIN='b469ef6c01a3aa532bb70414060b1670ff44004858dec83cf227210f59a8f0bb'
 ROOT=Path(__file__).resolve().parent.parent
 
 
@@ -18,7 +18,7 @@ class ZodiacUiTests(unittest.TestCase):
     def test_pin_and_ui_projection(self):
         self.assertEqual(zodiac.ZODIAC_HASH,PIN)
         cards=zodiac.load_zodiac_cards()
-        self.assertEqual(cards['version'],'0.3.0')
+        self.assertEqual(cards['version'],'0.3.1')
         self.assertEqual(zodiac.build_zodiac()['ui_text'],cards['ui_text'])
 
     def test_ui_units_and_invalid_ui_rejected(self):

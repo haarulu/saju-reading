@@ -47,7 +47,10 @@ for(const branch of Object.keys(source.branches)){
  assert.deepEqual(walk(tables[0]).filter(e=>e.tagName==='td').map(e=>e.textContent),[data.catalog.cards[branch].nominal_birth_years.join(' · ')]);
  assert.equal(walk(tables[0]).filter(e=>e.tagName==='tr').length,2);
  const appendix=expandedReport.split('## '+source.branches[branch].label+' — 성격과 정미년')[1].split('\n## ')[0];
- for(const kind of ['personality','yearly'])assert.ok(appendix.includes(data.catalog.cards[branch][kind]),'Missing full appendix card: '+branch+'/'+kind);
+ // Check the preserved v17e appendix against v0.3.0; current UI is audited below.
+ const prior=data.appendix_source;
+ for(const section of [prior.personality,prior.yearly['2027']])
+  assert.ok(appendix.includes(fill(section.layout,{year:'2027',label:prior.branches[branch].label,...section.cards[branch]})),'Missing historical appendix card: '+branch);
  for(const kind of ['personality','yearly'])for(const line of data.catalog.cards[branch][kind].split('\n').filter(Boolean))
   assert.ok(walk(body).some(e=>e._text===line.replace(/^### /,'').replace(/^\*\*|\*\*$/g,'')),'Missing rendered card text: '+branch+'/'+kind);
  for(const layout of [source.personality.layout,annual.layout])for(const heading of layout.split('\n').filter(line=>line.startsWith('**')))

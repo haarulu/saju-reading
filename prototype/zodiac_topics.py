@@ -7,7 +7,7 @@ from reading import MATERIALS
 from topics import check_topic
 from flow_topics import prose
 
-ZODIAC_HASH='2c43deb4ddd88f5e21491b13ca3d9c3149278f14e6d9c33a51c2864b3c65f564'
+ZODIAC_HASH='b469ef6c01a3aa532bb70414060b1670ff44004858dec83cf227210f59a8f0bb'
 
 
 def load_zodiac_cards():

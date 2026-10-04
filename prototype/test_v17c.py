@@ -9,14 +9,14 @@ from unittest.mock import patch
 
 import zodiac_topics as zodiac
 
-PIN='2c43deb4ddd88f5e21491b13ca3d9c3149278f14e6d9c33a51c2864b3c65f564'
+PIN='b469ef6c01a3aa532bb70414060b1670ff44004858dec83cf227210f59a8f0bb'
 ROOT=Path(__file__).resolve().parent.parent
 
 
 class ZodiacCopyTests(unittest.TestCase):
     def test_runtime_pin(self):
         self.assertEqual(zodiac.ZODIAC_HASH,PIN)
-        self.assertEqual(zodiac.load_zodiac_cards()['version'],'0.3.0')
+        self.assertEqual(zodiac.load_zodiac_cards()['version'],'0.3.1')
 
     def test_only_approved_card_delta(self):
         old=json.loads(subprocess.check_output(['git','show','9111cf8:cards/zodiac-cards-draft-v0.1.json'],cwd=ROOT))
@@ -44,6 +44,7 @@ class ZodiacCopyTests(unittest.TestCase):
         # Pin substitution only lets the pre-change DOM run for the red phase.
         with patch.object(zodiac,'ZODIAC_HASH',PIN):
             data=dict(catalog=zodiac.build_zodiac(),source=zodiac.load_zodiac_cards())
+            data['appendix_source']=json.loads(subprocess.check_output(['git','show','494f13b:cards/zodiac-cards-draft-v0.1.json'],cwd=ROOT))
         result=subprocess.run(['node',str(Path(__file__).with_name('test_v17c_dom.js'))],
                               input=json.dumps(data,ensure_ascii=False),text=True,encoding='utf-8',
                               capture_output=True,timeout=30)

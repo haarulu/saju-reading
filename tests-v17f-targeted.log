@@ -1,0 +1,39 @@
+test_exact_approved_fields_and_prefix_only_changes (test_v17f.ZodiacProseOnlyTests.test_exact_approved_fields_and_prefix_only_changes) ... ok
+test_runtime_only_pin_changes (test_v17f.ZodiacProseOnlyTests.test_runtime_only_pin_changes) ... ok
+test_twelve_cards_and_exact_report_counts (test_v17f.ZodiacProseOnlyTests.test_twelve_cards_and_exact_report_counts) ... ok
+test_all_twelve_exact_order_both_status_cases_and_units (test_v17e.ExpandedZodiacTests.test_all_twelve_exact_order_both_status_cases_and_units) ... ok
+test_appendix_has_every_full_card_in_branch_order (test_v17e.ExpandedZodiacTests.test_appendix_has_every_full_card_in_branch_order) ... ok
+test_length_edges_without_accepting_noncard_text (test_v17e.ExpandedZodiacTests.test_length_edges_without_accepting_noncard_text) ... ok
+test_missing_added_field_is_not_silently_omitted (test_v17e.ExpandedZodiacTests.test_missing_added_field_is_not_silently_omitted) ... ok
+test_only_approved_expansion_and_shared_ui_unchanged (test_v17e.ExpandedZodiacTests.test_only_approved_expansion_and_shared_ui_unchanged) ... ok
+test_runtime_pin (test_v17e.ExpandedZodiacTests.test_runtime_pin) ... ok
+test_subheadings_excluded_from_body_but_never_from_lexical_checks (test_v17e.ExpandedZodiacTests.test_subheadings_excluded_from_body_but_never_from_lexical_checks) ... ok
+test_bootstrap_escapes_script_closing_and_pin_failure_is_private (test_v17d.ZodiacUiTests.test_bootstrap_escapes_script_closing_and_pin_failure_is_private) ... ok
+test_initial_html_bootstrap_equals_post_ui_without_birth (test_v17d.ZodiacUiTests.test_initial_html_bootstrap_equals_post_ui_without_birth) ... ok
+test_pin_and_ui_projection (test_v17d.ZodiacUiTests.test_pin_and_ui_projection) ... ok
+test_shared_markup_and_non_ui_cards_unchanged (test_v17d.ZodiacUiTests.test_shared_markup_and_non_ui_cards_unchanged) ... ok
+test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) ... ok
+test_actual_rendered_ui_only_card_sentences (test_v17c.ZodiacCopyTests.test_actual_rendered_ui_only_card_sentences) ... ok
+test_only_approved_card_delta (test_v17c.ZodiacCopyTests.test_only_approved_card_delta) ... ok
+test_preview_label_is_projected_and_checked (test_v17c.ZodiacCopyTests.test_preview_label_is_projected_and_checked) ... ok
+test_runtime_pin (test_v17c.ZodiacCopyTests.test_runtime_pin) ... ok
+test_actual_dom_manual_switching_prefill_clear_and_disclaimer (test_v17b.ZodiacTests.test_actual_dom_manual_switching_prefill_clear_and_disclaimer) ... ok
+test_card_units_and_notices_separate_no_global_relaxation (test_v17b.ZodiacTests.test_card_units_and_notices_separate_no_global_relaxation) ... ok
+test_existing_golden_files_are_byte_identical_to_v16b (test_v17b.ZodiacTests.test_existing_golden_files_are_byte_identical_to_v16b) ... ok
+test_existing_response_has_independent_safe_zodiac_projection (test_v17b.ZodiacTests.test_existing_response_has_independent_safe_zodiac_projection) ... ok
+test_fixed_preview_ignores_reference_date (test_v17b.ZodiacTests.test_fixed_preview_ignores_reference_date) ... ok
+test_forged_numbers_headers_prose_and_metadata_are_rejected (test_v17b.ZodiacTests.test_forged_numbers_headers_prose_and_metadata_are_rejected) ... ok
+test_http_manual_no_input_privacy_and_security (test_v17b.ZodiacTests.test_http_manual_no_input_privacy_and_security) ... ok
+test_ipchun_states_original_and_normalized_dates (test_v17b.ZodiacTests.test_ipchun_states_original_and_normalized_dates) ... ok
+test_length_boundaries_and_all_lexical_rules (test_v17b.ZodiacTests.test_length_boundaries_and_all_lexical_rules) ... ok
+test_nominal_years_are_metadata_not_birth_selection (test_v17b.ZodiacTests.test_nominal_years_are_metadata_not_birth_selection) ... ok
+test_notice_failure_is_not_silently_displayed (test_v17b.ZodiacTests.test_notice_failure_is_not_silently_displayed) ... ok
+test_pin_and_all_twelve (test_v17b.ZodiacTests.test_pin_and_all_twelve) ... ok
+test_preselection_requires_ok_and_every_candidate_year (test_v17b.ZodiacTests.test_preselection_requires_ok_and_every_candidate_year) ... ok
+test_real_engine_birth_boundary_and_range (test_v17b.ZodiacTests.test_real_engine_birth_boundary_and_range) ... ok
+test_tradition_note_is_not_used_or_exposed (test_v17b.ZodiacTests.test_tradition_note_is_not_used_or_exposed) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 60.269s
+
+OK

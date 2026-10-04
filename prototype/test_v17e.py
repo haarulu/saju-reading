@@ -11,7 +11,7 @@ import zodiac_topics as zodiac
 from flow_topics import prose
 from topics import check_topic
 
-PIN='2c43deb4ddd88f5e21491b13ca3d9c3149278f14e6d9c33a51c2864b3c65f564'
+PIN='b469ef6c01a3aa532bb70414060b1670ff44004858dec83cf227210f59a8f0bb'
 ROOT=Path(__file__).resolve().parent.parent
 
 
@@ -28,7 +28,7 @@ class ExpandedZodiacTests(unittest.TestCase):
 
     def test_runtime_pin(self):
         self.assertEqual(zodiac.ZODIAC_HASH,PIN)
-        self.assertEqual(zodiac.load_zodiac_cards()['version'],'0.3.0')
+        self.assertEqual(zodiac.load_zodiac_cards()['version'],'0.3.1')
 
     def test_all_twelve_exact_order_both_status_cases_and_units(self):
         for branch,meta in self.cards['branches'].items():
@@ -100,6 +100,8 @@ class ExpandedZodiacTests(unittest.TestCase):
                 with self.subTest(section=section,key=key),self.assertRaises(KeyError): self.item(cards=cards)
 
     def test_appendix_has_every_full_card_in_branch_order(self):
+        # Historical full appendix stays tied to its approved v0.3.0 source.
+        cards=json.loads(subprocess.check_output(['git','show','494f13b:cards/zodiac-cards-draft-v0.1.json'],cwd=ROOT))
         report=(ROOT/'REPORT-v17e.md').read_text(encoding='utf-8').split('## 부록 — 열두 띠 전문')[1]
         position=-1
         for branch,meta in self.cards['branches'].items():
@@ -107,7 +109,7 @@ class ExpandedZodiacTests(unittest.TestCase):
             found=report.index(marker)
             self.assertGreater(found,position);position=found
             section=report[found:].split('\n## ',1)[0]
-            item=self.item(branch)
+            item=self.item(branch,cards)
             self.assertIn(item['personality'],section)
             self.assertIn(item['yearly'],section)
 
