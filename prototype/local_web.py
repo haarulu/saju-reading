@@ -176,6 +176,9 @@ def build_response(form,calculate=None):
                 else 'flow_checker_failed')
         for key in FLOWS:
             sections.setdefault(key,dict(key=key,status='abstain',reasons=[reason]))
+    from report import build_report, project_report
+    with contextlib.redirect_stdout(cli.Discard()),contextlib.redirect_stderr(cli.Discard()):
+        report=project_report(build_report(request,output['payload']))
     # Send no drafts, provenance, input dates, raw traces, or engine exception strings.
     return dict(status='ok' if ok else 'empty',summary=summary(output['payload'],form['unknown_time']),
                 base=dict(status='ok' if ok else 'abstain',body=output['reading']['body'] if ok else HOLD),
@@ -183,7 +186,7 @@ def build_response(form,calculate=None):
                                status=sections.get(k,{}).get('status','abstain'),
                                body=sections[k]['body'] if sections.get(k,{}).get('status')=='ok'
                                else hold_message(sections.get(k,{})))
-                          for k in TOPICS+FLOWS],disclaimer=load_cards()['required_disclaimer'])
+                          for k in TOPICS+FLOWS],report=report,disclaimer=load_cards()['required_disclaimer'])
 
 
 class LocalServer(HTTPServer):

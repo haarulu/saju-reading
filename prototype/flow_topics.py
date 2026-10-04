@@ -44,7 +44,7 @@ def check_flow(body, mode, with_topics):
     return checks
 
 
-def assemble_flow(payload, mode, period=None, topics=(), *, annual_monthly=None):
+def assemble_flow(payload, mode, period=None, topics=(), *, annual_monthly=None, include_all_relations=False):
     cards=load_flow_cards()
     if mode not in LABELS: raise ValueError('Unsupported flow mode')
     topics=list(dict.fromkeys(topics))
@@ -147,6 +147,10 @@ def assemble_flow(payload, mode, period=None, topics=(), *, annual_monthly=None)
     r.update(stem_family=stem,branch_main_family=branch,summary_key=stem+'|'+branch,
              basis='engine_stem_and_branch_main_ten_gods',evidence_refs=evidence)
     shared=set.intersection(*(set(x) for x in relation_sets))
+    if include_all_relations:
+        r['all_relations']=[dict(kind=name,positions=sorted(k[1] for k in shared if k[0]==name),
+            evidence_refs=sorted({p for x in relation_sets for k in shared if k[0]==name for p in x[k]}))
+            for name in cards['assembly']['relation_priority'] if any(k[0]==name for k in shared)]
     for name in cards['assembly']['relation_priority']:
         matches=sorted(k for k in shared if k[0]==name)
         if matches:

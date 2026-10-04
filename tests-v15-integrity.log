@@ -1,0 +1,10 @@
+PASS: reading-cards-draft-v0.3.json 40a750c4f8bbce0f00214c6c72f69f01d5e036f4eeae73f3ac0b680c88a87f01
+PASS: flow-cards-draft-v0.1.json 34c35cf71d331608a9eb90026a891d626253484b0897711251d834234ae07e4e
+PASS: lack-cards-draft-v0.1.json 6cd7121e2882d98953f7b3b980736ec47e6a6c0fe99073ab4c086ced93aeca26
+PASS: report-cards-draft-v0.1.json ace04cb05b4669da589cd9a7890005ccc2080f23eda1749b9801a17c91d29855
+PASS: life-topic-cards-draft-v0.1.json abf14d1d0166a0f27783844cac7f6138261284b496f07e1b593f802b61bac747
+warning: unable to access 'C:\Users\user/.config/git/ignore': Permission denied
+PASS: all existing golden JSON files unchanged from HEAD
+warning: unable to access 'C:\Users\user/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\user/.config/git/ignore': Permission denied
+PASS: engine 3012c1e65d2b6f1e372df205c9947fa084780fde clean

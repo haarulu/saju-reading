@@ -8,6 +8,17 @@ proof of personality or predictions. Production eligibility remains false.
 
 ## Run locally
 
+v15 adds the **리포트** tab to the local UI. It uses the pinned report card's
+chapter order, a KASI-published ten-year timeline and the complete engine luck
+list. See `REPORT-v15.md` for pre-implementation evidence, holds and a synthetic
+full report. `prototype/report.py` exposes `build_report` and a display-only HTTP
+projection; the existing CLI and goldens are unchanged. Unlike the older lack/
+topic retry, v15 never discards unknown-hour candidates to settle a count choice.
+The full suite remains `prototype/run_tests.py` with `SAJU_ENGINE_PATH` required;
+any skip fails. The v15 page-script unit test also requires the locally installed
+Node.js runtime, without npm packages or network access. The synthetic appendix
+can be replayed with `prototype/check_report_example.py`; it takes no user inputs.
+
 The assembler uses Python 3.10+ and the standard library. The v07 command also
 requires the external engine's pinned Python environment and local data, including
 its ignored ephemeris. No API key is required. From this repository root:
