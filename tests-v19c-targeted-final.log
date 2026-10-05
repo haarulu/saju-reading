@@ -1,0 +1,30 @@
+test_actual_page_dedupe_and_mapping (test_v19c.V19cTests.test_actual_page_dedupe_and_mapping) ... ok
+test_approved_pins (test_v19c.V19cTests.test_approved_pins) ... ok
+test_new_goldens_only_change_flow_prose (test_v19c.V19cTests.test_new_goldens_only_change_flow_prose) ... ok
+test_old_goldens_and_other_cards_unchanged (test_v19c.V19cTests.test_old_goldens_and_other_cards_unchanged) ... ok
+test_unapproved_fragment_change_fails (test_v19c.V19cTests.test_unapproved_fragment_change_fails) ... ok
+test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) ... ok
+test_approved_hash_and_version (test_v13_life.V13LifeTests.test_approved_hash_and_version) ... ok
+test_updated_wording_keeps_context_specific_meaning (test_v13_life.V13LifeTests.test_updated_wording_keeps_context_specific_meaning) ... ok
+test_approved_versions (test_v16.V16Tests.test_approved_versions) ... ok
+test_candidate_day_family_disagreement_does_not_pick_one_pair (test_v16.V16Tests.test_candidate_day_family_disagreement_does_not_pick_one_pair) ... ok
+test_flow_900_cap_and_general_450_unchanged (test_v16.V16Tests.test_flow_900_cap_and_general_450_unchanged) ... ok
+test_headline_and_both_pair_items_in_order (test_v16.V16Tests.test_headline_and_both_pair_items_in_order) ... ok
+test_headline_endings_excluded_but_forbidden_and_digits_checked (test_v16.V16Tests.test_headline_endings_excluded_but_forbidden_and_digits_checked) ... ok
+test_life_body_length_excludes_headline_and_has_650_cap (test_v16.V16Tests.test_life_body_length_excludes_headline_and_has_650_cap) ... ok
+test_life_goldens_only_allow_headline_and_status_pair (test_v16.V16Tests.test_life_goldens_only_allow_headline_and_status_pair) ... ok
+test_missing_day_family_omits_love_pair (test_v16.V16Tests.test_missing_day_family_omits_love_pair) ... ok
+test_no_state_inputs_added (test_v16.V16Tests.test_no_state_inputs_added) ... ok
+test_report_life_has_no_headline_and_keeps_pair (test_v16.V16Tests.test_report_life_has_no_headline_and_keeps_pair) ... ok
+test_unknown_autonomy_disagreement_omits_headline_and_pair (test_v16.V16Tests.test_unknown_autonomy_disagreement_omits_headline_and_pair) ... ok
+test_flow_pin_and_version (test_v16b.V16bTests.test_flow_pin_and_version) ... ok
+test_life_deltas_match_new_goldens (test_v16b.V16bTests.test_life_deltas_match_new_goldens) ... ok
+test_life_pin_and_version (test_v16b.V16bTests.test_life_pin_and_version) ... ok
+test_report_only_approved_prose_changes (test_v16b.V16bTests.test_report_only_approved_prose_changes) ... ok
+test_report_pin_and_version (test_v16b.V16bTests.test_report_pin_and_version) ... ok
+test_unapproved_life_difference_is_rejected (test_v16b.V16bTests.test_unapproved_life_difference_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 3.883s
+
+OK

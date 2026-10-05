@@ -519,12 +519,14 @@ def render_report(report):
 
 def project_report(report):
     """HTTP allowlist: display fields only, never raw payload, traces or reasons."""
+    from category_menu import display_fragments
     result={key:report[key] for key in ('key','label','tab_label','status','body','disclaimer')}
     result['chapters']=[]
     for chapter in report['chapters']:
         c=dict(id=chapter['id'],title=chapter['title'],items=[])
         for section in chapter['items']:
             s={key:section[key] for key in ('id','label','status','body')}
+            s['display_fragments']=display_fragments(section)
             s['notice']=section.get('notice',''); s['rows']=[]
             if 'table_columns' in section: s['table_columns']=list(section['table_columns'])
             if section['id']=='daeun_all':

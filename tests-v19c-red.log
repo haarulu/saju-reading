@@ -1,0 +1,62 @@
+test_approved_pins (test_v19c.V19cTests.test_approved_pins) ... FAIL
+test_actual_page_dedupe_and_mapping (test_v19c.V19cTests.test_actual_page_dedupe_and_mapping) ... FAIL
+
+======================================================================
+FAIL: test_approved_pins (test_v19c.V19cTests.test_approved_pins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19c.py", line 18, in test_approved_pins
+    self.assertEqual((LIFE_HASH,MENU_HASH),(LIFE,MENU))
+AssertionError: Tuples differ: ('9cec34009a2bd2ec50b26ff4cb7809aa06faef933[88 chars]dfe') != ('c23335068fecee24814c8b7d0ff68eeec07da3a54[88 chars]be7')
+
+First differing element 0:
+'9cec34009a2bd2ec50b26ff4cb7809aa06faef933d36b02b2a740bb1ebc0fdc2'
+'c23335068fecee24814c8b7d0ff68eeec07da3a5485cb62dd85df35912cdd846'
+
+- ('9cec34009a2bd2ec50b26ff4cb7809aa06faef933d36b02b2a740bb1ebc0fdc2',
+-  'fe91b277402273c6fc2602685921c55ba106cefac4cf5cd1ea2343bf00d88dfe')
++ ('c23335068fecee24814c8b7d0ff68eeec07da3a5485cb62dd85df35912cdd846',
++  'b3554e7e8ef0ee5564dacdec31e3646f89a71dd8f5e85ef890d330ec46c9abe7')
+
+======================================================================
+FAIL: test_actual_page_dedupe_and_mapping (test_v19c.V19cTests.test_actual_page_dedupe_and_mapping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19c.py", line 32, in test_actual_page_dedupe_and_mapping
+    self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
+AssertionError: 1 != 0 : node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'work_style',
+    'money_years',
++   'money_style'
+  ]
+
+    at Object.<anonymous> (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18_dom.js:51:10)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'work_style', 'money_years', 'money_style' ],
+  expected: [ 'money_years' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.701s
+
+FAILED (failures=2)

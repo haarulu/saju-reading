@@ -18,7 +18,7 @@ import math
 import run_reading as cli
 from reading import active_ten, LEE_METHOD, load_cards
 from zodiac_topics import build_zodiac, load_zodiac_ui
-from category_menu import menu_ui
+from category_menu import menu_ui, display_fragments
 from newyear import build_newyear, project_newyear
 from me import build_me, project_me, MeCardError
 
@@ -191,6 +191,7 @@ def build_response(form,calculate=None):
                 base=dict(status='ok' if ok else 'abstain',body=output['reading']['body'] if ok else HOLD),
                 sections=[dict(key=k,label=sections.get(k,{}).get('label',LABELS[k]),tab_label=LABELS[k],
                                status=sections.get(k,{}).get('status','abstain'),
+                               display_fragments=display_fragments(sections.get(k,{})),
                                body=sections[k]['body'] if sections.get(k,{}).get('status')=='ok'
                                else hold_message(sections.get(k,{})))
                           for k in TOPICS+FLOWS],report=report,zodiac=zodiac,newyear=newyear,me=me,

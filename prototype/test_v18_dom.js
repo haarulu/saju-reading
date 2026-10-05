@@ -48,6 +48,7 @@ for(const id of menu.tiles.map(t=>t.id)){
  if(id==='love')assert.deepEqual(JSON.parse(run("JSON.stringify(sections.find(s=>s.key==='report').chapters.map(c=>c.id))")),['ch3']);
  if(id==='money_work'){
   assert.deepEqual(JSON.parse(run("JSON.stringify(sections.find(s=>s.key==='report').chapters.map(c=>c.id))")),['ch4','special']);
+  assert.deepEqual(JSON.parse(run("JSON.stringify(sections.find(s=>s.key==='report').chapters[0].items.map(i=>i.id))")),['money_years']);
   assert.deepEqual(JSON.parse(run("JSON.stringify(sections.find(s=>s.key==='report').chapters[1].items.map(i=>i.id))")),['move_years']);
  }
  if(id==='me'){
@@ -64,6 +65,29 @@ for(const id of menu.tiles.map(t=>t.id)){
 }
 // DOM copy does not mutate the original response, so previews remain complete on revisit.
 run("openCategory('love')");const preview=text('preview-body');run("showMenu();openCategory('love')");assert.equal(text('preview-body'),preview);
+// Identity, not text, governs duplicates, before preview extraction; each visit starts fresh.
+context.duplicateSections=[
+ {key:'money',status:'ok',body:'첫 문장이에요. 같은 글이에요.',display_fragments:[{card_id:'money.first',text:'첫 문장이에요.'},{card_id:'money.same',text:'같은 글이에요.'}]},
+ {key:'work',status:'ok',body:'다른 변형이에요. 같은 글이에요.',display_fragments:[{card_id:'money.first',text:'다른 변형이에요.'},{card_id:'work.same',text:'같은 글이에요.'}]},
+ {key:'report',chapters:[{id:'ch4',items:[
+  {id:'repeat',status:'ok',body:'첫 문장이에요.',rows:[],display_fragments:[{card_id:'money.first',text:'첫 문장이에요.'}]},
+  {id:'mixed',status:'ok',body:'첫 문장이에요. 남길 문장이에요.',rows:[{theme:'표는 보존해요.'}],display_fragments:[{card_id:'money.first',text:'첫 문장이에요.'},{card_id:'report.keep',text:'남길 문장이에요.'}]},
+  {id:'hold',status:'abstain',body:'판단 보류',rows:[],display_fragments:[]}
+ ]}]}
+];
+const untouched=JSON.stringify(context.duplicateSections);
+run('const deduped=dedupeCategory(duplicateSections)');
+assert.equal(run('deduped[1].body'),'같은 글이에요.');
+assert.deepEqual(JSON.parse(run('JSON.stringify(deduped[2].chapters[0].items.map(i=>i.id))')),['mixed','hold']);
+assert.equal(run('deduped[2].chapters[0].items[0].body'),'남길 문장이에요.');
+assert.equal(run('deduped[2].chapters[0].items[0].rows.length'),1);
+assert.equal(JSON.stringify(context.duplicateSections),untouched);
+assert.equal(run('JSON.stringify(dedupeCategory(duplicateSections))'),run('JSON.stringify(deduped)'));
+assert.equal(run('JSON.stringify(dedupeCategory(deduped))'),run('JSON.stringify(deduped)'));
+// Full report retains work/money styles; only money_work excludes them.
+run("showMenu();openCategory('report')");
+assert.ok(run("sections[0].chapters.find(c=>c.id==='ch4').items.some(i=>i.id==='work_style')"));
+assert.ok(run("sections[0].chapters.find(c=>c.id==='ch4').items.some(i=>i.id==='money_style')"));
 // Card-provided unknown-time notice appears once, above the portrait heading.
 context.unknownMe={status:'ok',headline:'',sections:[{label:'타고난 바탕',notice:'합성 안내예요.',paragraphs:[{label:'자정부터 오전 12시 44분 무렵 사이에 태어났다면,',body:'합성 본문이에요.'}]}]};
 run("renderMe($('topic-body'),unknownMe)");

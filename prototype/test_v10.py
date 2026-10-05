@@ -15,7 +15,7 @@ class LifeTests(unittest.TestCase):
         self.p = copy.deepcopy(fixtures()['ordinary'])
 
     def test_hash_pin(self):
-        self.assertEqual(load_life_cards()['version'], '0.2.1')
+        self.assertEqual(load_life_cards()['version'], '0.2.2')
         with patch('life_topics.LIFE_HASH', 'wrong'), self.assertRaises(ValueError): load_life_cards()
 
     def test_wealth_four_patterns(self):
@@ -110,11 +110,15 @@ class LifeTests(unittest.TestCase):
         self.assertFalse(any(f['card_id'].startswith('love.day_branch') for f in r['fragments']))
 
     def test_saved_twelve_outputs(self):
-        saved=json.loads(Path(__file__).with_name('goldens-v16b-life.json').read_text(encoding='utf-8'))['cases']
+        saved=json.loads(Path(__file__).with_name('goldens-v19c-life.json').read_text(encoding='utf-8'))['cases']
         self.assertEqual(len(saved),12)
         for c in saved:
             from check_v16_goldens import life_snapshot
-            self.assertEqual(c,life_snapshot(dict(fixture=c['fixture'],**assemble_life(fixtures()[c['fixture']],c['topic']))))
+            actual=dict(fixture=c['fixture'],**assemble_life(fixtures()[c['fixture']],c['topic']))
+            snapshot=life_snapshot(actual)
+            self.assertEqual({key:c[key] for key in snapshot},snapshot)
+            self.assertEqual(c['card_ids'],[f['card_id'] for f in actual['fragments']])
+            self.assertEqual(c['character_count'],len(actual['body']))
 
     def test_cli_legacy_relationship_rejected_and_failed_life_keeps_base(self):
         import run_reading as cli

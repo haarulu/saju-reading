@@ -1,0 +1,22 @@
+test_all_ten_days_and_ten_gods (test_v19.MeTests.test_all_ten_days_and_ten_gods) ... ok
+test_existing_selection_and_immutable_cli (test_v19.MeTests.test_existing_selection_and_immutable_cli) ... ok
+test_length_boundaries_and_unit_checks (test_v19.MeTests.test_length_boundaries_and_unit_checks) ... ok
+test_newyear_display_dates_preserve_metadata (test_v19.MeTests.test_newyear_display_dates_preserve_metadata) ... ok
+test_no_current_luck_and_abstained_strength (test_v19.MeTests.test_no_current_luck_and_abstained_strength) ... ok
+test_only_existing_selected_relations_and_candidate_agreement (test_v19.MeTests.test_only_existing_selected_relations_and_candidate_agreement) ... ok
+test_parent_and_projection (test_v19.MeTests.test_parent_and_projection) ... ok
+test_pin_and_existing_nine (test_v19.MeTests.test_pin_and_existing_nine) ... ok
+test_same_second_omitted_and_relation_priority (test_v19.MeTests.test_same_second_omitted_and_relation_priority) ... ok
+test_unknown_same_and_different_days (test_v19.MeTests.test_unknown_same_and_different_days) ... ok
+test_actual_page_dedupe_and_mapping (test_v19c.V19cTests.test_actual_page_dedupe_and_mapping) ... ok
+test_all_ten_flow_fragments_pass_without_changing_other_fragments (test_v19c.V19cTests.test_all_ten_flow_fragments_pass_without_changing_other_fragments) ... ok
+test_approved_pins (test_v19c.V19cTests.test_approved_pins) ... ok
+test_card_diff_is_only_ten_flow_strings_and_revision_metadata (test_v19c.V19cTests.test_card_diff_is_only_ten_flow_strings_and_revision_metadata) ... ok
+test_new_goldens_only_change_flow_prose (test_v19c.V19cTests.test_new_goldens_only_change_flow_prose) ... ok
+test_old_goldens_and_other_cards_unchanged (test_v19c.V19cTests.test_old_goldens_and_other_cards_unchanged) ... ok
+test_unapproved_fragment_change_fails (test_v19c.V19cTests.test_unapproved_fragment_change_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.917s
+
+OK

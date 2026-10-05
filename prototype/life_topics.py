@@ -5,7 +5,7 @@ from reading import MATERIALS, LEE_METHOD, STRENGTH_KEYS, assemble, variant
 from topics import check_topic, load_topic_cards, select_family
 from main_qi import BASIS, count_candidate
 
-LIFE_HASH='9cec34009a2bd2ec50b26ff4cb7809aa06faef933d36b02b2a740bb1ebc0fdc2'
+LIFE_HASH='c23335068fecee24814c8b7d0ff68eeec07da3a5485cb62dd85df35912cdd846'
 
 
 def load_life_cards():

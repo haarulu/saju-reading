@@ -1,6 +1,6 @@
 {
   "schema": "saju-menu-cards",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-10-05",
   "review_status": "draft",
   "tiles": [
@@ -67,9 +67,11 @@
     "paywall": "여기부터는 유료 내용이에요.",
     "local_test_note": "테스트 화면이라 유료 내용도 모두 보여 드려요."
   },
-  "mapping_rule": "newyear는 newyear-cards. 나머지 유료 카테고리는 보강 전까지 기존 조립 결과를 쓰되 무료 미리보기는 '한 줄로'(있으면)와 첫 문단, 나머지는 paywall 아래. love=생활 연애+리포트 ch3, money_work=생활 돈·일+리포트 ch4·이사이직 해, lack=빈자리, report=리포트 전체, me=기본 풀이+기질, month=이번 달 흐름, manse=만세력 표.",
+  "mapping_rule": "newyear는 newyear-cards. 나머지 유료 카테고리는 보강 전까지 기존 조립 결과를 쓰되 무료 미리보기는 '한 줄로'(있으면)와 첫 문단, 나머지는 paywall 아래. love=생활 연애+리포트 ch3(match·charm·love_years·serious_years), money_work=생활 돈·일+리포트 ch4의 money_years와 move_years만(work_style·money_style은 생활 돈·일과 같은 문장이라 제외), lack=빈자리, report=리포트 전체, me=기본 풀이+기질, month=이번 달 흐름, manse=만세력 표.",
   "paid_rule": "실제 결제·잠금은 아직 없음. 로컬 화면은 유료 섹션에 badge와 paywall 문구를 보이고, local_test_note를 한 번 표시한 뒤 전체를 보여 준다.",
   "changelog": [
+    "v0.1.1: 돈·일 페이지에서 생활 일·돈 문장이 리포트 ch4로 한 번 더 나오던 중복 제거, 같은 조각 중복 표시 금지 규칙",
     "v0.1.0: 카테고리 타일 9개, 무료/유료 표시"
-  ]
+  ],
+  "dedupe_rule": "한 카테고리 페이지 안에서 같은 카드 조각(같은 card_id)이 두 번 나오면 두 번째는 표시하지 않는다."
 }

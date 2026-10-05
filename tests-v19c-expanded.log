@@ -1,0 +1,12 @@
+test_actual_page_dedupe_and_mapping (test_v19c.V19cTests.test_actual_page_dedupe_and_mapping) ... ok
+test_all_ten_flow_fragments_pass_without_changing_other_fragments (test_v19c.V19cTests.test_all_ten_flow_fragments_pass_without_changing_other_fragments) ... ok
+test_approved_pins (test_v19c.V19cTests.test_approved_pins) ... ok
+test_card_diff_is_only_ten_flow_strings_and_revision_metadata (test_v19c.V19cTests.test_card_diff_is_only_ten_flow_strings_and_revision_metadata) ... ok
+test_new_goldens_only_change_flow_prose (test_v19c.V19cTests.test_new_goldens_only_change_flow_prose) ... ok
+test_old_goldens_and_other_cards_unchanged (test_v19c.V19cTests.test_old_goldens_and_other_cards_unchanged) ... ok
+test_unapproved_fragment_change_fails (test_v19c.V19cTests.test_unapproved_fragment_change_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.329s
+
+OK

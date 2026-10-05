@@ -6,8 +6,8 @@ from test_reading import fixtures
 
 class V13LifeTests(unittest.TestCase):
     def test_approved_hash_and_version(self):
-        self.assertEqual(LIFE_HASH,'9cec34009a2bd2ec50b26ff4cb7809aa06faef933d36b02b2a740bb1ebc0fdc2')
-        self.assertEqual(load_life_cards()['version'],'0.2.1')
+        self.assertEqual(LIFE_HASH,'c23335068fecee24814c8b7d0ff68eeec07da3a5485cb62dd85df35912cdd846')
+        self.assertEqual(load_life_cards()['version'],'0.2.2')
 
     def test_updated_wording_keeps_context_specific_meaning(self):
         cards=load_life_cards()

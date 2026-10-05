@@ -21,7 +21,13 @@ class MeTests(unittest.TestCase):
         names=['reading-cards-draft-v0.3','topic-cards-draft-v0.1','life-topic-cards-draft-v0.1',
                'lack-cards-draft-v0.1','flow-cards-draft-v0.1','report-cards-draft-v0.1',
                'zodiac-cards-draft-v0.1','newyear-cards-draft-v0.1','menu-cards-draft-v0.1']
+        approved_v19c={
+            'life-topic-cards-draft-v0.1':'c23335068fecee24814c8b7d0ff68eeec07da3a5485cb62dd85df35912cdd846',
+            'menu-cards-draft-v0.1':'b3554e7e8ef0ee5564dacdec31e3646f89a71dd8f5e85ef890d330ec46c9abe7'}
         for name in names:
+            if name in approved_v19c:
+                self.assertEqual(hashlib.sha256((MATERIALS/(name+'.json')).read_bytes()).hexdigest(),approved_v19c[name])
+                continue
             raw=subprocess.check_output(['git','show','80e1b15:cards/'+name+'.json'],cwd=MATERIALS.parent)
             self.assertEqual(hashlib.sha256(raw).digest(),hashlib.sha256((MATERIALS/(name+'.json')).read_bytes()).digest())
 

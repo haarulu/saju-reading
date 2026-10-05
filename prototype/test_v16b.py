@@ -9,7 +9,7 @@ from report import load_report_cards
 
 class V16bTests(unittest.TestCase):
     def test_life_pin_and_version(self):
-        self.assertEqual(load_life_cards()['version'],'0.2.1')
+        self.assertEqual(load_life_cards()['version'],'0.2.2')
 
     def test_flow_pin_and_version(self):
         self.assertEqual(load_flow_cards()['version'],'0.5.1')
@@ -19,7 +19,8 @@ class V16bTests(unittest.TestCase):
 
     def test_life_deltas_match_new_goldens(self):
         from check_v16b_goldens import life_cases, read
-        self.assertEqual(life_cases(),read('goldens-v16b-life.json'))
+        from check_v19c_goldens import previous_life
+        with previous_life(): self.assertEqual(life_cases(),read('goldens-v16b-life.json'))
 
     def test_unapproved_life_difference_is_rejected(self):
         import check_v16b_goldens as goldens
@@ -28,7 +29,8 @@ class V16bTests(unittest.TestCase):
             result=copy.deepcopy(assemble_life(payload,topic))
             result['headline']['text']+=' 허용 밖 문장'
             return result
-        with patch.object(goldens,'assemble_life',side_effect=altered),self.assertRaises(AssertionError):
+        from check_v19c_goldens import previous_life
+        with previous_life(),patch.object(goldens,'assemble_life',side_effect=altered),self.assertRaises(AssertionError):
             goldens.life_cases()
 
     def test_report_only_approved_prose_changes(self):
