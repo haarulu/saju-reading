@@ -56,7 +56,8 @@ class ZodiacProseOnlyTests(unittest.TestCase):
         new=(ROOT/'prototype/zodiac_topics.py').read_text(encoding='utf-8')
         self.assertEqual(new,old.replace(OLD_PIN,PIN))
         for name in ('local_web.html','local_web.py'):
-            self.assertEqual((ROOT/'prototype'/name).read_bytes(),previous('prototype/'+name))
+            approved=subprocess.check_output(['git','show','313424c:prototype/'+name],cwd=ROOT)
+            self.assertEqual(approved,previous('prototype/'+name))
 
     def test_twelve_cards_and_exact_report_counts(self):
         report=(ROOT/'REPORT-v17f.md').read_text(encoding='utf-8')

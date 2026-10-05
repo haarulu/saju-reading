@@ -18,6 +18,8 @@ import math
 import run_reading as cli
 from reading import active_ten, LEE_METHOD, load_cards
 from zodiac_topics import build_zodiac, load_zodiac_ui
+from category_menu import menu_ui
+from newyear import build_newyear, project_newyear
 
 HOLD='이 부분은 지금 정보로는 판단하지 않아요'
 FLOW_HOLDS={
@@ -181,6 +183,7 @@ def build_response(form,calculate=None):
     with contextlib.redirect_stdout(cli.Discard()),contextlib.redirect_stderr(cli.Discard()):
         report=project_report(build_report(request,output['payload']))
         zodiac=build_zodiac(request,output['payload'])
+        newyear=project_newyear(build_newyear(request,output['payload']))
     # Send no drafts, provenance, input dates, raw traces, or engine exception strings.
     return dict(status='ok' if ok else 'empty',summary=summary(output['payload'],form['unknown_time']),
                 base=dict(status='ok' if ok else 'abstain',body=output['reading']['body'] if ok else HOLD),
@@ -188,7 +191,8 @@ def build_response(form,calculate=None):
                                status=sections.get(k,{}).get('status','abstain'),
                                body=sections[k]['body'] if sections.get(k,{}).get('status')=='ok'
                                else hold_message(sections.get(k,{})))
-                          for k in TOPICS+FLOWS],report=report,zodiac=zodiac,disclaimer=load_cards()['required_disclaimer'])
+                          for k in TOPICS+FLOWS],report=report,zodiac=zodiac,newyear=newyear,
+                disclaimer=load_cards()['required_disclaimer'])
 
 
 class LocalServer(HTTPServer):
@@ -254,16 +258,19 @@ class Handler(BaseHTTPRequestHandler):
         if self.path!='/': return self.send_error(404)
         try:
             ui=json.dumps(load_zodiac_ui(),ensure_ascii=False)
+            menu=json.dumps(menu_ui(),ensure_ascii=False)
         except (OSError,ValueError,KeyError,TypeError):
             return self.send_error(500)
         # Only public card copy, never user input; prevent script-element breakouts.
         for char,escaped in (('<',r'\u003c'),('>',r'\u003e'),('&',r'\u0026'),
                              ('\u2028',r'\u2028'),('\u2029',r'\u2029')):
             ui=ui.replace(char,escaped)
+            menu=menu.replace(char,escaped)
         page=Path(__file__).with_name('local_web.html').read_text(encoding='utf-8')
         options=''.join(f'<option value="{html.escape(k)}">{k} · {v:.2f}° (근사값)</option>' for k,v in CITIES.items())
         page=page.replace('__CITIES__',options).replace('__TODAY__',cli.today_korea()).replace('__TOKEN__',self.server.token)
         page=page.replace('__ZODIAC_UI__',ui)
+        page=page.replace('__MENU_UI__',menu)
         self.reply(200,page.encode(),'text/html; charset=utf-8')
 
     def do_POST(self):

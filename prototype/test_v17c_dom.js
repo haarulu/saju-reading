@@ -12,7 +12,8 @@ for(const key of ['retry','reload'])nodes.get(key).textContent=html.match(new Re
 const context=vm.createContext({document:{getElementById:id=>nodes.get(id),createElement:tag=>new Element(tag)},window:{addEventListener(){}},location:{reload(){}},AbortController});
 const data=JSON.parse(fs.readFileSync(0,'utf8')),source=data.source,annual=source.yearly['2027'];context.catalog=data.catalog;
 const ui=source.ui_text;
-vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(ui)),context);
+const menu=JSON.parse(fs.readFileSync(__dirname+'/../cards/menu-cards-draft-v0.1.json','utf8'));
+vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(ui)).replace('__MENU_UI__',JSON.stringify(menu)),context);
 const run=code=>vm.runInContext(code,context),walk=e=>e.hidden?[]:[e,...e.children.flatMap(walk)];
 const report=fs.readFileSync(__dirname+'/../REPORT-v17d.md','utf8');
 const expandedReport=fs.readFileSync(__dirname+'/../REPORT-v17e.md','utf8');

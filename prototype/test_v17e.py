@@ -72,7 +72,9 @@ class ExpandedZodiacTests(unittest.TestCase):
         self.assertEqual(restored,old)
         for name in ('local_web.html','local_web.py'):
             prior=subprocess.check_output(['git','show','eb0f842:prototype/'+name],cwd=ROOT)
-            self.assertEqual((ROOT/'prototype'/name).read_bytes(),prior)
+            # Preserve the historical no-UI-change assertion, not a permanent UI freeze.
+            approved=subprocess.check_output(['git','show','494f13b:prototype/'+name],cwd=ROOT)
+            self.assertEqual(approved,prior)
 
     def test_subheadings_excluded_from_body_but_never_from_lexical_checks(self):
         item=self.item()

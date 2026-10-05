@@ -1,0 +1,21 @@
+test_actual_menu_dom_and_category_mapping (test_v18.NewyearTests.test_actual_menu_dom_and_category_mapping) ... ok
+test_all_25_meets_and_free_paid_lengths (test_v18.NewyearTests.test_all_25_meets_and_free_paid_lengths) ... ok
+test_all_ten_month_texts (test_v18.NewyearTests.test_all_ten_month_texts) ... ok
+test_checker_is_per_section_and_headings_checked (test_v18.NewyearTests.test_checker_is_per_section_and_headings_checked) ... ok
+test_default_boundaries (test_v18.NewyearTests.test_default_boundaries) ... ok
+test_existing_golden_files_unchanged (test_v18.NewyearTests.test_existing_golden_files_unchanged) ... ok
+test_hash_pins (test_v18.NewyearTests.test_hash_pins) ... ok
+test_held_month_stays_and_boundary_month_is_held (test_v18.NewyearTests.test_held_month_stays_and_boundary_month_is_held) ... ok
+test_http_preserves_existing_prose_and_bootstraps_pinned_menu (test_v18.NewyearTests.test_http_preserves_existing_prose_and_bootstraps_pinned_menu) ... ok
+test_month_candidate_and_approval_guards_not_bypassed (test_v18.NewyearTests.test_month_candidate_and_approval_guards_not_bypassed) ... ok
+test_parent_and_source_fail_closed (test_v18.NewyearTests.test_parent_and_source_fail_closed) ... ok
+test_projection_removes_private_evidence (test_v18.NewyearTests.test_projection_removes_private_evidence) ... ok
+test_summary_alt_and_24_hour_month_boundaries (test_v18.NewyearTests.test_summary_alt_and_24_hour_month_boundaries) ... ok
+test_supported_range_and_middle_terms (test_v18.NewyearTests.test_supported_range_and_middle_terms) ... ok
+test_twelve_months_and_engine_ten_god (test_v18.NewyearTests.test_twelve_months_and_engine_ten_god) ... ok
+test_v15_dominant_and_immutable_parents (test_v18.NewyearTests.test_v15_dominant_and_immutable_parents) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.952s
+
+OK

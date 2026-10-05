@@ -1,0 +1,75 @@
+{
+  "schema": "saju-menu-cards",
+  "version": "0.1.0",
+  "created": "2026-10-05",
+  "review_status": "draft",
+  "tiles": [
+    {
+      "id": "manse",
+      "title": "만세력",
+      "desc": "태어난 날의 네 기둥을 정확하게 계산해요.",
+      "access": "free"
+    },
+    {
+      "id": "me",
+      "title": "나는 어떤 사람",
+      "desc": "타고난 성격과 강점, 꼬이기 쉬운 점을 알려 드려요.",
+      "access": "free"
+    },
+    {
+      "id": "zodiac",
+      "title": "띠운세",
+      "desc": "띠별 성격과 정미년 운세를 볼 수 있어요.",
+      "access": "free"
+    },
+    {
+      "id": "month",
+      "title": "이번 달",
+      "desc": "이번 달 흐름을 한눈에 보여 드려요.",
+      "access": "free"
+    },
+    {
+      "id": "newyear",
+      "title": "신년운세",
+      "desc": "한 해 흐름과 연애·돈·일, 달마다 흐름까지 짚어 드려요.",
+      "access": "paid"
+    },
+    {
+      "id": "love",
+      "title": "연애·결혼",
+      "desc": "나의 연애 방식과 잘 맞는 사람, 관계를 깊게 생각하는 해를 알려 드려요.",
+      "access": "paid"
+    },
+    {
+      "id": "money_work",
+      "title": "돈·일",
+      "desc": "돈 버는 방식과 일하는 방식, 돈에 관심이 모이는 해를 알려 드려요.",
+      "access": "paid"
+    },
+    {
+      "id": "lack",
+      "title": "빈자리",
+      "desc": "내 사주에 적은 기운과 그 자리를 채우는 법을 알려 드려요.",
+      "access": "paid"
+    },
+    {
+      "id": "report",
+      "title": "평생 리포트",
+      "desc": "열 해마다 바뀌는 큰 흐름과 앞으로 열 해를 정리해 드려요.",
+      "access": "paid"
+    }
+  ],
+  "ui": {
+    "badge_paid": "유료",
+    "badge_free": "무료",
+    "more": "이어서 보기",
+    "back": "메뉴로",
+    "paywall": "여기부터는 유료 내용이에요.",
+    "local_test_note": "테스트 화면이라 유료 내용도 모두 보여 드려요."
+  },
+  "mapping_rule": "newyear는 newyear-cards. 나머지 유료 카테고리는 보강 전까지 기존 조립 결과를 쓰되 무료 미리보기는 '한 줄로'(있으면)와 첫 문단, 나머지는 paywall 아래. love=생활 연애+리포트 ch3, money_work=생활 돈·일+리포트 ch4·이사이직 해, lack=빈자리, report=리포트 전체, me=기본 풀이+기질, month=이번 달 흐름, manse=만세력 표.",
+  "paid_rule": "실제 결제·잠금은 아직 없음. 로컬 화면은 유료 섹션에 badge와 paywall 문구를 보이고, local_test_note를 한 번 표시한 뒤 전체를 보여 준다.",
+  "changelog": [
+    "v0.1.0: 카테고리 타일 9개, 무료/유료 표시"
+  ]
+}

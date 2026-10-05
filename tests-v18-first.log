@@ -1,0 +1,82 @@
+test_all_25_meets_and_free_paid_lengths (test_v18.NewyearTests.test_all_25_meets_and_free_paid_lengths) ... ok
+test_all_ten_month_texts (test_v18.NewyearTests.test_all_ten_month_texts) ... ok
+test_checker_is_per_section_and_headings_checked (test_v18.NewyearTests.test_checker_is_per_section_and_headings_checked) ... ERROR
+test_default_boundaries (test_v18.NewyearTests.test_default_boundaries) ... ERROR
+test_hash_pins (test_v18.NewyearTests.test_hash_pins) ... ok
+test_held_month_stays_and_boundary_month_is_held (test_v18.NewyearTests.test_held_month_stays_and_boundary_month_is_held) ... ok
+test_parent_and_source_fail_closed (test_v18.NewyearTests.test_parent_and_source_fail_closed) ... ERROR
+test_projection_removes_private_evidence (test_v18.NewyearTests.test_projection_removes_private_evidence) ... ok
+test_twelve_months_and_engine_ten_god (test_v18.NewyearTests.test_twelve_months_and_engine_ten_god) ... ok
+test_v15_dominant_and_immutable_parents (test_v18.NewyearTests.test_v15_dominant_and_immutable_parents) ... ok
+
+======================================================================
+ERROR: test_checker_is_per_section_and_headings_checked (test_v18.NewyearTests.test_checker_is_per_section_and_headings_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18.py", line 115, in test_checker_is_per_section_and_headings_checked
+    self.assertEqual(assemble_year(flow,'peer',[],cards)['status'],'abstain')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\newyear.py", line 146, in assemble_year
+    result.update(status='abstain',sections=[],months=[],body=year_hold(flow)['body'],
+                                                              ^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\newyear.py", line 99, in year_hold
+    body=load_report_cards()['timeline']['general']['year_unavailable']
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'general'
+
+======================================================================
+ERROR: test_default_boundaries (test_v18.NewyearTests.test_default_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\newyear.py", line 161, in build_newyear
+    if flow['status']!='ok': result['tabs'].append(year_hold(flow)); continue
+                                                   ^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\newyear.py", line 99, in year_hold
+    body=load_report_cards()['timeline']['general']['year_unavailable']
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'general'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18.py", line 55, in test_default_boundaries
+    r=build_newyear(dict(self.request,reference_date=term.isoformat()),self.payload,periods=self.periods)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\newyear.py", line 165, in build_newyear
+    result['tabs']=[year_hold(dict(mode=m,reasons=['period_source_unavailable'])) for m in ('year','next_year')]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\newyear.py", line 99, in year_hold
+    body=load_report_cards()['timeline']['general']['year_unavailable']
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'general'
+
+======================================================================
+ERROR: test_parent_and_source_fail_closed (test_v18.NewyearTests.test_parent_and_source_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\newyear.py", line 161, in build_newyear
+    if flow['status']!='ok': result['tabs'].append(year_hold(flow)); continue
+                                                   ^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\newyear.py", line 99, in year_hold
+    body=load_report_cards()['timeline']['general']['year_unavailable']
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'general'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18.py", line 106, in test_parent_and_source_fail_closed
+    self.assertTrue(all(t['status']=='abstain' for t in build_newyear(self.request,p,periods=self.periods)['tabs']))
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\newyear.py", line 165, in build_newyear
+    result['tabs']=[year_hold(dict(mode=m,reasons=['period_source_unavailable'])) for m in ('year','next_year')]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\newyear.py", line 99, in year_hold
+    body=load_report_cards()['timeline']['general']['year_unavailable']
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'general'
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.563s
+
+FAILED (errors=3)

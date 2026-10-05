@@ -16,7 +16,8 @@ const nodes=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element
 const document={getElementById:id=>nodes.get(id),createElement:tag=>new Element(tag)};
 const context=vm.createContext({document,window:{addEventListener(){}},location:{reload(){}},AbortController});
 const zodiacUi=JSON.parse(fs.readFileSync(__dirname+'/../cards/zodiac-cards-draft-v0.1.json','utf8')).ui_text;
-vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(zodiacUi)),context);
+const menu=JSON.parse(fs.readFileSync(__dirname+'/../cards/menu-cards-draft-v0.1.json','utf8'));
+vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(zodiacUi)).replace('__MENU_UI__',JSON.stringify(menu)),context);
 context.synthetic=JSON.parse(fs.readFileSync(0,'utf8'));
 vm.runInContext('show(synthetic); activate(sections.length-1,true);',context);
 const report=context.synthetic.report,body=nodes.get('topic-body');

@@ -1,0 +1,51 @@
+test_actual_menu_dom_and_category_mapping (test_v18.NewyearTests.test_actual_menu_dom_and_category_mapping) ... FAIL
+test_all_25_meets_and_free_paid_lengths (test_v18.NewyearTests.test_all_25_meets_and_free_paid_lengths) ... ok
+test_all_ten_month_texts (test_v18.NewyearTests.test_all_ten_month_texts) ... ok
+test_checker_is_per_section_and_headings_checked (test_v18.NewyearTests.test_checker_is_per_section_and_headings_checked) ... ok
+test_default_boundaries (test_v18.NewyearTests.test_default_boundaries) ... ok
+test_hash_pins (test_v18.NewyearTests.test_hash_pins) ... ok
+test_held_month_stays_and_boundary_month_is_held (test_v18.NewyearTests.test_held_month_stays_and_boundary_month_is_held) ... ok
+test_http_preserves_existing_prose_and_bootstraps_pinned_menu (test_v18.NewyearTests.test_http_preserves_existing_prose_and_bootstraps_pinned_menu) ... ok
+test_parent_and_source_fail_closed (test_v18.NewyearTests.test_parent_and_source_fail_closed) ... ok
+test_projection_removes_private_evidence (test_v18.NewyearTests.test_projection_removes_private_evidence) ... ok
+test_summary_alt_and_24_hour_month_boundaries (test_v18.NewyearTests.test_summary_alt_and_24_hour_month_boundaries) ... ok
+test_twelve_months_and_engine_ten_god (test_v18.NewyearTests.test_twelve_months_and_engine_ten_god) ... ok
+test_v15_dominant_and_immutable_parents (test_v18.NewyearTests.test_v15_dominant_and_immutable_parents) ... ok
+
+======================================================================
+FAIL: test_actual_menu_dom_and_category_mapping (test_v18.NewyearTests.test_actual_menu_dom_and_category_mapping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18.py", line 133, in test_actual_menu_dom_and_category_mapping
+    self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
+AssertionError: 1 != 0 : node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: No empty tab after the entire first paragraph is previewed
+
+false !== true
+
+    at Object.<anonymous> (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18_dom.js:44:25)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.987s
+
+FAILED (failures=1)

@@ -1,0 +1,15 @@
+test_all_25_meets_and_free_paid_lengths (test_v18.NewyearTests.test_all_25_meets_and_free_paid_lengths) ... ok
+test_all_ten_month_texts (test_v18.NewyearTests.test_all_ten_month_texts) ... ok
+test_checker_is_per_section_and_headings_checked (test_v18.NewyearTests.test_checker_is_per_section_and_headings_checked) ... ok
+test_default_boundaries (test_v18.NewyearTests.test_default_boundaries) ... ok
+test_hash_pins (test_v18.NewyearTests.test_hash_pins) ... ok
+test_held_month_stays_and_boundary_month_is_held (test_v18.NewyearTests.test_held_month_stays_and_boundary_month_is_held) ... ok
+test_parent_and_source_fail_closed (test_v18.NewyearTests.test_parent_and_source_fail_closed) ... ok
+test_projection_removes_private_evidence (test_v18.NewyearTests.test_projection_removes_private_evidence) ... ok
+test_twelve_months_and_engine_ten_god (test_v18.NewyearTests.test_twelve_months_and_engine_ten_god) ... ok
+test_v15_dominant_and_immutable_parents (test_v18.NewyearTests.test_v15_dominant_and_immutable_parents) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.541s
+
+OK

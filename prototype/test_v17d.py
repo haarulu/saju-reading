@@ -47,7 +47,8 @@ class ZodiacUiTests(unittest.TestCase):
     def test_shared_markup_and_non_ui_cards_unchanged(self):
         previous='0680a24:'
         old_html=subprocess.check_output(['git','show',previous+'prototype/local_web.html'],cwd=ROOT).decode('utf-8')
-        new_html=(ROOT/'prototype/local_web.html').read_text(encoding='utf-8')
+        # Historical v17d-only delta; v18 explicitly changes the shared menu UI.
+        new_html=subprocess.check_output(['git','show','eb0f842:prototype/local_web.html'],cwd=ROOT).decode('utf-8')
         self.assertEqual(old_html.split('<script nonce=')[0],new_html.split('<script nonce=')[0])
         old=json.loads(subprocess.check_output(['git','show',previous+'cards/zodiac-cards-draft-v0.1.json'],cwd=ROOT))
         # Retain the historical v17d-only delta; v17e checks today's authored additions.
