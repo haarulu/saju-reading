@@ -1,5 +1,5 @@
 """Pinned new-year sections using existing KASI/flow contracts. Memory only."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from types import SimpleNamespace
 import hashlib
 import json
@@ -175,6 +175,13 @@ def project_newyear(result):
         row['year']=(tab.get('period') or {}).get('solar_year')
         row['sections']=[{k:s[k] for k in ('id','access','label','body')} for s in tab['sections']]
         row['months']=[dict(status=m['status'],headline=m['headline'],body=m['body'],
-                            start_date=m['period']['start_date'],end_date=m['period']['end_date']) for m in tab['months']]
+                            start_date=m['period']['start_date'],end_date=m['period']['end_date'],
+                            period_label=month_period_label(m['period'])) for m in tab['months']]
         out['tabs'].append(row)
     return out
+
+
+def month_period_label(period):
+    start=date.fromisoformat(period['start_date'])
+    end=datetime.fromisoformat(period['end_term']['normalized']).date()-timedelta(days=1)
+    return f'{start.month}월 {start.day}일 ~ {end.month}월 {end.day}일'

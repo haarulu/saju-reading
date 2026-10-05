@@ -20,6 +20,7 @@ from reading import active_ten, LEE_METHOD, load_cards
 from zodiac_topics import build_zodiac, load_zodiac_ui
 from category_menu import menu_ui
 from newyear import build_newyear, project_newyear
+from me import build_me, project_me
 
 HOLD='이 부분은 지금 정보로는 판단하지 않아요'
 FLOW_HOLDS={
@@ -184,6 +185,7 @@ def build_response(form,calculate=None):
         report=project_report(build_report(request,output['payload']))
         zodiac=build_zodiac(request,output['payload'])
         newyear=project_newyear(build_newyear(request,output['payload']))
+        me=project_me(build_me(output['payload']))
     # Send no drafts, provenance, input dates, raw traces, or engine exception strings.
     return dict(status='ok' if ok else 'empty',summary=summary(output['payload'],form['unknown_time']),
                 base=dict(status='ok' if ok else 'abstain',body=output['reading']['body'] if ok else HOLD),
@@ -191,7 +193,7 @@ def build_response(form,calculate=None):
                                status=sections.get(k,{}).get('status','abstain'),
                                body=sections[k]['body'] if sections.get(k,{}).get('status')=='ok'
                                else hold_message(sections.get(k,{})))
-                          for k in TOPICS+FLOWS],report=report,zodiac=zodiac,newyear=newyear,
+                          for k in TOPICS+FLOWS],report=report,zodiac=zodiac,newyear=newyear,me=me,
                 disclaimer=load_cards()['required_disclaimer'])
 
 

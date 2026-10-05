@@ -1,0 +1,14 @@
+test_all_ten_days_and_ten_gods (test_v19.MeTests.test_all_ten_days_and_ten_gods) ... ok
+test_existing_selection_and_immutable_cli (test_v19.MeTests.test_existing_selection_and_immutable_cli) ... ok
+test_length_boundaries_and_unit_checks (test_v19.MeTests.test_length_boundaries_and_unit_checks) ... ok
+test_newyear_display_dates_preserve_metadata (test_v19.MeTests.test_newyear_display_dates_preserve_metadata) ... ok
+test_no_current_luck_and_abstained_strength (test_v19.MeTests.test_no_current_luck_and_abstained_strength) ... ok
+test_parent_and_projection (test_v19.MeTests.test_parent_and_projection) ... ok
+test_pin_and_existing_nine (test_v19.MeTests.test_pin_and_existing_nine) ... ok
+test_same_second_omitted_and_relation_priority (test_v19.MeTests.test_same_second_omitted_and_relation_priority) ... ok
+test_unknown_same_and_different_days (test_v19.MeTests.test_unknown_same_and_different_days) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.618s
+
+OK

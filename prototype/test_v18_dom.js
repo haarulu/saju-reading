@@ -33,6 +33,7 @@ for(const id of menu.tiles.map(t=>t.id)){
   assert.equal(text('topic-body').split(menu.ui.local_test_note).length-1,1);
   assert.equal(text('topic-body').split(menu.ui.paywall).length-1,1);
   assert.equal(walk(nodes.get('topic-body')).filter(e=>e.tagName==='tr').length,12);
+  for(const row of context.result.newyear.tabs[1].months)assert.ok(text('topic-body').includes(row.period_label));
   assert.ok(text('category-title').includes(String(context.result.newyear.tabs[1].year)));
   const content=context.result.newyear.tabs[1].sections;
   assert.ok(text('topic-body').indexOf(content.find(s=>s.id==='why').body)<text('topic-body').indexOf(menu.ui.paywall));
@@ -49,7 +50,12 @@ for(const id of menu.tiles.map(t=>t.id)){
   assert.deepEqual(JSON.parse(run("JSON.stringify(sections.find(s=>s.key==='report').chapters.map(c=>c.id))")),['ch4','special']);
   assert.deepEqual(JSON.parse(run("JSON.stringify(sections.find(s=>s.key==='report').chapters[1].items.map(i=>i.id))")),['move_years']);
  }
- if(id==='me')assert.equal(text('base'),context.result.base.body);
+ if(id==='me'){
+  assert.equal(nodes.get('base-section').hidden,true);assert.equal(nodes.get('tabs').hidden,true);
+  assert.ok(text('topic-body').includes(context.result.me.headline));
+  for(const s of context.result.me.sections){assert.ok(text('topic-body').includes(s.label));assert.ok(text('topic-body').includes(s.body));}
+  assert.ok(!text('topic-body').includes('###'));assert.ok(!text('topic-body').includes(menu.ui.paywall));
+ }
  if(nodes.get('tabs').children.length){
   const b=nodes.get('tabs').children[0];b.listeners.keydown({key:'End',preventDefault(){}});
   assert.equal(nodes.get('tabs').children.at(-1).focused,true);

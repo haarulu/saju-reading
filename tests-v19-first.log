@@ -1,0 +1,25 @@
+test_all_ten_days_and_ten_gods (test_v19.MeTests.test_all_ten_days_and_ten_gods) ... FAIL
+test_existing_selection_and_immutable_cli (test_v19.MeTests.test_existing_selection_and_immutable_cli) ... ok
+test_length_boundaries_and_unit_checks (test_v19.MeTests.test_length_boundaries_and_unit_checks) ... ok
+test_newyear_display_dates_preserve_metadata (test_v19.MeTests.test_newyear_display_dates_preserve_metadata) ... ok
+test_no_current_luck_and_abstained_strength (test_v19.MeTests.test_no_current_luck_and_abstained_strength) ... ok
+test_parent_and_projection (test_v19.MeTests.test_parent_and_projection) ... ok
+test_pin_and_existing_nine (test_v19.MeTests.test_pin_and_existing_nine) ... ok
+test_same_second_omitted_and_relation_priority (test_v19.MeTests.test_same_second_omitted_and_relation_priority) ... ok
+test_unknown_same_and_different_days (test_v19.MeTests.test_unknown_same_and_different_days) ... ok
+
+======================================================================
+FAIL: test_all_ten_days_and_ten_gods (test_v19.MeTests.test_all_ten_days_and_ten_gods)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19.py", line 43, in test_all_ten_days_and_ten_gods
+    self.assertEqual(r['status'],'ok',(day,god,r['validation']))
+AssertionError: 'abstain' != 'ok'
+- abstain
++ ok
+ : ('jia', 'shi_shen', {'passed': False, 'length_passed': True, 'character_count': 638, 'minimum': 450, 'maximum': 1100, 'headline_passed': True, 'units': [{'passed': True, 'character_count': 138, 'forbidden_matches': [], 'term_count': 0, 'length_passed': True, 'forbidden_passed': True, 'terms_passed': True, 'questions_passed': True, 'no_hanja': True, 'no_parentheses': True, 'no_numeric_score': True, 'daman_passed': True, 'minute_time_passed': True, 'connector_passed': True, 'endings_passed': True, 'repeated_endings': {}, 'consecutive_endings': [], 'limitation': 'Lexical/template checks, not personality truth or semantic safety proof', 'style_passed': True, 'label_passed': True}, {'passed': True, 'character_count': 138, 'forbidden_matches': [], 'term_count': 0, 'length_passed': True, 'forbidden_passed': True, 'terms_passed': True, 'questions_passed': True, 'no_hanja': True, 'no_parentheses': True, 'no_numeric_score': True, 'daman_passed': True, 'minute_time_passed': True, 'connector_passed': True, 'endings_passed': True, 'repeated_endings': {}, 'consecutive_endings': [], 'limitation': 'Lexical/template checks, not personality truth or semantic safety proof', 'style_passed': True, 'label_passed': True}, {'passed': False, 'character_count': 143, 'forbidden_matches': [], 'term_count': 0, 'length_passed': True, 'forbidden_passed': True, 'terms_passed': True, 'questions_passed': True, 'no_hanja': True, 'no_parentheses': True, 'no_numeric_score': True, 'daman_passed': True, 'minute_time_passed': True, 'connector_passed': True, 'endings_passed': True, 'repeated_endings': {}, 'consecutive_endings': [], 'limitation': 'Lexical/template checks, not personality truth or semantic safety proof', 'style_passed': False, 'label_passed': True}, {'passed': True, 'character_count': 103, 'forbidden_matches': [], 'term_count': 0, 'length_passed': True, 'forbidden_passed': True, 'terms_passed': True, 'questions_passed': True, 'no_hanja': True, 'no_parentheses': True, 'no_numeric_score': True, 'daman_passed': True, 'minute_time_passed': True, 'connector_passed': True, 'endings_passed': True, 'repeated_endings': {}, 'consecutive_endings': [], 'limitation': 'Lexical/template checks, not personality truth or semantic safety proof', 'style_passed': True, 'label_passed': True}, {'passed': True, 'character_count': 63, 'forbidden_matches': [], 'term_count': 0, 'length_passed': True, 'forbidden_passed': True, 'terms_passed': True, 'questions_passed': True, 'no_hanja': True, 'no_parentheses': True, 'no_numeric_score': True, 'daman_passed': True, 'minute_time_passed': True, 'connector_passed': True, 'endings_passed': True, 'repeated_endings': {}, 'consecutive_endings': [], 'limitation': 'Lexical/template checks, not personality truth or semantic safety proof', 'style_passed': True, 'label_passed': True}, {'passed': True, 'character_count': 43, 'forbidden_matches': [], 'term_count': 0, 'length_passed': True, 'forbidden_passed': True, 'terms_passed': True, 'questions_passed': True, 'no_hanja': True, 'no_parentheses': True, 'no_numeric_score': True, 'daman_passed': True, 'minute_time_passed': True, 'connector_passed': True, 'endings_passed': True, 'repeated_endings': {}, 'consecutive_endings': [], 'limitation': 'Lexical/template checks, not personality truth or semantic safety proof', 'style_passed': True, 'label_passed': True}]})
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.577s
+
+FAILED (failures=1)
