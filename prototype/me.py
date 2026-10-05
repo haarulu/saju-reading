@@ -7,14 +7,26 @@ from reading import MATERIALS, STEMS, assemble, first_sentence, variant
 from topics import check_topic
 from report import HOLD, FLOW_FORBIDDEN
 
-ME_HASH='5b188cc366a3c4445ec40de13a7c93c0332c40e86e73b4fb8d96dfbfd0cf9dfc'
+ME_HASH='0b8a29aa54aa4bc0bf99a2565de4f0f98b1a82b6a9e53a336c0fbe70d5e33699'
 RELATIONS=('stem_combination_day_master','branch_clash','branch_punishment')
+
+
+class MeCardError(ValueError):
+    pass
 
 
 def load_me_cards():
     raw=(MATERIALS/'me-cards-draft-v0.1.json').read_bytes()
-    if hashlib.sha256(raw).hexdigest()!=ME_HASH: raise ValueError('Me card hash mismatch')
+    if hashlib.sha256(raw).hexdigest()!=ME_HASH: raise MeCardError('Me card hash mismatch')
     return json.loads(raw.decode('utf-8'))
+
+
+def me_time_label(label):
+    # Only this category changes midnight wording; preserve the reading labels.
+    if re.match(r'^오전 12시(?! \d+분)',label):
+        label=re.sub(r'^오전 12시','자정',label)
+        label=re.sub(r'부터 (\d+시)',r'부터 오전 \1',label)
+    return label
 
 
 def select_me(payload):
@@ -40,7 +52,7 @@ def select_me(payload):
     if base.get('mode')=='day_candidates':
         for group in base['day_candidates']:
             for label in group['interval_labels']:
-                s['portraits'].append(dict(day=STEMS[group['day_pillar']['stem_index0']],label=label))
+                s['portraits'].append(dict(day=STEMS[group['day_pillar']['stem_index0']],label=me_time_label(label)))
     else:
         days=[c['pillars']['day']['stem_index0'] for c in candidates]
         if len(set(days))==1: s['portraits']=[dict(day=STEMS[days[0]],label='')]
@@ -57,6 +69,7 @@ def check_me(sections,headline,unknown,*,cards=None):
         body=s['body']
         # Only this exact, pinned flow fragment gets the approved numeric exception.
         if s.get('id')=='flow' and body in cards['flow'].values(): body=body.replace('10년','열 해')
+        body='\n\n'.join(filter(None,[s.get('notice',''),body]))
         check=check_topic(body,0,10000)
         label=s['label']
         if s.get('id')=='flow' and label=='지금 지나는 10년': label=label.replace('10년','열 해')
@@ -75,9 +88,11 @@ def check_me(sections,headline,unknown,*,cards=None):
                 headline_passed=headline_ok,units=units)
 
 
-def section_text(section):
-    if 'paragraphs' not in section: return section['body']
-    return '\n\n'.join((p['label']+'\n' if p['label'] else '')+p['body'] for p in section['paragraphs'])
+def section_text(section,include_notice=True):
+    body=section['body']
+    if 'paragraphs' in section:
+        body='\n\n'.join((p['label']+'\n' if p['label'] else '')+p['body'] for p in section['paragraphs'])
+    return '\n\n'.join(filter(None,[section.get('notice','') if include_notice else '',body]))
 
 
 def assemble_me(selection,cards=None):
@@ -120,10 +135,13 @@ def assemble_me(selection,cards=None):
         body=re.sub(r'\{([^}]+)\}',lambda m:values[m[1]],template)
         body=' '.join(body.split())
         if body: sections.append(dict(id=('person','shine','tangle','flow','practice')[index-1],label=label,body=body))
+    if s['unknown'] and len({p['day'] for p in s['portraits']})>1:
+        sections[0]['notice']=text('time_unknown_note')
     check=check_me(sections,headline,s['unknown'],cards=cards)
     pieces=[cards['layout'].split('\n\n')[0].replace('{first.headline}',headline)] if headline else []
     for section in sections:
-        pieces.append('### '+section['label']+'\n'+section_text(section))
+        if section.get('notice'): pieces.append(section['notice'])
+        pieces.append('### '+section['label']+'\n'+section_text(section,include_notice=False))
     draft='\n\n'.join(pieces)
     ready=any(x['id'] in ('portrait','person') for x in sections) and check['passed']
     return dict(status='ok' if ready else 'abstain',body=draft if ready else HOLD,draft_body=draft,

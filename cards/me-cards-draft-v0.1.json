@@ -1,6 +1,6 @@
 {
   "schema": "saju-me-cards",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-10-05",
   "review_status": "draft",
   "category": "me",
@@ -26,9 +26,10 @@
   "layout": "**한 줄로:** {first.headline}\n\n### 타고난 바탕\n{day_master} {element_balance}\n\n### 이런 사람이에요\n{first.light} 그러면서도 {second.also}\n\n### 이럴 때 빛나요\n{first.shine} {relation_shine} {strength}\n\n### 이럴 때 꼬여요\n{first.tangle} {relation_tangle}\n\n### 지금 지나는 10년\n{flow}\n\n### 해 볼 것\n{first.practice}",
   "rules": {
     "omit": "값이 없거나 보류된 조각은 문장째 생략하고 빈 섹션은 제목까지 생략. 단 '타고난 바탕'과 '이런 사람이에요'가 모두 없으면 페이지 전체를 기존 보류 문구로.",
-    "time_unknown": "기존 reading-cards assembly.time_unknown_layout 원칙 적용: 일간이 후보마다 다르면 후보 구간별 '타고난 바탕' 문단만 따로 보여 주고, 나머지 섹션은 모든 후보에 같은 값일 때만 표시.",
+    "time_unknown": "기존 reading-cards assembly.time_unknown_layout 원칙 적용: 일간이 후보마다 다르면 후보 구간별 '타고난 바탕' 문단만 따로 보여 주고, 나머지 섹션은 모든 후보에 같은 값일 때만 표시. 이 경우 '타고난 바탕' 위에 time_unknown_note를 한 번 표시한다.",
     "length": "본문(헤드라인·소제목 제외) 450~1100자, Python len. 시각 미상은 하한 250.",
-    "check_unit": "섹션 하나가 검사 단위. 헤드라인은 금지어·숫자 검사만. 승인된 '10년'만 숫자 예외."
+    "check_unit": "섹션 하나가 검사 단위. 헤드라인은 금지어·숫자 검사만. 승인된 '10년'만 숫자 예외.",
+    "time_label": "후보 구간 라벨의 0시는 '오전 12시' 대신 '자정'으로 표시한다(예: '자정부터 오전 12시 44분 무렵 사이에 태어났다면,'). 이 카테고리 화면에만 적용, 기존 reading-cards 라벨 규칙과 골든은 그대로."
   },
   "day_master": {
     "jia": "타고난 바탕은 곧게 뻗은 큰 나무에 비유해요. 한번 정한 방향은 쉽게 바꾸지 않고, 시간이 걸려도 꾸준히 밀고 나가요. 친구들 사이에서 '그래도 저 사람은 끝까지 한다'는 말을 듣는 쪽이에요.",
@@ -190,6 +191,8 @@
   },
   "required_disclaimer": "전통 명리 해석을 바탕으로 한 자기 성찰용 풀이이며 성격이나 미래를 증명하지 않습니다.",
   "changelog": [
+    "v0.1.1: 시각 미상일 때 안내 문장(time_unknown_note), 0시 라벨을 '자정'으로",
     "v0.1.0: '나는 어떤 사람' 카테고리 전용 카드. 비유 뒤 뜻풀이, '결' 금지, 생활 장면, 한 줄로→타고난 바탕→이런 사람→빛날 때→꼬일 때→지금 10년→해 볼 것 구조"
-  ]
+  ],
+  "time_unknown_note": "태어난 시각을 넣으면 성격과 강점, 꼬이기 쉬운 점까지 더 자세히 알려 드릴게요."
 }

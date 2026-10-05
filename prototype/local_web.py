@@ -20,7 +20,7 @@ from reading import active_ten, LEE_METHOD, load_cards
 from zodiac_topics import build_zodiac, load_zodiac_ui
 from category_menu import menu_ui
 from newyear import build_newyear, project_newyear
-from me import build_me, project_me
+from me import build_me, project_me, MeCardError
 
 HOLD='이 부분은 지금 정보로는 판단하지 않아요'
 FLOW_HOLDS={
@@ -249,7 +249,8 @@ class Handler(BaseHTTPRequestHandler):
     def send_error(self,code,message=None,explain=None):
         messages={400:'입력 형식을 확인해 주세요.',403:'화면 연결 정보가 만료되었거나 요청이 허용되지 않았어요. 화면을 새로 열어 주세요.',
                   413:'입력 크기가 허용 범위를 넘었어요.',415:'지원하지 않는 요청 형식이에요.',
-                  500:'로컬 계산 중 오류가 났어요. 다시 시도해 주세요.'}
+                  500:'로컬 계산 중 오류가 났어요. 다시 시도해 주세요.',
+                  503:'풀이 카드 버전 확인이 필요해요. 입력 문제가 아니에요. 카드 반영 후 화면을 새로 열어 주세요.'}
         self.reply(code,json.dumps(dict(error=messages.get(code,'요청한 화면을 찾거나 처리할 수 없어요.')),ensure_ascii=False).encode())
 
     def valid_host(self):
@@ -290,18 +291,21 @@ class Handler(BaseHTTPRequestHandler):
         try:
             with contextlib.redirect_stdout(cli.Discard()),contextlib.redirect_stderr(cli.Discard()):
                 raw=self.rfile.read(size)
-                if len(raw)!=size: raise ValueError('incomplete')
-                form=json.loads(raw)
+                if len(raw)!=size: raise cli.InputError('incomplete')
+                try: form=json.loads(raw)
+                except (ValueError,UnicodeError): raise cli.InputError('Invalid JSON') from None
                 if self.path=='/api/zodiac':
-                    if form!={}: raise ValueError('No input accepted')
+                    if form!={}: raise cli.InputError('No input accepted')
                     response=build_zodiac()
                 else: response=self.server.renderer(form)
                 body=json.dumps(response,ensure_ascii=False).encode()
             self.reply(200,body)
         except FormError as error:
             self.reply(400,json.dumps(dict(error=FIELD_ERRORS[error.field],field=error.field),ensure_ascii=False).encode())
-        except (cli.InputError,ValueError,TypeError):
+        except cli.InputError:
             self.send_error(400)
+        except MeCardError:
+            self.send_error(503)
         except Exception:
             self.send_error(500)
 

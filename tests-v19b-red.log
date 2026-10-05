@@ -1,0 +1,75 @@
+test_approved_pin (test_v19b.MeRefreshTests.test_approved_pin) ... ERROR
+test_card_mismatch_is_not_input_error_and_is_private (test_v19b.MeRefreshTests.test_card_mismatch_is_not_input_error_and_is_private) ... FAIL
+test_internal_errors_are_not_input_errors (test_v19b.MeRefreshTests.test_internal_errors_are_not_input_errors) ... FAIL
+test_invalid_input_still_has_field_error (test_v19b.MeRefreshTests.test_invalid_input_still_has_field_error) ... ok
+test_known_and_unknown_same_day_have_no_note (test_v19b.MeRefreshTests.test_known_and_unknown_same_day_have_no_note) ... ok
+test_midnight_label_only_changes_exact_zero (test_v19b.MeRefreshTests.test_midnight_label_only_changes_exact_zero) ... ERROR
+test_notice_is_checked_and_counted (test_v19b.MeRefreshTests.test_notice_is_checked_and_counted) ... FAIL
+test_synthetic_endpoint_success (test_v19b.MeRefreshTests.test_synthetic_endpoint_success) ... FAIL
+test_unknown_note_once_before_portrait_without_changing_reading (test_v19b.MeRefreshTests.test_unknown_note_once_before_portrait_without_changing_reading) ... FAIL
+
+======================================================================
+ERROR: test_approved_pin (test_v19b.MeRefreshTests.test_approved_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19b.py", line 21, in test_approved_pin
+    self.assertEqual(me.load_me_cards()['version'],'0.1.1')
+                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\me.py", line 16, in load_me_cards
+    if hashlib.sha256(raw).hexdigest()!=ME_HASH: raise ValueError('Me card hash mismatch')
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Me card hash mismatch
+
+======================================================================
+ERROR: test_midnight_label_only_changes_exact_zero (test_v19b.MeRefreshTests.test_midnight_label_only_changes_exact_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19b.py", line 48, in test_midnight_label_only_changes_exact_zero
+    for label,want in cases.items(): self.assertEqual(me.me_time_label(label),want)
+                                                      ^^^^^^^^^^^^^^^^
+AttributeError: module 'me' has no attribute 'me_time_label'
+
+======================================================================
+FAIL: test_card_mismatch_is_not_input_error_and_is_private (test_v19b.MeRefreshTests.test_card_mismatch_is_not_input_error_and_is_private)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19b.py", line 69, in test_card_mismatch_is_not_input_error_and_is_private
+    self.assertEqual(status,503)
+AssertionError: 400 != 503
+
+======================================================================
+FAIL: test_internal_errors_are_not_input_errors (test_v19b.MeRefreshTests.test_internal_errors_are_not_input_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19b.py", line 79, in test_internal_errors_are_not_input_errors
+    self.assertEqual(status,500)
+AssertionError: 400 != 500
+
+======================================================================
+FAIL: test_notice_is_checked_and_counted (test_v19b.MeRefreshTests.test_notice_is_checked_and_counted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19b.py", line 53, in test_notice_is_checked_and_counted
+    self.assertEqual(check['character_count'],259)
+AssertionError: 250 != 259
+
+======================================================================
+FAIL: test_synthetic_endpoint_success (test_v19b.MeRefreshTests.test_synthetic_endpoint_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19b.py", line 60, in test_synthetic_endpoint_success
+    self.assertEqual(status,200,raw)
+AssertionError: 400 != 200 : b'{"error": "\xec\x9e\x85\xeb\xa0\xa5 \xed\x98\x95\xec\x8b\x9d\xec\x9d\x84 \xed\x99\x95\xec\x9d\xb8\xed\x95\xb4 \xec\xa3\xbc\xec\x84\xb8\xec\x9a\x94."}'
+
+======================================================================
+FAIL: test_unknown_note_once_before_portrait_without_changing_reading (test_v19b.MeRefreshTests.test_unknown_note_once_before_portrait_without_changing_reading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19b.py", line 27, in test_unknown_note_once_before_portrait_without_changing_reading
+    self.assertEqual(result['draft_body'].count(note),1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.530s
+
+FAILED (failures=5, errors=2)

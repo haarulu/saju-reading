@@ -15,7 +15,7 @@ class MeTests(unittest.TestCase):
         self.cards=load_me_cards()
 
     def test_pin_and_existing_nine(self):
-        self.assertEqual(self.cards['version'],'0.1.0')
+        self.assertEqual(self.cards['version'],'0.1.1')
         with patch('me.ME_HASH','bad'),self.assertRaises(ValueError): load_me_cards()
         import subprocess
         names=['reading-cards-draft-v0.3','topic-cards-draft-v0.1','life-topic-cards-draft-v0.1',

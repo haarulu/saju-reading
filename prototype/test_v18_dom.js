@@ -64,6 +64,12 @@ for(const id of menu.tiles.map(t=>t.id)){
 }
 // DOM copy does not mutate the original response, so previews remain complete on revisit.
 run("openCategory('love')");const preview=text('preview-body');run("showMenu();openCategory('love')");assert.equal(text('preview-body'),preview);
+// Card-provided unknown-time notice appears once, above the portrait heading.
+context.unknownMe={status:'ok',headline:'',sections:[{label:'타고난 바탕',notice:'합성 안내예요.',paragraphs:[{label:'자정부터 오전 12시 44분 무렵 사이에 태어났다면,',body:'합성 본문이에요.'}]}]};
+run("renderMe($('topic-body'),unknownMe)");
+assert.equal(text('topic-body').split('합성 안내예요.').length-1,1);
+assert.ok(text('topic-body').indexOf('합성 안내예요.')<text('topic-body').indexOf('타고난 바탕'));
+assert.ok(text('topic-body').includes('자정부터 오전 12시 44분'));
 run('clearAll()');assert.equal(run('cachedReading'),null);assert.equal(text('topic-body'),'');assert.equal(text('preview-body'),'');
 assert.ok(!/innerHTML|localStorage|sessionStorage|document.cookie|console.log/.test(html));
 console.log('PASS: nine tiles, mapping, paid/free, preview, yearly default, twelve rows, keyboard, back, clear');

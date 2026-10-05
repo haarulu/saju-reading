@@ -1,0 +1,25 @@
+test_all_ten_days_and_ten_gods (test_v19.MeTests.test_all_ten_days_and_ten_gods) ... ok
+test_existing_selection_and_immutable_cli (test_v19.MeTests.test_existing_selection_and_immutable_cli) ... ok
+test_length_boundaries_and_unit_checks (test_v19.MeTests.test_length_boundaries_and_unit_checks) ... ok
+test_newyear_display_dates_preserve_metadata (test_v19.MeTests.test_newyear_display_dates_preserve_metadata) ... ok
+test_no_current_luck_and_abstained_strength (test_v19.MeTests.test_no_current_luck_and_abstained_strength) ... ok
+test_only_existing_selected_relations_and_candidate_agreement (test_v19.MeTests.test_only_existing_selected_relations_and_candidate_agreement) ... ok
+test_parent_and_projection (test_v19.MeTests.test_parent_and_projection) ... ok
+test_pin_and_existing_nine (test_v19.MeTests.test_pin_and_existing_nine) ... ok
+test_same_second_omitted_and_relation_priority (test_v19.MeTests.test_same_second_omitted_and_relation_priority) ... ok
+test_unknown_same_and_different_days (test_v19.MeTests.test_unknown_same_and_different_days) ... ok
+test_approved_pin (test_v19b.MeRefreshTests.test_approved_pin) ... ok
+test_card_mismatch_is_not_input_error_and_is_private (test_v19b.MeRefreshTests.test_card_mismatch_is_not_input_error_and_is_private) ... ok
+test_internal_errors_are_not_input_errors (test_v19b.MeRefreshTests.test_internal_errors_are_not_input_errors) ... ok
+test_invalid_input_still_has_field_error (test_v19b.MeRefreshTests.test_invalid_input_still_has_field_error) ... ok
+test_known_and_unknown_same_day_have_no_note (test_v19b.MeRefreshTests.test_known_and_unknown_same_day_have_no_note) ... ok
+test_malformed_json_is_input_error_without_rendering (test_v19b.MeRefreshTests.test_malformed_json_is_input_error_without_rendering) ... ok
+test_midnight_label_only_changes_exact_zero (test_v19b.MeRefreshTests.test_midnight_label_only_changes_exact_zero) ... ok
+test_notice_is_checked_and_counted (test_v19b.MeRefreshTests.test_notice_is_checked_and_counted) ... ok
+test_synthetic_endpoint_success (test_v19b.MeRefreshTests.test_synthetic_endpoint_success) ... ok
+test_unknown_note_once_before_portrait_without_changing_reading (test_v19b.MeRefreshTests.test_unknown_note_once_before_portrait_without_changing_reading) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.298s
+
+OK
