@@ -15,7 +15,7 @@ const document={getElementById:id=>nodes.get(id),createElement:tag=>new Element(
 const context=vm.createContext({document,window:{addEventListener(){}},location:{reload(){}},AbortController});
 const ui=JSON.parse(fs.readFileSync(__dirname+'/../cards/zodiac-cards-draft-v0.1.json','utf8')).ui_text;
 const menu=JSON.parse(fs.readFileSync(__dirname+'/../cards/menu-cards-draft-v0.1.json','utf8'));
-vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(ui)).replace('__MENU_UI__',JSON.stringify(menu)),context);
+vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(ui)).replace('__MENU_UI__',JSON.stringify(menu)).replace('__MANSE_UI__',fs.readFileSync(__dirname+'/../cards/manse-cards-draft-v0.1.json','utf8')),context);
 context.catalog=JSON.parse(fs.readFileSync(0,'utf8'));
 const run=code=>vm.runInContext(code,context),walk=e=>[e,...e.children.flatMap(walk)];
 const body=nodes.get('topic-body');
@@ -46,7 +46,7 @@ assert.equal(prevented,true);assert.equal(buttons[11].focused,true);
 context.catalog.selected='wu';
 context.result={summary:{pillars:[]},base:{body:'합성 기본'},sections:[{key:'love',label:'연애',tab_label:'연애',status:'ok',body:'합성 연애'}],disclaimer:'합성 사주 면책',zodiac:context.catalog};
 run('show(result);activate(1,true)');
-assert.equal(nodes.get('summary-section').hidden,false);
+assert.equal(nodes.get('summary-section').hidden,true); // v20b: manse is now a separate category.
 assert.equal(nodes.get('disclaimer').hidden,true);
 assert.equal(walk(body).find(e=>e.tagName==='button'&&e.attrs['aria-pressed']==='true').textContent,'말띠');
 assert.ok(!body.textContent.includes('합성 사주 면책'));

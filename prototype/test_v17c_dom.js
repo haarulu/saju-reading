@@ -13,7 +13,7 @@ const context=vm.createContext({document:{getElementById:id=>nodes.get(id),creat
 const data=JSON.parse(fs.readFileSync(0,'utf8')),source=data.source,annual=source.yearly['2027'];context.catalog=data.catalog;
 const ui=source.ui_text;
 const menu=JSON.parse(fs.readFileSync(__dirname+'/../cards/menu-cards-draft-v0.1.json','utf8'));
-vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(ui)).replace('__MENU_UI__',JSON.stringify(menu)),context);
+vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(ui)).replace('__MENU_UI__',JSON.stringify(menu)).replace('__MANSE_UI__',fs.readFileSync(__dirname+'/../cards/manse-cards-draft-v0.1.json','utf8')),context);
 const run=code=>vm.runInContext(code,context),walk=e=>e.hidden?[]:[e,...e.children.flatMap(walk)];
 const report=fs.readFileSync(__dirname+'/../REPORT-v17d.md','utf8');
 const expandedReport=fs.readFileSync(__dirname+'/../REPORT-v17e.md','utf8');

@@ -48,11 +48,12 @@ class WebTests(unittest.TestCase):
         self.assertIn('.corrections{font-size:var(--fine);',html)
         self.assertIn('--small:.875rem; --normal:1rem; --body:1.125rem;',html)
         self.assertIn('.prose{font-family:var(--reading);font-size:var(--body);',html)
-        self.assertIn("'개수는 세력이나 용신 판정이 아닙니다. 날짜 경계는 엔진 정책을 따릅니다.',info",html)
+        self.assertNotIn('function renderSummary(',html)
+        self.assertIn("mountManse($('summary'),result.manse)",html)
 
     def test_strength_heading_is_plain_but_method_is_preserved(self):
         html=Path(__file__).with_name('local_web.html').read_text(encoding='utf-8')
-        self.assertIn("node('h3','기운의 강약',strength)",html)
+        self.assertIn("$('summary-title').textContent=MANSE_UI.labels.page_title",html)
         self.assertNotIn("node('h3',s.strength_method,strength)",html)
         self.assertEqual(summary(fixtures()['ordinary'],False)['strength_method'],
                          '이재승(2019) 표2 기준 판정')

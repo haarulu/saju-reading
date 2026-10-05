@@ -17,7 +17,7 @@ const document={getElementById:id=>nodes.get(id),createElement:tag=>new Element(
 const context=vm.createContext({document,window:{addEventListener(){}},location:{reload(){}},AbortController});
 const zodiacUi=JSON.parse(fs.readFileSync(__dirname+'/../cards/zodiac-cards-draft-v0.1.json','utf8')).ui_text;
 const menu=JSON.parse(fs.readFileSync(__dirname+'/../cards/menu-cards-draft-v0.1.json','utf8'));
-vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(zodiacUi)).replace('__MENU_UI__',JSON.stringify(menu)),context);
+vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].replace('__ZODIAC_UI__',JSON.stringify(zodiacUi)).replace('__MENU_UI__',JSON.stringify(menu)).replace('__MANSE_UI__',fs.readFileSync(__dirname+'/../cards/manse-cards-draft-v0.1.json','utf8')),context);
 context.synthetic=JSON.parse(fs.readFileSync(0,'utf8'));
 vm.runInContext('show(synthetic); activate(sections.length-1,true);',context);
 const report=context.synthetic.report,body=nodes.get('topic-body');

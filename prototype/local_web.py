@@ -21,6 +21,8 @@ from zodiac_topics import build_zodiac, load_zodiac_ui
 from category_menu import menu_ui, display_fragments
 from newyear import build_newyear, project_newyear
 from me import build_me, project_me, MeCardError
+from manse import (build_manse, render_manse, calendar_data, render_calendar,
+                   load_manse_cards, ManseCardError, CalendarRangeError, project_markup)
 
 HOLD='이 부분은 지금 정보로는 판단하지 않아요'
 FLOW_HOLDS={
@@ -186,7 +188,9 @@ def build_response(form,calculate=None):
         zodiac=build_zodiac(request,output['payload'])
         newyear=project_newyear(build_newyear(request,output['payload']))
         me=project_me(build_me(output['payload']))
-    # Send no drafts, provenance, input dates, raw traces, or engine exception strings.
+        manse=project_markup(render_manse(build_manse(request,output['payload'],
+                           city=None if form['city']=='custom' else form['city'])))
+    # Manse explicitly displays birth values in memory; no raw traces, drafts or exception strings.
     return dict(status='ok' if ok else 'empty',summary=summary(output['payload'],form['unknown_time']),
                 base=dict(status='ok' if ok else 'abstain',body=output['reading']['body'] if ok else HOLD),
                 sections=[dict(key=k,label=sections.get(k,{}).get('label',LABELS[k]),tab_label=LABELS[k],
@@ -194,7 +198,7 @@ def build_response(form,calculate=None):
                                display_fragments=display_fragments(sections.get(k,{})),
                                body=sections[k]['body'] if sections.get(k,{}).get('status')=='ok'
                                else hold_message(sections.get(k,{})))
-                          for k in TOPICS+FLOWS],report=report,zodiac=zodiac,newyear=newyear,me=me,
+                          for k in TOPICS+FLOWS],report=report,zodiac=zodiac,newyear=newyear,me=me,manse=manse,
                 disclaimer=load_cards()['required_disclaimer'])
 
 
@@ -263,6 +267,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             ui=json.dumps(load_zodiac_ui(),ensure_ascii=False)
             menu=json.dumps(menu_ui(),ensure_ascii=False)
+            manse=json.dumps({k:v for k,v in load_manse_cards().items()
+                              if k in ('labels','help','notes','status','required_disclaimer')},ensure_ascii=False)
         except (OSError,ValueError,KeyError,TypeError):
             return self.send_error(500)
         # Only public card copy, never user input; prevent script-element breakouts.
@@ -270,11 +276,13 @@ class Handler(BaseHTTPRequestHandler):
                              ('\u2028',r'\u2028'),('\u2029',r'\u2029')):
             ui=ui.replace(char,escaped)
             menu=menu.replace(char,escaped)
+            manse=manse.replace(char,escaped)
         page=Path(__file__).with_name('local_web.html').read_text(encoding='utf-8')
         options=''.join(f'<option value="{html.escape(k)}">{k} · {v:.2f}° (근사값)</option>' for k,v in CITIES.items())
         page=page.replace('__CITIES__',options).replace('__TODAY__',cli.today_korea()).replace('__TOKEN__',self.server.token)
         page=page.replace('__ZODIAC_UI__',ui)
         page=page.replace('__MENU_UI__',menu)
+        page=page.replace('__MANSE_UI__',manse)
         self.reply(200,page.encode(),'text/html; charset=utf-8')
 
     def do_POST(self):
@@ -282,7 +290,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         if not secrets.compare_digest(self.headers.get('X-Local-Token',''),self.server.token):
             return self.send_error(403)
-        if self.path not in ('/api/reading','/api/zodiac'): return self.send_error(404)
+        if self.path not in ('/api/reading','/api/zodiac','/api/manse-calendar'): return self.send_error(404)
         if self.headers.get_content_type()!='application/json': return self.send_error(415)
         lengths=self.headers.get_all('Content-Length') or []
         if self.headers.get('Transfer-Encoding') or len(lengths)!=1 or not lengths[0].isdigit():
@@ -298,6 +306,13 @@ class Handler(BaseHTTPRequestHandler):
                 if self.path=='/api/zodiac':
                     if form!={}: raise cli.InputError('No input accepted')
                     response=build_zodiac()
+                elif self.path=='/api/manse-calendar':
+                    if not isinstance(form,dict) or set(form)!={'year','month'}:
+                        raise cli.InputError('Invalid calendar request')
+                    cli.load_engine()
+                    try: data=calendar_data(form['year'],form['month'])
+                    except CalendarRangeError: raise cli.InputError('Calendar outside range') from None
+                    response=dict(tree=project_markup(render_calendar(data)))
                 else: response=self.server.renderer(form)
                 body=json.dumps(response,ensure_ascii=False).encode()
             self.reply(200,body)
@@ -305,7 +320,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(400,json.dumps(dict(error=FIELD_ERRORS[error.field],field=error.field),ensure_ascii=False).encode())
         except cli.InputError:
             self.send_error(400)
-        except MeCardError:
+        except (MeCardError,ManseCardError):
             self.send_error(503)
         except Exception:
             self.send_error(500)

@@ -1,0 +1,577 @@
+test_abstained_parent_not_resurrected (test_reading.ReadingTests.test_abstained_parent_not_resurrected) ... ok
+test_clash_priority_and_question_kind (test_reading.ReadingTests.test_clash_priority_and_question_kind) ... ok
+test_five_only_does_not_infer_ten_from_hidden_stems (test_reading.ReadingTests.test_five_only_does_not_infer_ten_from_hidden_stems) ... ok
+test_four_goldens_are_deterministic_and_traceable (test_reading.ReadingTests.test_four_goldens_are_deterministic_and_traceable) ... ok
+test_four_strength_categories_remain_separate (test_reading.ReadingTests.test_four_strength_categories_remain_separate) ... ok
+test_historical_parent_abstention (test_reading.ReadingTests.test_historical_parent_abstention) ... ok
+test_inactive_ten_god_not_used (test_reading.ReadingTests.test_inactive_ten_god_not_used) ... ok
+test_luck_parent_and_interval_abstention (test_reading.ReadingTests.test_luck_parent_and_interval_abstention) ... ok
+test_material_hashes_verified (test_reading.ReadingTests.test_material_hashes_verified) ... ok
+test_missing_card_omits_instead_of_fabricating (test_reading.ReadingTests.test_missing_card_omits_instead_of_fabricating) ... ok
+test_missing_luck_candidate_omits_flow (test_reading.ReadingTests.test_missing_luck_candidate_omits_flow) ... ok
+test_optional_reference_failure_preserves_natal (test_reading.ReadingTests.test_optional_reference_failure_preserves_natal) ... ok
+test_ordinary_length (test_reading.ReadingTests.test_ordinary_length) ... ok
+test_pointer_tampering_rejected (test_reading.ReadingTests.test_pointer_tampering_rejected) ... ok
+test_same_element_intro_particle_for_all_card_names (test_reading.ReadingTests.test_same_element_intro_particle_for_all_card_names) ... ok
+test_strength_abstention_and_method (test_reading.ReadingTests.test_strength_abstention_and_method) ... ok
+test_tampering_and_forbidden_text_rejected (test_reading.ReadingTests.test_tampering_and_forbidden_text_rejected) ... ok
+test_term_occurrences_and_fullwidth_parentheses (test_reading.ReadingTests.test_term_occurrences_and_fullwidth_parentheses) ... ok
+test_transition_day_omitted (test_reading.ReadingTests.test_transition_day_omitted) ... ok
+test_unavailable_input_no_padding (test_reading.ReadingTests.test_unavailable_input_no_padding) ... ok
+test_unknown_day_is_not_arbitrarily_fixed (test_reading.ReadingTests.test_unknown_day_is_not_arbitrarily_fixed) ... ok
+test_v07_golden_quality_baseline (test_reading.ReadingTests.test_v07_golden_quality_baseline) ... ok
+test_withheld_modules_never_feed_text (test_reading.ReadingTests.test_withheld_modules_never_feed_text) ... ok
+test_abstained_parent_stays_abstained_even_with_multiple_days (test_v02.RevisionTests.test_abstained_parent_stays_abstained_even_with_multiple_days) ... ok
+test_aggregate_strength_is_not_rescored_for_day_groups (test_v02.RevisionTests.test_aggregate_strength_is_not_rescored_for_day_groups) ... ok
+test_combination_claim_needs_real_day_endpoint (test_v02.RevisionTests.test_combination_claim_needs_real_day_endpoint) ... ok
+test_coverage_does_not_count_duplicate_interval (test_v02.RevisionTests.test_coverage_does_not_count_duplicate_interval) ... ok
+test_coverage_overlap_abstains_not_probability (test_v02.RevisionTests.test_coverage_overlap_abstains_not_probability) ... ok
+test_day_combination_used_only_if_observed (test_v02.RevisionTests.test_day_combination_used_only_if_observed) ... ok
+test_equal_luck_themes_keep_two_sources_without_repeating_phrase (test_v02.RevisionTests.test_equal_luck_themes_keep_two_sources_without_repeating_phrase) ... ok
+test_fake_percentage_and_score_rejected (test_v02.RevisionTests.test_fake_percentage_and_score_rejected) ... ok
+test_image_full_phrase_only_once (test_v02.RevisionTests.test_image_full_phrase_only_once) ... ok
+test_missing_intervals_cannot_get_percentage (test_v02.RevisionTests.test_missing_intervals_cannot_get_percentage) ... ok
+test_no_developer_phrases_or_unrelated_closing (test_v02.RevisionTests.test_no_developer_phrases_or_unrelated_closing) ... ok
+test_no_representative_hour_inside_large_group (test_v02.RevisionTests.test_no_representative_hour_inside_large_group) ... ok
+test_normal_lower_bound_is_400 (test_v02.RevisionTests.test_normal_lower_bound_is_400) ... ok
+test_unknown_groups_and_coverage (test_v02.RevisionTests.test_unknown_groups_and_coverage) ... ok
+test_wall_clock_gap_is_not_added_to_denominator (test_v02.RevisionTests.test_wall_clock_gap_is_not_added_to_denominator) ... ok
+test_abstained_parent_does_not_select_balance (test_v03.V03Tests.test_abstained_parent_does_not_select_balance) ... ok
+test_balance_is_last_and_at_most_one (test_v03.V03Tests.test_balance_is_last_and_at_most_one) ... ok
+test_card_version (test_v03.V03Tests.test_card_version) ... ok
+test_clear_closing_and_no_connector (test_v03.V03Tests.test_clear_closing_and_no_connector) ... ok
+test_disjoint_intervals_not_filled_in (test_v03.V03Tests.test_disjoint_intervals_not_filled_in) ... ok
+test_dominant_beats_missing (test_v03.V03Tests.test_dominant_beats_missing) ... ok
+test_element_selection (test_v03.V03Tests.test_element_selection) ... ok
+test_missing_counts_do_not_mean_zero (test_v03.V03Tests.test_missing_counts_do_not_mean_zero) ... ok
+test_time_label_tampering_and_health_rejected (test_v03.V03Tests.test_time_label_tampering_and_health_rejected) ... ok
+test_two_dominant_elements_use_approved_pair (test_v03.V03Tests.test_two_dominant_elements_use_approved_pair) ... ok
+test_unknown_uses_card_time_label_not_percentage (test_v03.V03Tests.test_unknown_uses_card_time_label_not_percentage) ... ok
+test_unsupported_method_no_new_force_inference (test_v03.V03Tests.test_unsupported_method_no_new_force_inference) ... ok
+test_all_ten_pair_cards_and_order (test_v04.V04Tests.test_all_ten_pair_cards_and_order) ... ok
+test_all_three_length_steps_in_order (test_v04.V04Tests.test_all_three_length_steps_in_order) ... ok
+test_card_pin_and_version (test_v04.V04Tests.test_card_pin_and_version) ... ok
+test_checker_additions_independently_reported (test_v04.V04Tests.test_checker_additions_independently_reported) ... ok
+test_disclaimer_tampering_fails (test_v04.V04Tests.test_disclaimer_tampering_fails) ... ok
+test_length_removals_order_and_no_padding (test_v04.V04Tests.test_length_removals_order_and_no_padding) ... ok
+test_llm_disabled_without_reading_keys (test_v04.V04Tests.test_llm_disabled_without_reading_keys) ... ok
+test_minute_labels_approximate_shared_boundary (test_v04.V04Tests.test_minute_labels_approximate_shared_boundary) ... ok
+test_multiple_dominant_largest_and_tie (test_v04.V04Tests.test_multiple_dominant_largest_and_tie) ... ok
+test_portrait_and_flow_are_card_templates (test_v04.V04Tests.test_portrait_and_flow_are_card_templates) ... ok
+test_same_day_unknown_varying_balance_stays_common_v05 (test_v04.V04Tests.test_same_day_unknown_varying_balance_stays_common_v05) ... ok
+test_temperament_card_order (test_v04.V04Tests.test_temperament_card_order) ... ok
+test_unknown_differing_balance_omitted_by_v05 (test_v04.V04Tests.test_unknown_differing_balance_omitted_by_v05) ... ok
+test_unknown_layout_keeps_all_candidate_members (test_v04.V04Tests.test_unknown_layout_keeps_all_candidate_members) ... ok
+test_unknown_noon_zero_minute_and_floor (test_v04.V04Tests.test_unknown_noon_zero_minute_and_floor) ... ok
+test_variant_index_uses_known_indices_not_hash_or_random (test_v04.V04Tests.test_variant_index_uses_known_indices_not_hash_or_random) ... ok
+test_common_endings_seven_pass_eight_fail (test_v05.V05Tests.test_common_endings_seven_pass_eight_fail) ... ok
+test_common_tension_only_when_all_candidates_agree (test_v05.V05Tests.test_common_tension_only_when_all_candidates_agree) ... ok
+test_disjoint_portraits_have_separate_labels_not_bridged (test_v05.V05Tests.test_disjoint_portraits_have_separate_labels_not_bridged) ... ok
+test_historical_same_element_intro (test_v05.V05Tests.test_historical_same_element_intro) ... ok
+test_other_final_word_two_pass_three_fail (test_v05.V05Tests.test_other_final_word_two_pass_three_fail) ... ok
+test_same_day_unknown_is_not_split_for_element_difference (test_v05.V05Tests.test_same_day_unknown_is_not_split_for_element_difference) ... ok
+test_second_same_element_intro (test_v05.V05Tests.test_second_same_element_intro) ... ok
+test_three_consecutive_common_endings_fail (test_v05.V05Tests.test_three_consecutive_common_endings_fail) ... ok
+test_unknown_common_balance_once (test_v05.V05Tests.test_unknown_common_balance_once) ... ok
+test_unknown_common_flow_once_and_all_pointers (test_v05.V05Tests.test_unknown_common_flow_once_and_all_pointers) ... ok
+test_unknown_flow_wrong_day_or_parent_abstention_not_promoted (test_v05.V05Tests.test_unknown_flow_wrong_day_or_parent_abstention_not_promoted) ... ok
+test_unknown_length_limits (test_v05.V05Tests.test_unknown_length_limits) ... ok
+test_unknown_noncommon_flow_not_borrowed (test_v05.V05Tests.test_unknown_noncommon_flow_not_borrowed) ... ok
+test_unknown_only_portraits_in_day_sections (test_v05.V05Tests.test_unknown_only_portraits_in_day_sections) ... ok
+test_unknown_shortfall_not_padded (test_v05.V05Tests.test_unknown_shortfall_not_padded) ... ok
+test_version (test_v05.V05Tests.test_version) ... ok
+test_all_four_strength_practices_preserve_method_gate (test_v06.V06Tests.test_all_four_strength_practices_preserve_method_gate) ... ok
+test_card_version (test_v06.V06Tests.test_card_version) ... ok
+test_clash_variant_retains_question_and_priority (test_v06.V06Tests.test_clash_variant_retains_question_and_priority) ... ok
+test_combination_lead_and_alternate_connector (test_v06.V06Tests.test_combination_lead_and_alternate_connector) ... ok
+test_flow_theme_precedes_strength (test_v06.V06Tests.test_flow_theme_precedes_strength) ... ok
+test_missing_strength_practice_falls_back_without_invention (test_v06.V06Tests.test_missing_strength_practice_falls_back_without_invention) ... ok
+test_no_variants_retains_original_fields (test_v06.V06Tests.test_no_variants_retains_original_fields) ... ok
+test_punishment_variant_is_deterministic (test_v06.V06Tests.test_punishment_variant_is_deterministic) ... ok
+test_repetition_counts_types_occurrences_and_pairs (test_v06.V06Tests.test_repetition_counts_types_occurrences_and_pairs) ... ok
+test_repetition_does_not_join_paragraphs_or_count_single_reading (test_v06.V06Tests.test_repetition_does_not_join_paragraphs_or_count_single_reading) ... ok
+test_repetition_partial_run_not_counted_as_whole_paragraph (test_v06.V06Tests.test_repetition_partial_run_not_counted_as_whole_paragraph) ... ok
+test_unavailable_or_wrong_method_strength_uses_default (test_v06.V06Tests.test_unavailable_or_wrong_method_strength_uses_default) ... ok
+test_unknown_body_unchanged_from_v05 (test_v06.V06Tests.test_unknown_body_unchanged_from_v05) ... ok
+test_unknown_no_single_day_closing (test_v06.V06Tests.test_unknown_no_single_day_closing) ... ok
+test_variants_cover_supplied_options_and_ignore_unknown_indices (test_v06.V06Tests.test_variants_cover_supplied_options_and_ignore_unknown_indices) ... ok
+test_without_combination_keeps_normal_connector (test_v06.V06Tests.test_without_combination_keeps_normal_connector) ... ok
+test_file_write_guard (test_v07.V07EngineTests.test_file_write_guard) ... ok
+test_four_actual_engine_goldens (test_v07.V07EngineTests.test_four_actual_engine_goldens) ... ok
+test_nonexistent_lunar_leap_month (test_v07.V07EngineTests.test_nonexistent_lunar_leap_month) ... ok
+test_out_of_range_date_short_message (test_v07.V07EngineTests.test_out_of_range_date_short_message) ... ok
+test_unavailable_reference_keeps_natal_reading (test_v07.V07EngineTests.test_unavailable_reference_keeps_natal_reading) ... ok
+test_balanced_wording_change_on_synthetic_chart (test_v07.V07UnitTests.test_balanced_wording_change_on_synthetic_chart) ... ok
+test_card_hash_version (test_v07.V07UnitTests.test_card_hash_version) ... ok
+test_checker_failure_does_not_publish_body (test_v07.V07UnitTests.test_checker_failure_does_not_publish_body) ... ok
+test_default_today_korea (test_v07.V07UnitTests.test_default_today_korea) ... ok
+test_engine_exception_and_diagnostics_are_private (test_v07.V07UnitTests.test_engine_exception_and_diagnostics_are_private) ... ok
+test_invalid_inputs_do_not_echo_values (test_v07.V07UnitTests.test_invalid_inputs_do_not_echo_values) ... ok
+test_longitude_forwarded (test_v07.V07UnitTests.test_longitude_forwarded) ... ok
+test_lunar_day_30_not_validated_as_solar_february (test_v07.V07UnitTests.test_lunar_day_30_not_validated_as_solar_february) ... ok
+test_lunar_unspecified_leap_stays_unknown (test_v07.V07UnitTests.test_lunar_unspecified_leap_stays_unknown) ... ok
+test_missing_engine_environment (test_v07.V07UnitTests.test_missing_engine_environment) ... ok
+test_missing_engine_path (test_v07.V07UnitTests.test_missing_engine_path) ... ok
+test_missing_place_does_not_assume_city (test_v07.V07UnitTests.test_missing_place_does_not_assume_city) ... ok
+test_only_approved_golden_body_changes (test_v07.V07UnitTests.test_only_approved_golden_body_changes) ... ok
+test_optional_abstention_preserves_other_sections (test_v07.V07UnitTests.test_optional_abstention_preserves_other_sections) ... ok
+test_parent_abstention_has_no_natal_prose (test_v07.V07UnitTests.test_parent_abstention_has_no_natal_prose) ... ok
+test_reference_none_omits_field (test_v07.V07UnitTests.test_reference_none_omits_field) ... ok
+test_same_relative_element_new_connector (test_v07.V07UnitTests.test_same_relative_element_new_connector) ... ok
+test_seconds_preserved (test_v07.V07UnitTests.test_seconds_preserved) ... ok
+test_unknown_time_is_none (test_v07.V07UnitTests.test_unknown_time_is_none) ... ok
+test_four_real_engine_runs_with_current_topics (test_v08.V08EngineTests.test_four_real_engine_runs_with_current_topics) ... ok
+test_all_cards_both_openings_are_safe (test_v08.V08Tests.test_all_cards_both_openings_are_safe) ... ok
+test_cards_only_and_deterministic (test_v08.V08Tests.test_cards_only_and_deterministic) ... ok
+test_checks_reject_forbidden_terms_questions_endings_and_length (test_v08.V08Tests.test_checks_reject_forbidden_terms_questions_endings_and_length) ... ok
+test_cli_topics_never_forwarded_to_engine (test_v08.V08Tests.test_cli_topics_never_forwarded_to_engine) ... ok
+test_day_stem_mismatch_abstains (test_v08.V08Tests.test_day_stem_mismatch_abstains) ... ok
+test_declarative_nayo_is_not_a_question (test_v08.V08Tests.test_declarative_nayo_is_not_a_question) ... ok
+test_excluded_branches_visible_majority_no_day_stem_count (test_v08.V08Tests.test_excluded_branches_visible_majority_no_day_stem_count) ... ok
+test_failed_topic_keeps_base_reading (test_v08.V08Tests.test_failed_topic_keeps_base_reading) ... ok
+test_hash_gate (test_v08.V08Tests.test_hash_gate) ... ok
+test_hidden_stems_never_inferred_as_principal (test_v08.V08Tests.test_hidden_stems_never_inferred_as_principal) ... ok
+test_known_time_disagreement_does_not_drop_hour (test_v08.V08Tests.test_known_time_disagreement_does_not_drop_hour) ... ok
+test_missing_or_unapproved_ten_god_abstains (test_v08.V08Tests.test_missing_or_unapproved_ten_god_abstains) ... ok
+test_parent_and_missing_data_abstain (test_v08.V08Tests.test_parent_and_missing_data_abstain) ... ok
+test_selection_does_not_mutate_engine_output (test_v08.V08Tests.test_selection_does_not_mutate_engine_output) ... ok
+test_tie_uses_pinned_family_order_without_month_principal (test_v08.V08Tests.test_tie_uses_pinned_family_order_without_month_principal) ... ok
+test_twelve_saved_goldens_match (test_v08.V08Tests.test_twelve_saved_goldens_match) ... ok
+test_unknown_retry_excludes_hour (test_v08.V08Tests.test_unknown_retry_excludes_hour) ... ok
+test_unknown_same_winner_retains_hour (test_v08.V08Tests.test_unknown_same_winner_retains_hour) ... ok
+test_unknown_still_disagrees_abstains (test_v08.V08Tests.test_unknown_still_disagrees_abstains) ... ok
+test_duplicate_and_pending_main_excluded (test_v09.MainQiTests.test_duplicate_and_pending_main_excluded) ... ok
+test_exact_approved_table (test_v09.MainQiTests.test_exact_approved_table) ... ok
+test_hidden_order_irrelevant (test_v09.MainQiTests.test_hidden_order_irrelevant) ... ok
+test_missing_main_excluded_not_guessed (test_v09.MainQiTests.test_missing_main_excluded_not_guessed) ... ok
+test_month_breaks_tie_only_among_leaders (test_v09.MainQiTests.test_month_breaks_tie_only_among_leaders) ... ok
+test_payload_unchanged_and_basis (test_v09.MainQiTests.test_payload_unchanged_and_basis) ... ok
+test_seven_and_five_counts (test_v09.MainQiTests.test_seven_and_five_counts) ... ok
+test_cli_legacy_relationship_rejected_and_failed_life_keeps_base (test_v10.LifeTests.test_cli_legacy_relationship_rejected_and_failed_life_keeps_base) ... ok
+test_deterministic_closed_fragments_and_input_unchanged (test_v10.LifeTests.test_deterministic_closed_fragments_and_input_unchanged) ... ok
+test_disagreeing_fragment_is_omitted_without_hour_retry (test_v10.LifeTests.test_disagreeing_fragment_is_omitted_without_hour_retry) ... ok
+test_hash_pin (test_v10.LifeTests.test_hash_pin) ... ok
+test_missing_branch_no_false_zero_claim (test_v10.LifeTests.test_missing_branch_no_false_zero_claim) ... ok
+test_missing_day_main_only_removes_day_fragment (test_v10.LifeTests.test_missing_day_main_only_removes_day_fragment) ... ok
+test_no_luck_no_flow (test_v10.LifeTests.test_no_luck_no_flow) ... ok
+test_numeric_exception_exact_flow_only (test_v10.LifeTests.test_numeric_exception_exact_flow_only) ... ok
+test_parent_abstention (test_v10.LifeTests.test_parent_abstention) ... ok
+test_question_forbidden_and_length (test_v10.LifeTests.test_question_forbidden_and_length) ... ok
+test_saved_twelve_outputs (test_v10.LifeTests.test_saved_twelve_outputs) ... ok
+test_strength_abstention_only_removes_strength (test_v10.LifeTests.test_strength_abstention_only_removes_strength) ... ok
+test_transition_flow_omitted (test_v10.LifeTests.test_transition_flow_omitted) ... ok
+test_unknown_uses_original_counts_for_nonopener_fragments (test_v10.LifeTests.test_unknown_uses_original_counts_for_nonopener_fragments) ... ok
+test_wealth_four_patterns (test_v10.LifeTests.test_wealth_four_patterns) ... ok
+test_work_thresholds_and_partnership (test_v10.LifeTests.test_work_thresholds_and_partnership) ... ok
+test_abstained_parent_no_text (test_v11.LackTests.test_abstained_parent_no_text) ... ok
+test_all_symbol_particles_in_both_templates (test_v11.LackTests.test_all_symbol_particles_in_both_templates) ... ok
+test_checker_boundaries_and_prohibited_effect (test_v11.LackTests.test_checker_boundaries_and_prohibited_effect) ... ok
+test_deterministic_nonmutating_closed_body (test_v11.LackTests.test_deterministic_nonmutating_closed_body) ... ok
+test_family_fallback_golden_and_all_facts_consistent (test_v11.LackTests.test_family_fallback_golden_and_all_facts_consistent) ... ok
+test_invalid_element_counts_omitted (test_v11.LackTests.test_invalid_element_counts_omitted) ... ok
+test_known_ambiguity_never_removes_hour (test_v11.LackTests.test_known_ambiguity_never_removes_hour) ... ok
+test_missing_main_omits_family (test_v11.LackTests.test_missing_main_omits_family) ... ok
+test_missing_two_only_one_symbol (test_v11.LackTests.test_missing_two_only_one_symbol) ... ok
+test_no_missing_uses_correct_symbol (test_v11.LackTests.test_no_missing_uses_correct_symbol) ... ok
+test_pin_and_version (test_v11.LackTests.test_pin_and_version) ... ok
+test_priority_zero_and_minimum (test_v11.LackTests.test_priority_zero_and_minimum) ... ok
+test_saved_four_and_valid_pointers (test_v11.LackTests.test_saved_four_and_valid_pointers) ... ok
+test_stems_only_omits_family (test_v11.LackTests.test_stems_only_omits_family) ... ok
+test_too_short_omits_topic_without_padding (test_v11.LackTests.test_too_short_omits_topic_without_padding) ... ok
+test_unknown_element_retry_six_counts (test_v11.LackTests.test_unknown_element_retry_six_counts) ... ok
+test_unknown_still_different_omits_element_and_symbol (test_v11.LackTests.test_unknown_still_different_omits_element_and_symbol) ... ok
+test_all_variant_indices_follow_known_pillar_sum (test_v12.V12Tests.test_all_variant_indices_follow_known_pillar_sum) ... ok
+test_arrays_use_base_variant_and_record_index (test_v12.V12Tests.test_arrays_use_base_variant_and_record_index) ... ok
+test_clash_priority_and_both_variants (test_v12.V12Tests.test_clash_priority_and_both_variants) ... ok
+test_output_after_pattern (test_v12.V12Tests.test_output_after_pattern) ... ok
+test_output_first_when_pattern_abstains (test_v12.V12Tests.test_output_first_when_pattern_abstains) ... ok
+test_peer_first_removes_only_approved_prefix (test_v12.V12Tests.test_peer_first_removes_only_approved_prefix) ... ok
+test_peer_keeps_prefix_after_output_without_pattern (test_v12.V12Tests.test_peer_keeps_prefix_after_output_without_pattern) ... ok
+test_unknown_variant_ignores_noncommon_hour_and_candidate_order (test_v12.V12Tests.test_unknown_variant_ignores_noncommon_hour_and_candidate_order) ... ok
+test_engine_solar_term_boundaries_and_january_next_year (test_v13_flow.FlowEngineTests.test_engine_solar_term_boundaries_and_january_next_year) ... ok
+test_real_cli_month_ignores_topics (test_v13_flow.FlowEngineTests.test_real_cli_month_ignores_topics) ... ok
+test_twelve_flow_goldens_replay (test_v13_flow.FlowEngineTests.test_twelve_flow_goldens_replay) ... C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "taiutc" yielded 1 of "dubious year (Note 4)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "d2dtf" yielded 1 of "dubious year (Note 5)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "dtf2d" yielded 1 of "dubious year (Note 6)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "utctai" yielded 1 of "dubious year (Note 3)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+ok
+test_cli_flow_and_topic_dedup_and_no_forwarding (test_v13_flow.FlowTests.test_cli_flow_and_topic_dedup_and_no_forwarding) ... ok
+test_disagreeing_period_and_duplicate_coverage_abstain (test_v13_flow.FlowTests.test_disagreeing_period_and_duplicate_coverage_abstain) ... ok
+test_engine_abstention_never_rendered (test_v13_flow.FlowTests.test_engine_abstention_never_rendered) ... ok
+test_engine_ten_gods_not_recalculated (test_v13_flow.FlowTests.test_engine_ten_gods_not_recalculated) ... ok
+test_exact_length_boundaries_and_valid_year_without_topics (test_v13_flow.FlowTests.test_exact_length_boundaries_and_valid_year_without_topics) ... ok
+test_flow_source_skips_parent_abstention_without_loading_periods (test_v13_flow.FlowTests.test_flow_source_skips_parent_abstention_without_loading_periods) ... ok
+test_hash_pin (test_v13_flow.FlowTests.test_hash_pin) ... ok
+test_missing_observation_never_fabricates_absence (test_v13_flow.FlowTests.test_missing_observation_never_fabricates_absence) ... ok
+test_month_ignores_topics (test_v13_flow.FlowTests.test_month_ignores_topics) ... ok
+test_month_matches_layout_and_has_no_dates (test_v13_flow.FlowTests.test_month_matches_layout_and_has_no_dates) ... ok
+test_noncommon_hour_clash_is_not_used (test_v13_flow.FlowTests.test_noncommon_hour_clash_is_not_used) ... ok
+test_optional_error_isolated_and_not_echoed (test_v13_flow.FlowTests.test_optional_error_isolated_and_not_echoed) ... ok
+test_relation_priority_and_year_month_caps (test_v13_flow.FlowTests.test_relation_priority_and_year_month_caps) ... ok
+test_same_inputs_are_deterministic_and_unchanged (test_v13_flow.FlowTests.test_same_inputs_are_deterministic_and_unchanged) ... ok
+test_self_punishment_is_not_requested_three_punishment_pair (test_v13_flow.FlowTests.test_self_punishment_is_not_requested_three_punishment_pair) ... ok
+test_short_general_is_omitted_without_padding (test_v13_flow.FlowTests.test_short_general_is_omitted_without_padding) ... ok
+test_three_combination_requires_three_distinct_members (test_v13_flow.FlowTests.test_three_combination_requires_three_distinct_members) ... ok
+test_title_and_markdown_not_endings_but_digits_still_rejected (test_v13_flow.FlowTests.test_title_and_markdown_not_endings_but_digits_still_rejected) ... ok
+test_unapproved_ten_god_and_wrong_day_abstain (test_v13_flow.FlowTests.test_unapproved_ten_god_and_wrong_day_abstain) ... ok
+test_unknown_or_missing_reference_candidate_abstains (test_v13_flow.FlowTests.test_unknown_or_missing_reference_candidate_abstains) ... ok
+test_all_twelve_life_sections_pass (test_v13_life.V13LifeTests.test_all_twelve_life_sections_pass) ... ok
+test_approved_hash_and_version (test_v13_life.V13LifeTests.test_approved_hash_and_version) ... ok
+test_updated_wording_keeps_context_specific_meaning (test_v13_life.V13LifeTests.test_updated_wording_keeps_context_specific_meaning) ... ok
+test_all_topic_checkers_reject_each_literal_pattern (test_v13_style.StyleTests.test_all_topic_checkers_reject_each_literal_pattern) ... ok
+test_basic_rejects_each_literal_pattern (test_v13_style.StyleTests.test_basic_rejects_each_literal_pattern) ... ok
+test_card_scan_has_no_remaining_pattern_collisions (test_v13_style.StyleTests.test_card_scan_has_no_remaining_pattern_collisions) ... ok
+test_declarative_endings_are_not_questions (test_v13_style.StyleTests.test_declarative_endings_are_not_questions) ... ok
+test_existing_life_card_collision_resolved_without_rewriting (test_v13_style.StyleTests.test_existing_life_card_collision_resolved_without_rewriting) ... ok
+test_flow_headings_are_not_exempt (test_v13_style.StyleTests.test_flow_headings_are_not_exempt) ... ok
+test_internal_question_mark_is_not_a_sentence_ending (test_v13_style.StyleTests.test_internal_question_mark_is_not_a_sentence_ending) ... ok
+test_question_mark_sentence_endings_are_rejected (test_v13_style.StyleTests.test_question_mark_sentence_endings_are_rejected) ... ok
+test_question_policy_reaches_all_topic_checkers (test_v13_style.StyleTests.test_question_policy_reaches_all_topic_checkers) ... ok
+test_similar_approved_phrases_are_not_banned (test_v13_style.StyleTests.test_similar_approved_phrases_are_not_banned) ... ok
+test_drain_byte_and_total_time_limits (test_v14_inputs.CloseTests.test_drain_byte_and_total_time_limits) ... ok
+test_repeated_rejections_return_complete_response (test_v14_inputs.CloseTests.test_repeated_rejections_return_complete_response) ... ok
+test_timeout_reset_and_failed_shutdown_close (test_v14_inputs.CloseTests.test_timeout_reset_and_failed_shutdown_close) ... ok
+test_write_half_close_before_bounded_drain (test_v14_inputs.CloseTests.test_write_half_close_before_bounded_drain) ... ok
+test_cli_ordinary_month_does_not_change_omitted_default (test_v14_inputs.InputTests.test_cli_ordinary_month_does_not_change_omitted_default) ... ok
+test_compact_date_matches_dashed_without_mutating_input (test_v14_inputs.InputTests.test_compact_date_matches_dashed_without_mutating_input) ... ok
+test_explicit_lunar_states (test_v14_inputs.InputTests.test_explicit_lunar_states) ... ok
+test_field_errors_are_fixed_and_private (test_v14_inputs.InputTests.test_field_errors_are_fixed_and_private) ... ok
+test_minute_input_and_markup (test_v14_inputs.InputTests.test_minute_input_and_markup) ... ok
+test_current_reference_parent_abstains_but_published_flows_show (test_v14_web.WebEngineTests.test_current_reference_parent_abstains_but_published_flows_show) ... ok
+test_four_golden_inputs_http_equal_cli (test_v14_web.WebEngineTests.test_four_golden_inputs_http_equal_cli) ... ok
+test_abstained_drafts_are_not_returned (test_v14_web.WebTests.test_abstained_drafts_are_not_returned) ... ok
+test_bad_inputs_are_rejected_without_echo (test_v14_web.WebTests.test_bad_inputs_are_rejected_without_echo) ... ok
+test_body_and_heading_match_cli_without_real_engine (test_v14_web.WebTests.test_body_and_heading_match_cli_without_real_engine) ... ok
+test_cities_unknown_time_and_lunar_follow_cli (test_v14_web.WebTests.test_cities_unknown_time_and_lunar_follow_cli) ... ok
+test_correction_notes_use_smaller_token_without_shrinking_body (test_v14_web.WebTests.test_correction_notes_use_smaller_token_without_shrinking_body) ... ok
+test_cross_origin_host_and_missing_token_rejected (test_v14_web.WebTests.test_cross_origin_host_and_missing_token_rejected) ... ok
+test_loopback_cache_headers_and_no_query_input (test_v14_web.WebTests.test_loopback_cache_headers_and_no_query_input) ... ok
+test_no_input_or_errors_in_logs_or_response (test_v14_web.WebTests.test_no_input_or_errors_in_logs_or_response) ... ok
+test_oversized_and_malformed_json_do_not_reach_renderer (test_v14_web.WebTests.test_oversized_and_malformed_json_do_not_reach_renderer) ... ok
+test_strength_heading_is_plain_but_method_is_preserved (test_v14_web.WebTests.test_strength_heading_is_plain_but_method_is_preserved) ... ok
+test_summary_does_not_turn_ambiguous_counts_or_luck_into_one_choice (test_v14_web.WebTests.test_summary_does_not_turn_ambiguous_counts_or_luck_into_one_choice) ... ok
+test_summary_uses_only_common_active_engine_facts (test_v14_web.WebTests.test_summary_uses_only_common_active_engine_facts) ... ok
+test_seam_and_extrapolation_preserve_engine_payload (test_v14c.PublishedFlowEngineTests.test_seam_and_extrapolation_preserve_engine_payload) ... C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "dat" yielded 1 of "dubious year (Note 1)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "utcut1" yielded 1 of "dubious year (Note 3)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+ok
+test_all_twelve_jie_before_on_after_and_all_middle_terms (test_v14c.PublishedFlowTests.test_all_twelve_jie_before_on_after_and_all_middle_terms) ... ok
+test_boundary_rules_reach_sections_not_only_period_provider (test_v14c.PublishedFlowTests.test_boundary_rules_reach_sections_not_only_period_provider) ... ok
+test_candidate_relation_disagreement_is_not_intersected_away (test_v14c.PublishedFlowTests.test_candidate_relation_disagreement_is_not_intersected_away) ... ok
+test_checker_failure_still_hides_body (test_v14c.PublishedFlowTests.test_checker_failure_still_hides_body) ... ok
+test_engine_functions_reused_and_no_daily_pillars (test_v14c.PublishedFlowTests.test_engine_functions_reused_and_no_daily_pillars) ... ok
+test_fixed_web_hold_messages_have_no_exception_or_input (test_v14c.PublishedFlowTests.test_fixed_web_hold_messages_have_no_exception_or_input) ... ok
+test_full_runner_rejects_skips_and_missing_engine_path (test_v14c.PublishedFlowTests.test_full_runner_rejects_skips_and_missing_engine_path) ... ok
+test_future_parent_is_preserved_while_three_flows_show (test_v14c.PublishedFlowTests.test_future_parent_is_preserved_while_three_flows_show) ... ok
+test_january_next_year_and_supported_range (test_v14c.PublishedFlowTests.test_january_next_year_and_supported_range) ... ok
+test_jie_changes_month_and_only_ipchun_changes_year (test_v14c.PublishedFlowTests.test_jie_changes_month_and_only_ipchun_changes_year) ... ok
+test_missing_and_bad_hash_data_fail_closed_without_echo (test_v14c.PublishedFlowTests.test_missing_and_bad_hash_data_fail_closed_without_echo) ... ok
+test_natal_hold_and_unknown_day_master_are_not_rescued (test_v14c.PublishedFlowTests.test_natal_hold_and_unknown_day_master_are_not_rescued) ... ok
+test_new_contract_keeps_old_parent_guard_and_rejects_malformed_inputs (test_v14c.PublishedFlowTests.test_new_contract_keeps_old_parent_guard_and_rejects_malformed_inputs) ... ok
+test_new_evidence_pointers_resolve_without_rewriting_parent (test_v14c.PublishedFlowTests.test_new_evidence_pointers_resolve_without_rewriting_parent) ... ok
+test_original_and_normalized_24_hour_jie_and_ipchun_dates (test_v14c.PublishedFlowTests.test_original_and_normalized_24_hour_jie_and_ipchun_dates) ... ok
+test_published_path_does_not_call_numerical_kernel (test_v14c.PublishedFlowTests.test_published_path_does_not_call_numerical_kernel) ... ok
+test_real_2030_middle_term_24_hour_does_not_block (test_v14c.PublishedFlowTests.test_real_2030_middle_term_24_hour_does_not_block) ... ok
+test_2050_boundary_omits_outside_years (test_v15.ReportTests.test_2050_boundary_omits_outside_years) ... ok
+test_actual_page_script_dom_render_switch_and_clear (test_v15.ReportTests.test_actual_page_script_dom_render_switch_and_clear) ... FAIL
+test_all_relations_before_flow_priority_cap_and_pressure_exclusion (test_v15.ReportTests.test_all_relations_before_flow_priority_cap_and_pressure_exclusion) ... ok
+test_all_years_held_is_not_a_claim_that_no_year_matches (test_v15.ReportTests.test_all_years_held_is_not_a_claim_that_no_year_matches) ... ok
+test_approved_card_revision_resolves_previous_checker_conflicts (test_v15.ReportTests.test_approved_card_revision_resolves_previous_checker_conflicts) ... ok
+test_card_hash_and_chapter_order (test_v15.ReportTests.test_card_hash_and_chapter_order) ... ok
+test_checker_covers_table_labels_and_exact_disclaimer (test_v15.ReportTests.test_checker_covers_table_labels_and_exact_disclaimer) ... ok
+test_checker_forbidden_terms_questions_endings_and_excluded (test_v15.ReportTests.test_checker_forbidden_terms_questions_endings_and_excluded) ... ok
+test_current_daeun_ambiguity_does_not_pick_first_choice (test_v15.ReportTests.test_current_daeun_ambiguity_does_not_pick_first_choice) ... ok
+test_daeun_whole_list_current_and_strength_method (test_v15.ReportTests.test_daeun_whole_list_current_and_strength_method) ... ok
+test_dominant_and_least_disagreement_hold_only_dependent_sections (test_v15.ReportTests.test_dominant_and_least_disagreement_hold_only_dependent_sections) ... ok
+test_dominant_and_least_ties_reuse_existing_order (test_v15.ReportTests.test_dominant_and_least_ties_reuse_existing_order) ... ok
+test_empty_tag_list_has_card_intro_and_empty_text (test_v15.ReportTests.test_empty_tag_list_has_card_intro_and_empty_text) ... ok
+test_full_engine_relation_observations_are_reused_before_priority_limit (test_v15.ReportTests.test_full_engine_relation_observations_are_reused_before_priority_limit) ... ok
+test_ipchun_boundary_is_not_shifted_to_next_day (test_v15.ReportTests.test_ipchun_boundary_is_not_shifted_to_next_day) ... ok
+test_january_year_and_ten_year_kasi_only (test_v15.ReportTests.test_january_year_and_ten_year_kasi_only) ... ok
+test_known_synthetic_cases_and_payload_unchanged (test_v15.ReportTests.test_known_synthetic_cases_and_payload_unchanged) ... ok
+test_life_reuse_without_new_prose (test_v15.ReportTests.test_life_reuse_without_new_prose) ... ok
+test_natal_and_different_day_master_abstain_whole_report (test_v15.ReportTests.test_natal_and_different_day_master_abstain_whole_report) ... ok
+test_notice_once_disclaimer_and_move_intro (test_v15.ReportTests.test_notice_once_disclaimer_and_move_intro) ... ok
+test_only_exact_year_title_and_pinned_duration_are_numeric_exceptions (test_v15.ReportTests.test_only_exact_year_title_and_pinned_duration_are_numeric_exceptions) ... ok
+test_published_range_edge_and_successfully_empty_are_distinct (test_v15.ReportTests.test_published_range_edge_and_successfully_empty_are_distinct) ... ok
+test_report_checker_rejects_forged_timeline_title (test_v15.ReportTests.test_report_checker_rejects_forged_timeline_title) ... ok
+test_report_http_no_logs_and_no_raw_metadata (test_v15.ReportTests.test_report_http_no_logs_and_no_raw_metadata) ... ok
+test_report_tab_gothic_and_safe_dom (test_v15.ReportTests.test_report_tab_gothic_and_safe_dom) ... FAIL
+test_resource_raw_count_difference_with_same_bucket_abstains (test_v15.ReportTests.test_resource_raw_count_difference_with_same_bucket_abstains) ... ok
+test_same_master_relation_disagreement_omits_year_not_intersection (test_v15.ReportTests.test_same_master_relation_disagreement_omits_year_not_intersection) ... ok
+test_same_master_unknown_counts_are_not_retried_without_hour (test_v15.ReportTests.test_same_master_unknown_counts_are_not_retried_without_hour) ... ok
+test_source_exception_does_not_escape_or_leak (test_v15.ReportTests.test_source_exception_does_not_escape_or_leak) ... ok
+test_unapproved_main_ten_god_omits_year (test_v15.ReportTests.test_unapproved_main_ten_god_omits_year) ... ok
+test_why_first_true_key_and_money_branch_main (test_v15.ReportTests.test_why_first_true_key_and_money_branch_main) ... ok
+test_year_without_tags_is_retained_without_invented_why (test_v15.ReportTests.test_year_without_tags_is_retained_without_invented_why) ... ok
+test_approved_pin (test_v15b.ReportV15bTests.test_approved_pin) ... ok
+test_checker_rejects_duplicate_year_and_noncard_summary_or_tag (test_v15b.ReportV15bTests.test_checker_rejects_duplicate_year_and_noncard_summary_or_tag) ... ok
+test_daeun_display_five_columns_only_metadata_keeps_ranges (test_v15b.ReportV15bTests.test_daeun_display_five_columns_only_metadata_keeps_ranges) ... ok
+test_four_pillars_prose_and_family_cells (test_v15b.ReportV15bTests.test_four_pillars_prose_and_family_cells) ... ok
+test_general_years_exact_summary_labels_and_unique_years (test_v15b.ReportV15bTests.test_general_years_exact_summary_labels_and_unique_years) ... ok
+test_helper_new_text_and_special_six (test_v15b.ReportV15bTests.test_helper_new_text_and_special_six) ... ok
+test_pattern_different_candidate_shadow_not_common_fallback (test_v15b.ReportV15bTests.test_pattern_different_candidate_shadow_not_common_fallback) ... ok
+test_pattern_only_first_actual_shadow (test_v15b.ReportV15bTests.test_pattern_only_first_actual_shadow) ... ok
+test_year_unavailable_and_partial_supported_range (test_v15b.ReportV15bTests.test_year_unavailable_and_partial_supported_range) ... ok
+test_checker_rejects_wrong_alt_and_topic_parity (test_v15c.V15cTests.test_checker_rejects_wrong_alt_and_topic_parity) ... ok
+test_daeun_projection_and_checker_use_actual_bound (test_v15c.V15cTests.test_daeun_projection_and_checker_use_actual_bound) ... ok
+test_flow_pair_alt_only_when_current_year_is_shown (test_v15c.V15cTests.test_flow_pair_alt_only_when_current_year_is_shown) ... ok
+test_held_current_year_does_not_trigger_next_alt (test_v15c.V15cTests.test_held_current_year_does_not_trigger_next_alt) ... ok
+test_held_missing_nonadjacent_or_different_key_resets (test_v15c.V15cTests.test_held_missing_nonadjacent_or_different_key_resets) ... ok
+test_pins_and_versions (test_v15c.V15cTests.test_pins_and_versions) ... ok
+test_report_general_and_subject_headlines_follow_adjacent_display (test_v15c.V15cTests.test_report_general_and_subject_headlines_follow_adjacent_display) ... ok
+test_report_omitted_year_resets_alt (test_v15c.V15cTests.test_report_omitted_year_resets_alt) ... ok
+test_start_month_local_bounds_not_utc (test_v15c.V15cTests.test_start_month_local_bounds_not_utc) ... ok
+test_subject_ordinal_and_calendar_gap_are_independent (test_v15c.V15cTests.test_subject_ordinal_and_calendar_gap_are_independent) ... ok
+test_two_three_four_consecutive_years_alternate (test_v15c.V15cTests.test_two_three_four_consecutive_years_alternate) ... ok
+test_approved_versions (test_v16.V16Tests.test_approved_versions) ... ok
+test_candidate_day_family_disagreement_does_not_pick_one_pair (test_v16.V16Tests.test_candidate_day_family_disagreement_does_not_pick_one_pair) ... ok
+test_flow_900_cap_and_general_450_unchanged (test_v16.V16Tests.test_flow_900_cap_and_general_450_unchanged) ... ok
+test_headline_and_both_pair_items_in_order (test_v16.V16Tests.test_headline_and_both_pair_items_in_order) ... ok
+test_headline_endings_excluded_but_forbidden_and_digits_checked (test_v16.V16Tests.test_headline_endings_excluded_but_forbidden_and_digits_checked) ... ok
+test_life_body_length_excludes_headline_and_has_650_cap (test_v16.V16Tests.test_life_body_length_excludes_headline_and_has_650_cap) ... ok
+test_life_goldens_only_allow_headline_and_status_pair (test_v16.V16Tests.test_life_goldens_only_allow_headline_and_status_pair) ... ok
+test_missing_day_family_omits_love_pair (test_v16.V16Tests.test_missing_day_family_omits_love_pair) ... ok
+test_no_state_inputs_added (test_v16.V16Tests.test_no_state_inputs_added) ... ok
+test_report_life_has_no_headline_and_keeps_pair (test_v16.V16Tests.test_report_life_has_no_headline_and_keeps_pair) ... ok
+test_unknown_autonomy_disagreement_omits_headline_and_pair (test_v16.V16Tests.test_unknown_autonomy_disagreement_omits_headline_and_pair) ... ok
+test_flow_pin_and_version (test_v16b.V16bTests.test_flow_pin_and_version) ... ok
+test_life_deltas_match_new_goldens (test_v16b.V16bTests.test_life_deltas_match_new_goldens) ... ok
+test_life_pin_and_version (test_v16b.V16bTests.test_life_pin_and_version) ... ok
+test_report_only_approved_prose_changes (test_v16b.V16bTests.test_report_only_approved_prose_changes) ... ok
+test_report_pin_and_version (test_v16b.V16bTests.test_report_pin_and_version) ... ok
+test_unapproved_life_difference_is_rejected (test_v16b.V16bTests.test_unapproved_life_difference_is_rejected) ... ok
+test_actual_dom_manual_switching_prefill_clear_and_disclaimer (test_v17b.ZodiacTests.test_actual_dom_manual_switching_prefill_clear_and_disclaimer) ... FAIL
+test_card_units_and_notices_separate_no_global_relaxation (test_v17b.ZodiacTests.test_card_units_and_notices_separate_no_global_relaxation) ... ok
+test_existing_golden_files_are_byte_identical_to_v16b (test_v17b.ZodiacTests.test_existing_golden_files_are_byte_identical_to_v16b) ... ok
+test_existing_response_has_independent_safe_zodiac_projection (test_v17b.ZodiacTests.test_existing_response_has_independent_safe_zodiac_projection) ... ok
+test_fixed_preview_ignores_reference_date (test_v17b.ZodiacTests.test_fixed_preview_ignores_reference_date) ... ok
+test_forged_numbers_headers_prose_and_metadata_are_rejected (test_v17b.ZodiacTests.test_forged_numbers_headers_prose_and_metadata_are_rejected) ... ok
+test_http_manual_no_input_privacy_and_security (test_v17b.ZodiacTests.test_http_manual_no_input_privacy_and_security) ... ok
+test_ipchun_states_original_and_normalized_dates (test_v17b.ZodiacTests.test_ipchun_states_original_and_normalized_dates) ... ok
+test_length_boundaries_and_all_lexical_rules (test_v17b.ZodiacTests.test_length_boundaries_and_all_lexical_rules) ... ok
+test_nominal_years_are_metadata_not_birth_selection (test_v17b.ZodiacTests.test_nominal_years_are_metadata_not_birth_selection) ... ok
+test_notice_failure_is_not_silently_displayed (test_v17b.ZodiacTests.test_notice_failure_is_not_silently_displayed) ... ok
+test_pin_and_all_twelve (test_v17b.ZodiacTests.test_pin_and_all_twelve) ... ok
+test_preselection_requires_ok_and_every_candidate_year (test_v17b.ZodiacTests.test_preselection_requires_ok_and_every_candidate_year) ... ok
+test_real_engine_birth_boundary_and_range (test_v17b.ZodiacTests.test_real_engine_birth_boundary_and_range) ... ok
+test_tradition_note_is_not_used_or_exposed (test_v17b.ZodiacTests.test_tradition_note_is_not_used_or_exposed) ... ok
+test_actual_rendered_ui_only_card_sentences (test_v17c.ZodiacCopyTests.test_actual_rendered_ui_only_card_sentences) ... FAIL
+test_only_approved_card_delta (test_v17c.ZodiacCopyTests.test_only_approved_card_delta) ... ok
+test_preview_label_is_projected_and_checked (test_v17c.ZodiacCopyTests.test_preview_label_is_projected_and_checked) ... ok
+test_runtime_pin (test_v17c.ZodiacCopyTests.test_runtime_pin) ... ok
+test_bootstrap_escapes_script_closing_and_pin_failure_is_private (test_v17d.ZodiacUiTests.test_bootstrap_escapes_script_closing_and_pin_failure_is_private) ... ok
+test_initial_html_bootstrap_equals_post_ui_without_birth (test_v17d.ZodiacUiTests.test_initial_html_bootstrap_equals_post_ui_without_birth) ... ok
+test_pin_and_ui_projection (test_v17d.ZodiacUiTests.test_pin_and_ui_projection) ... ok
+test_shared_markup_and_non_ui_cards_unchanged (test_v17d.ZodiacUiTests.test_shared_markup_and_non_ui_cards_unchanged) ... ok
+test_ui_units_and_invalid_ui_rejected (test_v17d.ZodiacUiTests.test_ui_units_and_invalid_ui_rejected) ... ok
+test_all_twelve_exact_order_both_status_cases_and_units (test_v17e.ExpandedZodiacTests.test_all_twelve_exact_order_both_status_cases_and_units) ... ok
+test_appendix_has_every_full_card_in_branch_order (test_v17e.ExpandedZodiacTests.test_appendix_has_every_full_card_in_branch_order) ... ok
+test_length_edges_without_accepting_noncard_text (test_v17e.ExpandedZodiacTests.test_length_edges_without_accepting_noncard_text) ... ok
+test_missing_added_field_is_not_silently_omitted (test_v17e.ExpandedZodiacTests.test_missing_added_field_is_not_silently_omitted) ... ok
+test_only_approved_expansion_and_shared_ui_unchanged (test_v17e.ExpandedZodiacTests.test_only_approved_expansion_and_shared_ui_unchanged) ... ok
+test_runtime_pin (test_v17e.ExpandedZodiacTests.test_runtime_pin) ... ok
+test_subheadings_excluded_from_body_but_never_from_lexical_checks (test_v17e.ExpandedZodiacTests.test_subheadings_excluded_from_body_but_never_from_lexical_checks) ... ok
+test_exact_approved_fields_and_prefix_only_changes (test_v17f.ZodiacProseOnlyTests.test_exact_approved_fields_and_prefix_only_changes) ... ok
+test_runtime_only_pin_changes (test_v17f.ZodiacProseOnlyTests.test_runtime_only_pin_changes) ... ok
+test_twelve_cards_and_exact_report_counts (test_v17f.ZodiacProseOnlyTests.test_twelve_cards_and_exact_report_counts) ... ok
+test_actual_menu_dom_and_category_mapping (test_v18.NewyearTests.test_actual_menu_dom_and_category_mapping) ... FAIL
+test_all_25_meets_and_free_paid_lengths (test_v18.NewyearTests.test_all_25_meets_and_free_paid_lengths) ... ok
+test_all_ten_month_texts (test_v18.NewyearTests.test_all_ten_month_texts) ... ok
+test_checker_is_per_section_and_headings_checked (test_v18.NewyearTests.test_checker_is_per_section_and_headings_checked) ... ok
+test_default_boundaries (test_v18.NewyearTests.test_default_boundaries) ... ok
+test_existing_golden_files_unchanged (test_v18.NewyearTests.test_existing_golden_files_unchanged) ... ok
+test_hash_pins (test_v18.NewyearTests.test_hash_pins) ... ok
+test_held_month_stays_and_boundary_month_is_held (test_v18.NewyearTests.test_held_month_stays_and_boundary_month_is_held) ... ok
+test_http_preserves_existing_prose_and_bootstraps_pinned_menu (test_v18.NewyearTests.test_http_preserves_existing_prose_and_bootstraps_pinned_menu) ... ok
+test_month_candidate_and_approval_guards_not_bypassed (test_v18.NewyearTests.test_month_candidate_and_approval_guards_not_bypassed) ... ok
+test_parent_and_source_fail_closed (test_v18.NewyearTests.test_parent_and_source_fail_closed) ... ok
+test_projection_removes_private_evidence (test_v18.NewyearTests.test_projection_removes_private_evidence) ... ok
+test_summary_alt_and_24_hour_month_boundaries (test_v18.NewyearTests.test_summary_alt_and_24_hour_month_boundaries) ... ok
+test_supported_range_and_middle_terms (test_v18.NewyearTests.test_supported_range_and_middle_terms) ... ok
+test_twelve_months_and_engine_ten_god (test_v18.NewyearTests.test_twelve_months_and_engine_ten_god) ... ok
+test_v15_dominant_and_immutable_parents (test_v18.NewyearTests.test_v15_dominant_and_immutable_parents) ... ok
+test_all_ten_days_and_ten_gods (test_v19.MeTests.test_all_ten_days_and_ten_gods) ... ok
+test_existing_selection_and_immutable_cli (test_v19.MeTests.test_existing_selection_and_immutable_cli) ... ok
+test_length_boundaries_and_unit_checks (test_v19.MeTests.test_length_boundaries_and_unit_checks) ... ok
+test_newyear_display_dates_preserve_metadata (test_v19.MeTests.test_newyear_display_dates_preserve_metadata) ... ok
+test_no_current_luck_and_abstained_strength (test_v19.MeTests.test_no_current_luck_and_abstained_strength) ... ok
+test_only_existing_selected_relations_and_candidate_agreement (test_v19.MeTests.test_only_existing_selected_relations_and_candidate_agreement) ... ok
+test_parent_and_projection (test_v19.MeTests.test_parent_and_projection) ... ok
+test_pin_and_existing_nine (test_v19.MeTests.test_pin_and_existing_nine) ... ok
+test_same_second_omitted_and_relation_priority (test_v19.MeTests.test_same_second_omitted_and_relation_priority) ... ok
+test_unknown_same_and_different_days (test_v19.MeTests.test_unknown_same_and_different_days) ... ok
+test_approved_pin (test_v19b.MeRefreshTests.test_approved_pin) ... ok
+test_card_mismatch_is_not_input_error_and_is_private (test_v19b.MeRefreshTests.test_card_mismatch_is_not_input_error_and_is_private) ... ok
+test_internal_errors_are_not_input_errors (test_v19b.MeRefreshTests.test_internal_errors_are_not_input_errors) ... ok
+test_invalid_input_still_has_field_error (test_v19b.MeRefreshTests.test_invalid_input_still_has_field_error) ... ok
+test_known_and_unknown_same_day_have_no_note (test_v19b.MeRefreshTests.test_known_and_unknown_same_day_have_no_note) ... ok
+test_malformed_json_is_input_error_without_rendering (test_v19b.MeRefreshTests.test_malformed_json_is_input_error_without_rendering) ... ok
+test_midnight_label_only_changes_exact_zero (test_v19b.MeRefreshTests.test_midnight_label_only_changes_exact_zero) ... ok
+test_notice_is_checked_and_counted (test_v19b.MeRefreshTests.test_notice_is_checked_and_counted) ... ok
+test_synthetic_endpoint_success (test_v19b.MeRefreshTests.test_synthetic_endpoint_success) ... ok
+test_unknown_note_once_before_portrait_without_changing_reading (test_v19b.MeRefreshTests.test_unknown_note_once_before_portrait_without_changing_reading) ... ok
+test_actual_page_dedupe_and_mapping (test_v19c.V19cTests.test_actual_page_dedupe_and_mapping) ... FAIL
+test_all_ten_flow_fragments_pass_without_changing_other_fragments (test_v19c.V19cTests.test_all_ten_flow_fragments_pass_without_changing_other_fragments) ... ok
+test_approved_pins (test_v19c.V19cTests.test_approved_pins) ... ok
+test_card_diff_is_only_ten_flow_strings_and_revision_metadata (test_v19c.V19cTests.test_card_diff_is_only_ten_flow_strings_and_revision_metadata) ... ok
+test_new_goldens_only_change_flow_prose (test_v19c.V19cTests.test_new_goldens_only_change_flow_prose) ... ok
+test_old_goldens_and_other_cards_unchanged (test_v19c.V19cTests.test_old_goldens_and_other_cards_unchanged) ... ok
+test_unapproved_fragment_change_fails (test_v19c.V19cTests.test_unapproved_fragment_change_fails) ... ok
+test_birth_rounding_date_rollover_offset_and_lunar (test_v20b.ManseTests.test_birth_rounding_date_rollover_offset_and_lunar) ... ok
+test_calendar_endpoint_security_no_input_logs (test_v20b.ManseTests.test_calendar_endpoint_security_no_input_logs) ... ok
+test_calendar_range_and_24_hour_term (test_v20b.ManseTests.test_calendar_range_and_24_hour_term) ... ok
+test_candidate_disagreement_and_no_representative (test_v20b.ManseTests.test_candidate_disagreement_and_no_representative) ... ok
+test_counts_incomplete_and_no_category (test_v20b.ManseTests.test_counts_incomplete_and_no_category) ... ok
+test_known_counts_chart_and_strength (test_v20b.ManseTests.test_known_counts_chart_and_strength) ... ok
+test_main_qi_requires_unique_active_match (test_v20b.ManseTests.test_main_qi_requires_unique_active_match) ... ok
+test_parent_and_input_immutable (test_v20b.ManseTests.test_parent_and_input_immutable) ... ok
+test_pin (test_v20b.ManseTests.test_pin) ... ok
+test_render_copy_trace_and_no_score (test_v20b.ManseTests.test_render_copy_trace_and_no_score) ... ok
+test_render_malicious_city_is_escaped (test_v20b.ManseTests.test_render_malicious_city_is_escaped) ... ok
+test_three_combination_payload_contract_and_inactive_filter (test_v20b.ManseTests.test_three_combination_payload_contract_and_inactive_filter) ... ok
+test_unknown_thirteen_candidates_common_cells (test_v20b.ManseTests.test_unknown_thirteen_candidates_common_cells) ... ok
+test_year_month_values_and_boundaries (test_v20b.ManseTests.test_year_month_values_and_boundaries) ... ok
+
+======================================================================
+FAIL: test_actual_page_script_dom_render_switch_and_clear (test_v15.ReportTests.test_actual_page_script_dom_render_switch_and_clear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15.py", line 353, in test_actual_page_script_dom_render_switch_and_clear
+    self.assertEqual(run.returncode,0,run.stderr)
+AssertionError: 1 != 0 : evalmachine.<anonymous>:6
+const MANSE_UI=__MANSE_UI__;
+               ^
+
+ReferenceError: __MANSE_UI__ is not defined
+    at evalmachine.<anonymous>:6:16
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.<anonymous> (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15_dom.js:20:4)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+
+Node.js v24.19.0
+
+
+======================================================================
+FAIL: test_report_tab_gothic_and_safe_dom (test_v15.ReportTests.test_report_tab_gothic_and_safe_dom)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v15.py", line 341, in test_report_tab_gothic_and_safe_dom
+    self.assertNotIn('innerHTML',page)
+AssertionError: 'innerHTML' unexpectedly found in '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="referrer" content="no-referrer">\n<title>새벽 세 시 · 사주 문장 검토실</title>\n<style nonce="__TOKEN__">\n:root {\n  color-scheme: dark;\n  --night:#171918; --night-soft:#232622; --paper:#eee5d3; --paper-soft:#e5dac4;\n  --ink:#302b24; --muted:#655e50; --light:#d7d2c6; --gold:#d9b979; --line:#766849;\n  --paper-line:#b5a58a; --field:#f7f0e2; --error:#883c30; --focus:#806023;\n  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;\n  --fine:.75rem; --small:.875rem; --normal:1rem; --body:1.125rem; --sub:1.5rem; --title:2.5rem;\n  --reading:var(--ui);\n  --ui:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',system-ui,-apple-system,sans-serif;\n  --wide:1088px; --read:760px; --target:48px; --radius:4px; --stroke:1px; --outline:4px; --button-wide:240px;\n  --regular:400; --medium:500; --strong:600; --label:650;\n  --el-wood:#215e3b; --el-fire:#943627; --el-earth:#785611; --el-metal:#555963; --el-water:#294f86;\n  --manse-table:640px; --manse-calendar:840px; --manse-cycle:128px; --manse-diagram:480px;\n  --manse-current:#ddc896; --manse-diagram-line:2px;\n  --leading:1.7; --reading-leading:1.75; --heading-leading:1.5; --tracking:-.01em; --heading-tracking:-.02em;\n}\n*{box-sizing:border-box} [hidden]{display:none!important}\nbody{margin:0;background:var(--night);color:var(--light);font-family:var(--ui);font-size:var(--normal);line-height:var(--leading);overflow-wrap:anywhere}\nbutton,input,select{font:inherit} button,input,select{min-height:var(--target)}\nbutton{cursor:pointer}button:disabled{cursor:wait;opacity:.65}\n:focus-visible{outline:var(--outline) solid var(--gold);outline-offset:var(--s1)}\n.paper :focus-visible{outline-color:var(--focus)}\n.shell{max-width:var(--wide);padding:var(--s5);margin:auto}\n.masthead{display:flex;justify-content:space-between;gap:var(--s4);align-items:center;padding:var(--s5) 0;border-bottom:var(--stroke) solid var(--line)}\n.wordmark{color:var(--gold);font-family:var(--reading);font-size:var(--sub)}\n.local{font-size:var(--small);color:var(--light)}\n.hero{padding:var(--s7) 0 var(--s6)}\n.eyebrow{color:var(--gold);font-size:var(--small);margin:0 0 var(--s3)}\nh1,h2,h3,h4{font-family:var(--reading);font-weight:var(--strong);line-height:var(--heading-leading);letter-spacing:var(--heading-tracking)}\nh1{font-size:var(--title);margin:0 0 var(--s4)}h2{font-size:var(--sub);margin:0 0 var(--s5)}\nh3{font-size:var(--sub);margin:0 0 var(--s5)}h4{font-size:var(--body);margin:var(--s5) 0 var(--s2)}\np{margin:0 0 var(--s4)}.hero p:last-child{max-width:var(--read);margin:0}\n.paper{background:var(--paper);color:var(--ink);border:var(--stroke) solid var(--paper-line);border-radius:var(--radius);padding:var(--s5);margin-bottom:var(--s5);color-scheme:light}\n.section-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)}\n.chapter{color:var(--muted);font-size:var(--small)}\n.form-grid{display:grid;grid-template-columns:1fr;gap:var(--s5)}\n.field{display:flex;flex-direction:column;gap:var(--s2)}\nlabel,.field-title{font-size:var(--small);font-weight:var(--label)}input,select{width:100%;border:var(--stroke) solid var(--paper-line);border-radius:var(--radius);background:var(--field);color:var(--ink);padding:var(--s3)}\ninput:disabled,select:disabled{background:var(--paper-soft);color:var(--muted)}\n.check{display:flex;align-items:center;gap:var(--s2);min-height:var(--target);font-weight:var(--regular)}\n.check input{width:var(--s5);height:var(--s5);min-height:0;accent-color:var(--focus)}\n.hint{color:var(--muted);font-size:var(--small);margin:0}\n.actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}\n.primary,.secondary{border:var(--stroke) solid var(--line);border-radius:var(--radius);padding:var(--s3) var(--s5);font-weight:var(--strong)}\n.primary{background:var(--ink);color:var(--paper);flex:1}.secondary{background:transparent;color:inherit}\n.empty{border:var(--stroke) solid var(--line);padding:var(--s7) var(--s5);text-align:center;margin:var(--s6) 0;color:var(--light)}\n.empty h2{color:var(--gold);margin-bottom:var(--s3)}\n.seal{width:var(--s7);height:var(--s7);border:var(--stroke) solid var(--gold);border-radius:50%;margin:0 auto var(--s5);display:grid;place-items:center;color:var(--gold);font-family:var(--reading)}\n#status{min-height:var(--s5);margin:var(--s4) 0;color:var(--gold)}\n.error{border-color:var(--error)}.error p{color:var(--error)}\n.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}\ncaption{text-align:left;font-size:var(--small);color:var(--muted);margin-bottom:var(--s3)}\nth,td{padding:var(--s3) var(--s1);border-bottom:var(--stroke) solid var(--paper-line);font-size:var(--small)}\nthead th{font-weight:var(--medium);color:var(--muted)}th:first-child{width:20%}\n.glyph{font-family:var(--reading);font-size:var(--sub)}\n.facts{display:grid;grid-template-columns:1fr;gap:var(--s5);margin-top:var(--s5)}\n.facts h3{font:var(--strong) var(--small)/var(--leading) var(--ui);margin-bottom:var(--s2)}.facts p{margin:0}\n.element-list{display:flex;flex-wrap:wrap;gap:var(--s2);padding:0;margin:0;list-style:none}\n.element-list li{background:var(--paper-soft);padding:var(--s2) var(--s3);border-radius:var(--radius)}\n.corrections{font-size:var(--fine);color:var(--muted);border-top:var(--stroke) solid var(--paper-line);padding-top:var(--s4);margin-top:var(--s5)}\n.prose{font-family:var(--reading);font-size:var(--body);line-height:var(--reading-leading);letter-spacing:var(--tracking);white-space:pre-wrap;max-width:var(--read);margin:auto}\n.prose p:last-child{margin-bottom:0}.prose ul{padding-left:var(--s5)}\n.tabs{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s6) 0 var(--s4)}\n.tabs button{flex:1 0 auto;border:var(--stroke) solid var(--line);background:var(--night-soft);color:var(--light);padding:var(--s2) var(--s4);border-radius:var(--radius)}\n.tabs button[aria-selected="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}\n.zodiac-options{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s5)}\n.zodiac-options button[aria-pressed="true"]{background:var(--ink);color:var(--paper);text-decoration:underline}\n.menu-grid{display:grid;grid-template-columns:1fr;gap:var(--s4);margin:var(--s6) 0}\n.menu-tile{text-align:left;margin:0;display:flex;flex-direction:column;gap:var(--s3)}\n.menu-tile strong{font-size:var(--sub)}.menu-tile span{font-size:var(--normal);line-height:var(--leading)}\n.badge{font-size:var(--small);color:var(--muted);border:var(--stroke) solid var(--paper-line);border-radius:var(--radius);padding:var(--s1) var(--s2);align-self:flex-start}\n.category-nav{display:flex;align-items:center;gap:var(--s4);margin:var(--s5) 0}.category-nav h2{margin:0}\n.paywall{border-top:var(--stroke) solid var(--paper-line);padding-top:var(--s5);margin-top:var(--s5)}\n.manse-block{margin-bottom:var(--s7)}.manse-block>p{font-size:var(--small);line-height:var(--leading)}\n.manse-table{min-width:var(--manse-table)}.manse-table small,.manse-glyph small{display:block;font-size:var(--small)}\n.manse-table th:first-child{width:auto}.manse-table td{vertical-align:top}\n.manse-glyph{display:inline-flex;flex-direction:column;padding:var(--s2);font-size:var(--sub);font-weight:var(--strong);color:var(--element)}\n.el-wood{--element:var(--el-wood)}.el-fire{--element:var(--el-fire)}.el-earth{--element:var(--el-earth)}.el-metal{--element:var(--el-metal)}.el-water{--element:var(--el-water)}\n.manse-meter{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s3)}\n.manse-meter progress{accent-color:var(--element);flex:1;min-width:var(--s8);height:var(--s4)}\n.manse-diagram{width:100%;max-width:var(--manse-diagram);display:block;margin:auto}\n.manse-diagram circle{fill:var(--field);stroke:var(--element);stroke-width:var(--manse-diagram-line)}\n.manse-diagram text{fill:var(--element);font-size:var(--small);font-family:var(--ui)}\n.manse-diagram line{stroke-width:var(--manse-diagram-line)}.manse-diagram .generates{stroke:var(--el-wood)}\n.manse-diagram .controls{stroke:var(--el-fire);stroke-dasharray:var(--s2) var(--s1)}.manse-diagram marker{fill:var(--ink)}\n.manse-strength{display:flex;flex-wrap:wrap;border:var(--stroke) solid var(--paper-line)}\n.manse-strength>div{flex:1;padding:var(--s3);text-align:center}.current{background:var(--manse-current);font-weight:var(--strong);outline:var(--stroke) solid var(--line)}\n.manse-daeun{display:flex;min-width:max-content;gap:var(--s2)}.manse-daeun>div{width:var(--manse-cycle);text-align:center;padding:var(--s3);border:var(--stroke) solid var(--paper-line)}\n.manse-daeun p{font-size:var(--small);margin-bottom:var(--s2)}.manse-daeun .manse-glyph{display:flex}\n.manse-year-tabs,.manse-calendar-nav{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-bottom:var(--s4)}\n.manse-year-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}\n#manse-calendar table{min-width:var(--manse-calendar)}#manse-calendar td{height:auto;padding:var(--s3)}\n#manse-calendar small{margin-top:var(--s2)}#manse-calendar[aria-busy="true"]{opacity:.65}\n.manse-legend{display:flex;gap:var(--s5);justify-content:center}.manse-legend>span{padding-inline-start:var(--s5)}\n.generate-legend{border-bottom:var(--manse-diagram-line) solid var(--el-wood)}.control-legend{border-bottom:var(--manse-diagram-line) dashed var(--el-fire)}\n@media(min-width:640px){.menu-grid{grid-template-columns:repeat(2,1fr)}}\n@media(min-width:960px){.menu-grid{grid-template-columns:repeat(3,1fr)}}\n.tab-title{display:flex;flex-direction:column;align-items:baseline;justify-content:space-between;gap:var(--s2)}\n.tab-title span{font:var(--regular) var(--small)/var(--leading) var(--ui);color:var(--muted)}\n.tab-title .topic-label{font:inherit;color:var(--ink)}\nfooter{font-size:var(--small);color:var(--light);border-top:var(--stroke) solid var(--line);padding:var(--s5) 0 var(--s7);margin-top:var(--s7)}\n@media(min-width:640px){.shell{padding:var(--s6)}.paper{padding:var(--s6)}.form-grid{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.tab-title{flex-direction:row;gap:var(--s4)}.primary{flex:0 1 auto;min-width:var(--button-wide)}}\n@media(min-width:960px){.hero{padding:var(--s8) 0 var(--s7)}.form-grid{grid-template-columns:repeat(3,1fr)}}\n</style>\n</head>\n<body>\n<main class="shell">\n  <header class="masthead"><div class="wordmark">새벽 세 시</div><div class="local">나만의 문장 검토실 · LOCAL</div></header>\n  <section class="hero" aria-labelledby="page-title">\n    <p class="eyebrow">03:00 — 조용히, 나를 읽는 시간</p>\n    <h1 id="page-title">사주, 천천히 읽는 밤.</h1>\n    <p>태어난 순간의 구성을 살펴보고, 지금의 나와 닮은 문장을 찾아보세요.<br>입력과 결과는 이 화면에만 머물며 저장하지 않습니다.</p>\n  </section>\n  <section id="category-menu" class="menu-grid"></section>\n  <nav id="category-nav" class="category-nav" hidden><button id="menu-back" class="secondary" type="button"></button><h2 id="category-title"></h2></nav>\n  <section id="input-section" class="paper" aria-labelledby="input-title" hidden>\n    <div class="section-top"><h2 id="input-title">태어난 순간</h2><span class="chapter">01 / 입력</span></div>\n    <form id="birth-form" autocomplete="off">\n      <div class="form-grid">\n        <div class="field"><label for="birth-date">생년월일</label><input id="birth-date" type="text" inputmode="numeric" placeholder="예: 19900517" pattern="[0-9]{8}|[0-9]{4}-[0-9]{2}-[0-9]{2}" title="숫자 여덟 자리 또는 YYYY-MM-DD로 입력해 주세요." maxlength="10" required aria-describedby="date-hint"><p class="hint" id="date-hint">숫자 여덟 자리로 적어도 됩니다. 하이픈은 자동으로 붙어요.</p></div>\n        <div class="field"><label for="calendar">양력 · 음력</label><select id="calendar"><option value="solar">양력</option><option value="lunar">음력</option></select><div id="leap-field" hidden><label for="leap">음력 평달 · 윤달</label><select id="leap" disabled><option value="unknown">모름</option><option value="ordinary">평달</option><option value="leap">윤달</option></select><p class="hint">알고 있다면 평달 또는 윤달을 골라 주세요.</p></div></div>\n        <div class="field"><label for="birth-time">태어난 시각</label><input id="birth-time" type="time" step="60" required><p class="hint">시·분만 입력해 주세요.</p><label class="check"><input id="unknown-time" type="checkbox">태어난 시각을 몰라요</label></div>\n        <div class="field"><label for="gender">성별</label><select id="gender" required><option value="">선택해 주세요</option><option value="female">여성</option><option value="male">남성</option></select><p class="hint">전통 대운 방향 계산에만 사용합니다.</p></div>\n        <div class="field"><label for="city">출생지 · 대한민국 기준</label><select id="city" required><option value="">도시를 선택해 주세요</option>__CITIES__<option value="custom">경도 직접 입력</option></select><div id="longitude-field" hidden><label for="longitude">출생지 경도 (동경 °)</label><input id="longitude" type="number" min="-180" max="180" step="any" placeholder="예: 126.98" disabled></div><p class="hint">도시 대표 경도는 근사값입니다. 해외 출생은 지원하지 않습니다.</p></div>\n        <div class="field"><label for="reference-date">흐름을 살펴볼 기준일</label><input id="reference-date" type="date" value="__TODAY__" required><p class="hint">올해·내년은 입춘, 이번 달은 절기를 기준으로 봅니다.</p></div>\n      </div>\n      <div class="actions"><button class="primary" id="submit" type="submit">내 사주 펼쳐 보기</button><button class="secondary" id="clear" type="button">입력과 결과 지우기</button></div>\n    </form>\n  </section>\n  <div id="status" role="status" aria-live="polite"></div>\n  <section id="error" class="paper error" role="alert" hidden><p id="error-message"></p><div class="actions"><button class="secondary" id="retry" type="button">다시 시도</button><button class="secondary" id="reload" type="button">화면 새로 열기</button></div><p class="hint" id="error-hint">서버를 다시 켰다면 화면을 새로 열어 주세요. 입력은 지워집니다.</p></section>\n  <section id="empty" class="empty" hidden><div class="seal" aria-hidden="true">夜</div><h2>아직 펼치지 않은 이야기</h2><p>위의 정보를 입력하면 만세력과 풀이가 여기에 나타납니다.</p></section>\n  <div id="results" hidden>\n    <section class="paper" id="summary-section" aria-labelledby="summary-title"><h2 id="summary-title"></h2><div id="summary"></div></section>\n    <section class="paper" id="base-section" aria-labelledby="base-title"><div class="section-top"><h2 id="base-title">나를 읽는 첫 문장</h2><span class="chapter">03 / 기본 풀이</span></div><div id="base" class="prose"></div></section>\n    <section class="paper" id="paid-preview" hidden><div id="preview-body" class="prose"></div><div id="category-paywall" class="paywall"></div></section>\n    <div class="tabs" id="tabs" role="tablist" aria-label="주제별 풀이"></div>\n    <section class="paper" id="panel" role="tabpanel" tabindex="0"><h2 id="topic-title" class="tab-title"></h2><div id="topic-body" class="prose"></div></section>\n  </div>\n  <footer><p id="disclaimer" hidden></p><p>127.0.0.1 전용 · 외부 전송 없음 · 입력 및 결과 저장 없음</p></footer>\n</main>\n<script nonce="__TOKEN__">\n\'use strict\';\nconst $=id=>document.getElementById(id), form=$(\'birth-form\');\nconst ZODIAC_UI=__ZODIAC_UI__;\nconst MENU_UI=__MENU_UI__;\nconst MANSE_UI=__MANSE_UI__;\nconst commonErrorUi={retry:$(\'retry\').textContent,reload:$(\'reload\').textContent};\nfunction errorButtons(ui){for(const key of [\'retry\',\'reload\'])$(key).textContent=ui[key];}\nlet requestId=0, controller=null, sections=[], retryZodiac=false;\nlet activeCategory=null, cachedReading=null;\nfunction node(tag,text,parent,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;if(parent)parent.append(e);return e;}\nfunction syncFields(){const unknown=$(\'unknown-time\').checked;$(\'birth-time\').disabled=unknown;$(\'birth-time\').required=!unknown;const lunar=$(\'calendar\').value===\'lunar\';$(\'leap\').disabled=!lunar;$(\'leap-field\').hidden=!lunar;if(!lunar)$(\'leap\').value=\'unknown\';const custom=$(\'city\').value===\'custom\';$(\'longitude-field\').hidden=!custom;$(\'longitude\').disabled=!custom;$(\'longitude\').required=custom;}\n[\'unknown-time\',\'calendar\',\'city\'].forEach(id=>$(id).addEventListener(\'change\',syncFields));\nfunction normalizeBirth(){const value=$(\'birth-date\').value.trim();if(/^[0-9]{8}$/.test(value))$(\'birth-date\').value=value.slice(0,4)+\'-\'+value.slice(4,6)+\'-\'+value.slice(6);}\n$(\'birth-date\').addEventListener(\'blur\',normalizeBirth);\nconst fields={date:\'birth-date\',time:\'birth-time\',calendar:\'calendar\',leap:\'leap\',gender:\'gender\',city:\'city\',longitude:\'longitude\',reference_date:\'reference-date\'};\nfunction resetFieldErrors(){Object.values(fields).forEach(id=>$(id).removeAttribute(\'aria-invalid\'));}\nform.addEventListener(\'input\',resetFieldErrors);form.addEventListener(\'change\',resetFieldErrors);\nfunction clearResults(){sections=[];$(\'results\').hidden=true;$(\'summary\').replaceChildren();$(\'base\').replaceChildren();$(\'tabs\').replaceChildren();$(\'topic-body\').replaceChildren();$(\'topic-title\').replaceChildren();$(\'disclaimer\').textContent=\'\';$(\'disclaimer\').hidden=true;}\nfunction clearAll(){requestId++;if(controller)controller.abort();controller=null;cachedReading=null;form.reset();syncFields();resetFieldErrors();clearResults();$(\'paid-preview\').hidden=true;$(\'preview-body\').replaceChildren();$(\'category-paywall\').replaceChildren();$(\'empty\').hidden=false;$(\'error\').hidden=true;$(\'status\').textContent=\'\';$(\'submit\').disabled=false;}\n$(\'clear\').addEventListener(\'click\',()=>{clearAll();$(\'birth-date\').focus();});\nwindow.addEventListener(\'pagehide\',clearAll);window.addEventListener(\'pageshow\',e=>{if(e.persisted)clearAll();});\nfunction prose(parent,body,flow=false){parent.replaceChildren();if(!flow){if(body.startsWith(\'**한 줄로:** \')){const [headline,...rest]=body.split(\'\\n\');const lead=node(\'p\',undefined,parent);node(\'strong\',\'한 줄로:\',lead);node(\'span\',headline.slice(\'**한 줄로:**\'.length),lead);node(\'p\',rest.join(\'\\n\').trimStart(),parent);}else parent.textContent=body;return;}let list=null;for(const line of body.split(\'\\n\')){if(!line){list=null;continue;}if(line.startsWith(\'### \')){node(\'h3\',line.slice(4),parent);list=null;}else if(line.startsWith(\'**\')&&line.endsWith(\'**\')){node(\'h4\',line.slice(2,-2),parent);list=null;}else if(line.startsWith(\'- \')){if(!list)list=node(\'ul\',undefined,parent);node(\'li\',line.slice(2),list);}else{node(\'p\',line,parent);list=null;}}}\nfunction renderReport(parent,report){parent.replaceChildren();if(report.status!==\'ok\'){node(\'p\',report.body,parent);}else{for(const chapter of report.chapters){const box=node(\'section\',undefined,parent);node(\'h3\',chapter.title,box);for(const item of chapter.items){node(\'h4\',item.label,box);if(item.notice)node(\'p\',item.notice,box);if(item.body)prose(node(\'div\',undefined,box),item.body,true);if(item.rows.length){const table=node(\'table\',undefined,node(\'div\',undefined,box,\'table-wrap\'));node(\'caption\',item.label,table);const keys=item.id===\'daeun_all\'?[\'ordinal\',\'pillar\',\'start_time\',\'theme\',\'current_mark\']:[\'position\',\'pillar\',\'family_short\'];const head=node(\'tr\',undefined,node(\'thead\',undefined,table));for(const label of item.table_columns)node(\'th\',label,head).scope=\'col\';const body=node(\'tbody\',undefined,table);for(const row of item.rows){const tr=node(\'tr\',undefined,body);for(const key of keys){const value=key===\'position\'?({year:\'년\',month:\'월\',day:\'일\',hour:\'시\'}[row[key]]):row[key];node(\'td\',String(value),tr);}}}}}}node(\'p\',report.disclaimer,parent);}\nfunction renderZodiac(parent,s){const ui=s.ui_text;parent.replaceChildren();if(s.message)node(\'p\',s.message,parent);const options=node(\'div\',undefined,parent,\'zodiac-options\');options.setAttribute(\'role\',\'group\');options.setAttribute(\'aria-label\',ui.select_hint);\n const detail=node(\'div\',undefined,parent);detail.setAttribute(\'aria-live\',\'polite\');\n function choose(branch){s.selected=branch;[...options.children].forEach((b,i)=>b.setAttribute(\'aria-pressed\',String(s.options[i].branch===branch)));detail.replaceChildren();const card=s.cards[branch];if(!card){node(\'p\',ui.empty,detail);return;}\n  node(\'h3\',ui.section_personality,detail);prose(node(\'div\',undefined,detail),card.personality,true);node(\'h3\',s.title,detail);node(\'p\',s.preview_label,detail,\'hint\');for(const key of [\'intro\',\'period_note\',\'notice_once\'])node(\'p\',s[key],detail);prose(node(\'div\',undefined,detail),card.yearly,true);\n  const table=node(\'table\',undefined,node(\'div\',undefined,detail,\'table-wrap\'));table.setAttribute(\'aria-label\',ui.year_list_header);node(\'th\',ui.year_list_header,node(\'tr\',undefined,node(\'thead\',undefined,table))).scope=\'col\';const tbody=node(\'tbody\',undefined,table);node(\'td\',card.nominal_birth_years.join(\' · \'),node(\'tr\',undefined,tbody));node(\'p\',s.notice,detail);\n }\n s.options.forEach((option,i)=>{const b=node(\'button\',option.label,options,\'secondary\');b.type=\'button\';b.setAttribute(\'aria-pressed\',\'false\');b.addEventListener(\'click\',()=>choose(option.branch));b.addEventListener(\'keydown\',e=>{let next;if(e.key===\'ArrowRight\')next=(i+1)%s.options.length;if(e.key===\'ArrowLeft\')next=(i+s.options.length-1)%s.options.length;if(e.key===\'Home\')next=0;if(e.key===\'End\')next=s.options.length-1;if(next!==undefined){e.preventDefault();options.children[next].focus();}});});choose(s.selected);node(\'p\',s.disclaimer,parent);\n}\nfunction activate(index,focus=false){if($(\'status\').textContent===ZODIAC_UI.select_hint)$(\'status\').textContent=\'\';const buttons=[...$(\'tabs\').children];buttons.forEach((b,i)=>{b.setAttribute(\'aria-selected\',String(i===index));b.tabIndex=i===index?0:-1;});const s=sections[index];$(\'topic-title\').replaceChildren();node(\'span\',s.label,$(\'topic-title\'),\'topic-label\');if(!activeCategory)node(\'span\',s.key===\'zodiac\'?s.ui_text.subtitle:s.status===\'ok\'?\'천천히 읽어 보세요\':\'판단 보류\',$(\'topic-title\'));$(\'panel\').setAttribute(\'aria-labelledby\',buttons[index].id);if(s.kind===\'newyear\')renderNewyear($(\'topic-body\'),s);else if(s.key===\'report\')renderReport($(\'topic-body\'),s);else if(s.key===\'zodiac\'){renderZodiac($(\'topic-body\'),s);$(\'status\').textContent=s.ui_text.select_hint;}else prose($(\'topic-body\'),s.body,[\'year\',\'next_year\',\'month\'].includes(s.key));$(\'disclaimer\').hidden=s.key===\'zodiac\'||(s.key===\'report\'&&!activeCategory);if(focus)buttons[index].focus();}\nfunction makeTabs(){sections.forEach((s,i)=>{const b=node(\'button\',s.tab_label,$(\'tabs\'));b.type=\'button\';b.id=\'tab-\'+s.key;b.setAttribute(\'role\',\'tab\');b.setAttribute(\'aria-controls\',\'panel\');b.addEventListener(\'click\',()=>activate(i));b.addEventListener(\'keydown\',e=>{let next;if(e.key===\'ArrowRight\')next=(i+1)%sections.length;if(e.key===\'ArrowLeft\')next=(i+sections.length-1)%sections.length;if(e.key===\'Home\')next=0;if(e.key===\'End\')next=sections.length-1;if(next!==undefined){e.preventDefault();activate(next,true);}});});activate(0);$(\'empty\').hidden=true;$(\'results\').hidden=false;}\nfunction show(result){cachedReading=result;if(activeCategory){showCategory(result);return;}clearResults();$(\'summary-section\').hidden=false;$(\'base-section\').hidden=false;renderSummary(result.summary);prose($(\'base\'),result.base.body);sections=result.sections.concat(result.report?[result.report]:[],result.zodiac?[result.zodiac]:[]);$(\'disclaimer\').textContent=result.disclaimer;makeTabs();$(\'status\').textContent=result.status===\'empty\'?\'현재 정보로 풀이를 판단하기 어려워요. 입력을 확인해 주세요.\':\'풀이를 펼쳤어요. 주제 탭에서 이어서 읽어 보세요.\';}\nfunction showZodiac(result){clearResults();$(\'summary-section\').hidden=true;$(\'base-section\').hidden=true;sections=[result];makeTabs();$(\'status\').textContent=result.ui_text.select_hint;}\nasync function loadZodiac(){const id=++requestId;if(controller)controller.abort();controller=new AbortController();retryZodiac=true;clearResults();$(\'empty\').hidden=true;$(\'error\').hidden=true;$(\'error-hint\').hidden=true;errorButtons(ZODIAC_UI);$(\'status\').textContent=ZODIAC_UI.loading;\n try{const response=await fetch(\'/api/zodiac\',{method:\'POST\',cache:\'no-store\',credentials:\'omit\',headers:{\'Content-Type\':\'application/json\',\'X-Local-Token\':\'__TOKEN__\'},body:\'{}\',signal:controller.signal});const result=await response.json();if(id!==requestId)return;if(!response.ok)throw new Error();showZodiac(result);}catch(error){if(id!==requestId||error.name===\'AbortError\')return;$(\'status\').textContent=\'\';$(\'error-message\').textContent=ZODIAC_UI.error;$(\'error\').hidden=false;}\n}\nfunction paywall(parent){node(\'span\',MENU_UI.ui.badge_paid,parent,\'badge\');node(\'p\',MENU_UI.ui.paywall,parent);node(\'p\',MENU_UI.ui.local_test_note,parent,\'hint\');}\nfunction renderNewyear(parent,tab){parent.replaceChildren();if(tab.status!==\'ok\'){node(\'p\',tab.body,parent);return;}for(const s of tab.sections){const box=node(\'section\',undefined,parent);if(s.id===\'paywall\'){box.className=\'paywall\';paywall(box);continue;}if(s.label)node(\'h4\',s.label,box);if(s.id===\'title\')prose(box,s.body,true);else if(s.id===\'months\'){const table=node(\'table\',undefined,node(\'div\',undefined,box,\'table-wrap\'));node(\'caption\',s.label,table);const tbody=node(\'tbody\',undefined,table);for(const row of tab.months){const tr=node(\'tr\',undefined,tbody);node(\'th\',row.period_label,tr).scope=\'row\';node(\'td\',row.headline,tr);node(\'td\',row.body,tr);}}else node(\'p\',s.body,box);}}\nfunction renderMe(parent,me){parent.replaceChildren();if(me.status!==\'ok\'){node(\'p\',me.body,parent);return;}if(me.headline){const lead=node(\'p\',undefined,parent);node(\'strong\',\'한 줄로:\',lead);node(\'span\',\' \'+me.headline,lead);}for(const s of me.sections){const box=node(\'section\',undefined,parent);if(s.notice)node(\'p\',s.notice,box);node(\'h3\',s.label,box);if(s.paragraphs){for(const p of s.paragraphs){if(p.label)node(\'p\',p.label,box);node(\'p\',p.body,box);}}else node(\'p\',s.body,box);}}\nfunction reportPart(report,chapterIds,move=false){const r=JSON.parse(JSON.stringify(report));r.chapters=r.chapters.filter(c=>chapterIds.includes(c.id)||(move&&c.id===\'special\'));if(move){for(const c of r.chapters)c.items=c.items.filter(i=>c.id===\'special\'?i.id===\'move_years\':i.id===\'money_years\');}r.disclaimer=\'\';return r;}\nfunction dedupeCategory(list){\n const copy=JSON.parse(JSON.stringify(list)),seen=new Set();\n function visit(s){\n  if(s.chapters){for(const c of s.chapters)c.items=c.items.filter(visit);s.chapters=s.chapters.filter(c=>c.items.length);return s.chapters.length>0||s.status===\'abstain\';}\n  if(s.status!==\'ok\'||!s.display_fragments?.length)return true;\n  let cursor=0,body=\'\',changed=false;const retained=[];\n  for(const f of s.display_fragments){const index=s.body.indexOf(f.text,cursor);if(index<0)continue;body+=s.body.slice(cursor,index);if(seen.has(f.card_id)){changed=true;}else{seen.add(f.card_id);body+=f.text;retained.push(f);}cursor=index+f.text.length;}\n  if(changed)s.body=(body+s.body.slice(cursor)).replace(/[ \\t]{2,}/g,\' \').trim();\n  s.display_fragments=retained;\n  return Boolean(s.body||s.rows?.length||s.notice);\n }\n return copy.filter(visit);\n}\nfunction previewFirst(list){const first=list[0];if(!first)return \'\';let target=first;if(first.key===\'report\')target=first.chapters.flatMap(c=>c.items).find(i=>i.body);if(!target||!target.body)return \'\';const paragraphs=target.body.split(\'\\n\\n\');let preview=paragraphs.shift();if(preview.startsWith(\'**한 줄로:**\')&&paragraphs.length)preview+=\'\\n\\n\'+paragraphs.shift();target.body=paragraphs.join(\'\\n\\n\');return preview;}\nfunction showCategory(result){clearResults();$(\'paid-preview\').hidden=true;$(\'preview-body\').replaceChildren();$(\'category-paywall\').replaceChildren();$(\'summary-section\').hidden=activeCategory!==\'manse\';$(\'base-section\').hidden=activeCategory!==\'me\';$(\'tabs\').hidden=false;$(\'panel\').hidden=false;$(\'status\').textContent=\'\';const tile=MENU_UI.tiles.find(t=>t.id===activeCategory);$(\'category-title\').textContent=tile.title;$(\'disclaimer\').textContent=result.disclaimer;$(\'disclaimer\').hidden=false;\n const select=keys=>JSON.parse(JSON.stringify(result.sections.filter(s=>keys.includes(s.key))));\n if(activeCategory===\'manse\'){$(\'summary-title\').textContent=MANSE_UI.labels.page_title;$(\'summary\').innerHTML=result.manse;$(\'disclaimer\').hidden=true;sections=[];$(\'results\').hidden=false;$(\'tabs\').hidden=true;$(\'panel\').hidden=true;$(\'empty\').hidden=true;return;}\n if(activeCategory===\'me\'){$(\'base-section\').hidden=true;$(\'tabs\').hidden=true;$(\'topic-title\').textContent=tile.title;$(\'panel\').setAttribute(\'aria-labelledby\',\'topic-title\');renderMe($(\'topic-body\'),result.me);$(\'results\').hidden=false;$(\'empty\').hidden=true;return;}\n else if(activeCategory===\'month\')sections=select([\'month\']);\n else if(activeCategory===\'zodiac\')sections=[result.zodiac];\n else if(activeCategory===\'newyear\'){sections=result.newyear.tabs.map(t=>({...t,key:\'newyear_\'+t.key,kind:\'newyear\',tab_label:t.label}));const selected=result.newyear.tabs.find(t=>t.key===result.newyear.default);if(selected.year)$(\'category-title\').textContent=selected.year+\' · \'+tile.title;}\n else if(activeCategory===\'love\')sections=select([\'love\']).concat(reportPart(result.report,[\'ch3\']));\n else if(activeCategory===\'money_work\')sections=select([\'money\',\'work\']).concat(reportPart(result.report,[\'ch4\'],true));\n else if(activeCategory===\'lack\')sections=select([\'lack\']);\n else sections=[reportPart(result.report,[\'ch1\',\'ch2\',\'ch3\',\'ch4\',\'special\'])];\n sections=dedupeCategory(sections);\n if(tile.access===\'paid\'&&activeCategory!==\'newyear\'){$(\'paid-preview\').hidden=false;const preview=previewFirst(sections);prose($(\'preview-body\'),preview,!preview.startsWith(\'**한 줄로:** \'));paywall($(\'category-paywall\'));sections=sections.filter(s=>s.key===\'report\'||s.body);}\n if(!sections.length){$(\'results\').hidden=false;$(\'empty\').hidden=true;$(\'tabs\').hidden=true;$(\'panel\').hidden=true;return;}\n makeTabs();if(activeCategory===\'newyear\')activate(result.newyear.default===\'next_year\'?1:0);\n}\nfunction showMenu(){requestId++;if(controller)controller.abort();controller=null;activeCategory=null;clearResults();$(\'input-section\').hidden=true;$(\'category-nav\').hidden=true;$(\'category-menu\').hidden=false;$(\'empty\').hidden=true;$(\'error\').hidden=true;$(\'paid-preview\').hidden=true;$(\'preview-body\').replaceChildren();$(\'category-paywall\').replaceChildren();$(\'status\').textContent=\'\';$(\'submit\').disabled=false;renderMenu();}\nfunction openCategory(id){activeCategory=id;$(\'category-menu\').hidden=true;$(\'category-nav\').hidden=false;$(\'category-title\').textContent=MENU_UI.tiles.find(t=>t.id===id).title;$(\'input-section\').hidden=id===\'zodiac\';$(\'empty\').hidden=id===\'zodiac\';$(\'error\').hidden=true;$(\'status\').textContent=\'\';if(cachedReading)showCategory(cachedReading);else if(id===\'zodiac\')loadZodiac();else{clearResults();$(\'birth-date\').focus();}}\nfunction renderMenu(){$(\'category-menu\').replaceChildren();for(const tile of MENU_UI.tiles){const button=node(\'button\',undefined,$(\'category-menu\'),\'paper menu-tile\');button.type=\'button\';let title=tile.title;const selected=cachedReading?.newyear?.tabs.find(t=>t.key===cachedReading.newyear.default);const year=selected?.year||MENU_UI.newyear_year;if(tile.id===\'newyear\'&&year)title=year+\' · \'+title;node(\'strong\',title,button);node(\'span\',MENU_UI.ui[\'badge_\'+tile.access],button,\'badge\');node(\'span\',tile.desc,button);button.addEventListener(\'click\',()=>openCategory(tile.id));}$(\'menu-back\').textContent=MENU_UI.ui.back;}\n$(\'menu-back\').addEventListener(\'click\',showMenu);\nlet calendarRequest=0;\n$(\'summary\').addEventListener(\'click\',async e=>{\n const yearButton=e.target.closest(\'[data-manse-year]\');\n if(yearButton){const key=yearButton.dataset.manseYear;$(\'summary\').querySelectorAll(\'[data-manse-panel]\').forEach(p=>p.hidden=p.dataset.mansePanel!==key);$(\'summary\').querySelectorAll(\'[data-manse-year]\').forEach(b=>b.setAttribute(\'aria-pressed\',String(b===yearButton)));return;}\n const button=e.target.closest(\'[data-calendar]\');if(!button||button.disabled||!button.dataset.calendar)return;\n const box=$(\'manse-calendar\'),id=++calendarRequest,reading=cachedReading;const [year,month]=button.dataset.calendar.split(\'-\').map(Number);\n box.setAttribute(\'aria-busy\',\'true\');box.querySelectorAll(\'button\').forEach(b=>b.disabled=true);\n try{const response=await fetch(\'/api/manse-calendar\',{method:\'POST\',cache:\'no-store\',credentials:\'omit\',headers:{\'Content-Type\':\'application/json\',\'X-Local-Token\':\'__TOKEN__\'},body:JSON.stringify({year,month})});const result=await response.json();if(!response.ok)throw new Error();if(id!==calendarRequest||reading!==cachedReading||!box.isConnected||activeCategory!==\'manse\')return;box.innerHTML=result.html;}\n catch(error){if(id===calendarRequest&&box.isConnected){let message=box.querySelector(\'[role="alert"]\');if(!message){message=node(\'p\',undefined,box);message.setAttribute(\'role\',\'alert\');}message.textContent=MANSE_UI.status.calc_abstain;box.querySelectorAll(\'button\').forEach(b=>b.disabled=!b.dataset.calendar);}}\n finally{if(box.isConnected)box.removeAttribute(\'aria-busy\');}\n});\nwindow.addEventListener(\'DOMContentLoaded\',showMenu);\nform.addEventListener(\'submit\',async e=>{e.preventDefault();normalizeBirth();if(!form.reportValidity())return;const id=++requestId;if(controller)controller.abort();controller=new AbortController();resetFieldErrors();clearResults();$(\'error\').hidden=true;$(\'empty\').hidden=true;$(\'submit\').disabled=true;$(\'status\').textContent=\'태어난 순간을 계산하고 문장을 고르고 있어요. 잠시 기다려 주세요.\';\n retryZodiac=false;$(\'error-hint\').hidden=false;errorButtons(commonErrorUi);const input={date:$(\'birth-date\').value,time:$(\'birth-time\').value,unknown_time:$(\'unknown-time\').checked,calendar:$(\'calendar\').value,leap:$(\'leap\').value,gender:$(\'gender\').value,city:$(\'city\').value,longitude:$(\'longitude\').value,reference_date:$(\'reference-date\').value};\n try{const response=await fetch(\'/api/reading\',{method:\'POST\',cache:\'no-store\',credentials:\'omit\',headers:{\'Content-Type\':\'application/json\',\'X-Local-Token\':\'__TOKEN__\'},body:JSON.stringify(input),signal:controller.signal});const result=await response.json();if(id!==requestId)return;if(!response.ok){$(\'status\').textContent=\'\';$(\'error-message\').textContent=result.error||\'로컬 요청을 처리하지 못했어요. 다시 시도해 주세요.\';$(\'error\').hidden=false;const target=fields[result.field];if(target){$(target).setAttribute(\'aria-invalid\',\'true\');$(target).focus();}return;}show(result);}catch(error){if(id!==requestId||error.name===\'AbortError\')return;$(\'status\').textContent=\'\';$(\'error-message\').textContent=\'로컬 서버에 연결하지 못했어요. 서버가 켜져 있는지 확인한 뒤 다시 시도해 주세요.\';$(\'error\').hidden=false;}finally{if(id===requestId)$(\'submit\').disabled=false;}\n});\n$(\'retry\').addEventListener(\'click\',()=>retryZodiac?loadZodiac():form.requestSubmit());$(\'reload\').addEventListener(\'click\',()=>location.reload());syncFields();\n</script>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_actual_dom_manual_switching_prefill_clear_and_disclaimer (test_v17b.ZodiacTests.test_actual_dom_manual_switching_prefill_clear_and_disclaimer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17b.py", line 180, in test_actual_dom_manual_switching_prefill_clear_and_disclaimer
+    self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
+AssertionError: 1 != 0 : evalmachine.<anonymous>:6
+const MANSE_UI=__MANSE_UI__;
+               ^
+
+ReferenceError: __MANSE_UI__ is not defined
+    at evalmachine.<anonymous>:6:16
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.<anonymous> (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17b_dom.js:18:4)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+
+Node.js v24.19.0
+
+
+======================================================================
+FAIL: test_actual_rendered_ui_only_card_sentences (test_v17c.ZodiacCopyTests.test_actual_rendered_ui_only_card_sentences)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17c.py", line 51, in test_actual_rendered_ui_only_card_sentences
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+AssertionError: 1 != 0 : evalmachine.<anonymous>:6
+const MANSE_UI=__MANSE_UI__;
+               ^
+
+ReferenceError: __MANSE_UI__ is not defined
+    at evalmachine.<anonymous>:6:16
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.<anonymous> (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v17c_dom.js:16:4)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+
+Node.js v24.19.0
+
+
+======================================================================
+FAIL: test_actual_menu_dom_and_category_mapping (test_v18.NewyearTests.test_actual_menu_dom_and_category_mapping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18.py", line 133, in test_actual_menu_dom_and_category_mapping
+    self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
+AssertionError: 1 != 0 : evalmachine.<anonymous>:6
+const MANSE_UI=__MANSE_UI__;
+               ^
+
+ReferenceError: __MANSE_UI__ is not defined
+    at evalmachine.<anonymous>:6:16
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.<anonymous> (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18_dom.js:15:4)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+
+Node.js v24.19.0
+
+
+======================================================================
+FAIL: test_actual_page_dedupe_and_mapping (test_v19c.V19cTests.test_actual_page_dedupe_and_mapping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19c.py", line 32, in test_actual_page_dedupe_and_mapping
+    self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
+AssertionError: 1 != 0 : evalmachine.<anonymous>:6
+const MANSE_UI=__MANSE_UI__;
+               ^
+
+ReferenceError: __MANSE_UI__ is not defined
+    at evalmachine.<anonymous>:6:16
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.<anonymous> (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18_dom.js:15:4)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+
+Node.js v24.19.0
+
+
+----------------------------------------------------------------------
+Ran 427 tests in 535.970s
+
+FAILED (failures=6)

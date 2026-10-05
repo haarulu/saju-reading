@@ -17,6 +17,9 @@
   --ui:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',system-ui,-apple-system,sans-serif;
   --wide:1088px; --read:760px; --target:48px; --radius:4px; --stroke:1px; --outline:4px; --button-wide:240px;
   --regular:400; --medium:500; --strong:600; --label:650;
+  --el-wood:#215e3b; --el-fire:#943627; --el-earth:#785611; --el-metal:#555963; --el-water:#294f86;
+  --manse-table:640px; --manse-calendar:840px; --manse-cycle:128px; --manse-diagram:480px;
+  --manse-current:#ddc896; --manse-diagram-line:2px;
   --leading:1.7; --reading-leading:1.75; --heading-leading:1.5; --tracking:-.01em; --heading-tracking:-.02em;
 }
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -76,6 +79,28 @@ thead th{font-weight:var(--medium);color:var(--muted)}th:first-child{width:20%}
 .badge{font-size:var(--small);color:var(--muted);border:var(--stroke) solid var(--paper-line);border-radius:var(--radius);padding:var(--s1) var(--s2);align-self:flex-start}
 .category-nav{display:flex;align-items:center;gap:var(--s4);margin:var(--s5) 0}.category-nav h2{margin:0}
 .paywall{border-top:var(--stroke) solid var(--paper-line);padding-top:var(--s5);margin-top:var(--s5)}
+.manse-block{margin-bottom:var(--s7)}.manse-block>p{font-size:var(--small);line-height:var(--leading)}
+.manse-table{min-width:var(--manse-table)}.manse-table small,.manse-glyph small{display:block;font-size:var(--small)}
+.manse-table th:first-child{width:auto}.manse-table td{vertical-align:top}
+.manse-glyph{display:inline-flex;flex-direction:column;padding:var(--s2);font-size:var(--sub);font-weight:var(--strong);color:var(--element)}
+.el-wood{--element:var(--el-wood)}.el-fire{--element:var(--el-fire)}.el-earth{--element:var(--el-earth)}.el-metal{--element:var(--el-metal)}.el-water{--element:var(--el-water)}
+.manse-meter{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s3)}
+.manse-meter progress{accent-color:var(--element);flex:1;min-width:var(--s8);height:var(--s4)}
+.manse-diagram{width:100%;max-width:var(--manse-diagram);display:block;margin:auto}
+.manse-diagram circle{fill:var(--field);stroke:var(--element);stroke-width:var(--manse-diagram-line)}
+.manse-diagram text{fill:var(--element);font-size:var(--small);font-family:var(--ui)}
+.manse-diagram line{stroke-width:var(--manse-diagram-line)}.manse-diagram .generates{stroke:var(--el-wood)}
+.manse-diagram .controls{stroke:var(--el-fire);stroke-dasharray:var(--s2) var(--s1)}.manse-diagram marker{fill:var(--ink)}
+.manse-strength{display:flex;flex-wrap:wrap;border:var(--stroke) solid var(--paper-line)}
+.manse-strength>div{flex:1;padding:var(--s3);text-align:center}.current{background:var(--manse-current);font-weight:var(--strong);outline:var(--stroke) solid var(--line)}
+.manse-daeun{display:flex;min-width:max-content;gap:var(--s2)}.manse-daeun>div{width:var(--manse-cycle);text-align:center;padding:var(--s3);border:var(--stroke) solid var(--paper-line)}
+.manse-daeun p{font-size:var(--small);margin-bottom:var(--s2)}.manse-daeun .manse-glyph{display:flex}
+.manse-year-tabs,.manse-calendar-nav{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-bottom:var(--s4)}
+.manse-year-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+#manse-calendar table{min-width:var(--manse-calendar)}#manse-calendar td{height:auto;padding:var(--s3)}
+#manse-calendar small{margin-top:var(--s2)}#manse-calendar[aria-busy="true"]{opacity:.65}
+.manse-legend{display:flex;gap:var(--s5);justify-content:center}.manse-legend>span{padding-inline-start:var(--s5)}
+.generate-legend{border-bottom:var(--manse-diagram-line) solid var(--el-wood)}.control-legend{border-bottom:var(--manse-diagram-line) dashed var(--el-fire)}
 @media(min-width:640px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:960px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
 .tab-title{display:flex;flex-direction:column;align-items:baseline;justify-content:space-between;gap:var(--s2)}
@@ -114,7 +139,7 @@ footer{font-size:var(--small);color:var(--light);border-top:var(--stroke) solid 
   <section id="error" class="paper error" role="alert" hidden><p id="error-message"></p><div class="actions"><button class="secondary" id="retry" type="button">다시 시도</button><button class="secondary" id="reload" type="button">화면 새로 열기</button></div><p class="hint" id="error-hint">서버를 다시 켰다면 화면을 새로 열어 주세요. 입력은 지워집니다.</p></section>
   <section id="empty" class="empty" hidden><div class="seal" aria-hidden="true">夜</div><h2>아직 펼치지 않은 이야기</h2><p>위의 정보를 입력하면 만세력과 풀이가 여기에 나타납니다.</p></section>
   <div id="results" hidden>
-    <section class="paper" id="summary-section" aria-labelledby="summary-title"><div class="section-top"><h2 id="summary-title">나의 만세력</h2><span class="chapter">02 / 구성</span></div><div id="summary"></div></section>
+    <section class="paper" id="summary-section" aria-labelledby="summary-title"><h2 id="summary-title"></h2><div id="summary"></div></section>
     <section class="paper" id="base-section" aria-labelledby="base-title"><div class="section-top"><h2 id="base-title">나를 읽는 첫 문장</h2><span class="chapter">03 / 기본 풀이</span></div><div id="base" class="prose"></div></section>
     <section class="paper" id="paid-preview" hidden><div id="preview-body" class="prose"></div><div id="category-paywall" class="paywall"></div></section>
     <div class="tabs" id="tabs" role="tablist" aria-label="주제별 풀이"></div>
@@ -127,6 +152,7 @@ footer{font-size:var(--small);color:var(--light);border-top:var(--stroke) solid 
 const $=id=>document.getElementById(id), form=$('birth-form');
 const ZODIAC_UI=__ZODIAC_UI__;
 const MENU_UI=__MENU_UI__;
+const MANSE_UI=__MANSE_UI__;
 const commonErrorUi={retry:$('retry').textContent,reload:$('reload').textContent};
 function errorButtons(ui){for(const key of ['retry','reload'])$(key).textContent=ui[key];}
 let requestId=0, controller=null, sections=[], retryZodiac=false;
@@ -144,14 +170,6 @@ function clearAll(){requestId++;if(controller)controller.abort();controller=null
 $('clear').addEventListener('click',()=>{clearAll();$('birth-date').focus();});
 window.addEventListener('pagehide',clearAll);window.addEventListener('pageshow',e=>{if(e.persisted)clearAll();});
 function prose(parent,body,flow=false){parent.replaceChildren();if(!flow){if(body.startsWith('**한 줄로:** ')){const [headline,...rest]=body.split('\n');const lead=node('p',undefined,parent);node('strong','한 줄로:',lead);node('span',headline.slice('**한 줄로:**'.length),lead);node('p',rest.join('\n').trimStart(),parent);}else parent.textContent=body;return;}let list=null;for(const line of body.split('\n')){if(!line){list=null;continue;}if(line.startsWith('### ')){node('h3',line.slice(4),parent);list=null;}else if(line.startsWith('**')&&line.endsWith('**')){node('h4',line.slice(2,-2),parent);list=null;}else if(line.startsWith('- ')){if(!list)list=node('ul',undefined,parent);node('li',line.slice(2),list);}else{node('p',line,parent);list=null;}}}
-function renderSummary(s){const box=$('summary');box.replaceChildren();const hold='이 부분은 지금 정보로는 판단하지 않아요';if(!s.pillars.length){node('p',hold,box);return;}
- const wrap=node('div',undefined,box,'table-wrap'), table=node('table',undefined,wrap);node('caption',s.unknown_time?'시각 미상 · 후보에 공통으로 확정된 값만 표시합니다.':'시 · 일 · 월 · 년 순서로 읽는 네 기둥',table);
- const head=node('tr',undefined,node('thead',undefined,table));node('th','구분',head).scope='col';for(const p of s.pillars)node('th',p.label,head).scope='col';
- const tbody=node('tbody',undefined,table);for(const [label,index] of [['천간',0],['지지',1],['천간 십신',2]]){const row=node('tr',undefined,tbody);node('th',label,row).scope='row';for(const p of s.pillars){const value=index===2?p.ten_god:p.ko&&p.hanja?p.ko[index]+' '+p.hanja[index]:null;node('td',value||'판단 보류',row,index===2?'':'glyph');}}
- const facts=node('div',undefined,box,'facts');const elements=node('div',undefined,facts);node('h3','오행 · 개수 기준',elements);if(s.elements){const list=node('ul',undefined,elements,'element-list');for(const [key,label] of [['wood','목'],['fire','화'],['earth','토'],['metal','금'],['water','수']])node('li',label+' '+s.elements[key]+'개',list);}else node('p',hold,elements);
- const strength=node('div',undefined,facts);node('h3','기운의 강약',strength);node('p',s.strength||hold,strength);const luck=node('div',undefined,facts);node('h3','현재 대운',luck);node('p',s.current_luck?s.current_luck.ko+' '+s.current_luck.hanja+' · '+s.current_luck.ordinal+'번째':hold,luck);
- const info=node('div',undefined,box,'corrections');for(const text of s.corrections)node('div',text,info);node('div','개수는 세력이나 용신 판정이 아닙니다. 날짜 경계는 엔진 정책을 따릅니다.',info);
-}
 function renderReport(parent,report){parent.replaceChildren();if(report.status!=='ok'){node('p',report.body,parent);}else{for(const chapter of report.chapters){const box=node('section',undefined,parent);node('h3',chapter.title,box);for(const item of chapter.items){node('h4',item.label,box);if(item.notice)node('p',item.notice,box);if(item.body)prose(node('div',undefined,box),item.body,true);if(item.rows.length){const table=node('table',undefined,node('div',undefined,box,'table-wrap'));node('caption',item.label,table);const keys=item.id==='daeun_all'?['ordinal','pillar','start_time','theme','current_mark']:['position','pillar','family_short'];const head=node('tr',undefined,node('thead',undefined,table));for(const label of item.table_columns)node('th',label,head).scope='col';const body=node('tbody',undefined,table);for(const row of item.rows){const tr=node('tr',undefined,body);for(const key of keys){const value=key==='position'?({year:'년',month:'월',day:'일',hour:'시'}[row[key]]):row[key];node('td',String(value),tr);}}}}}}node('p',report.disclaimer,parent);}
 function renderZodiac(parent,s){const ui=s.ui_text;parent.replaceChildren();if(s.message)node('p',s.message,parent);const options=node('div',undefined,parent,'zodiac-options');options.setAttribute('role','group');options.setAttribute('aria-label',ui.select_hint);
  const detail=node('div',undefined,parent);detail.setAttribute('aria-live','polite');
@@ -163,7 +181,7 @@ function renderZodiac(parent,s){const ui=s.ui_text;parent.replaceChildren();if(s
 }
 function activate(index,focus=false){if($('status').textContent===ZODIAC_UI.select_hint)$('status').textContent='';const buttons=[...$('tabs').children];buttons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1;});const s=sections[index];$('topic-title').replaceChildren();node('span',s.label,$('topic-title'),'topic-label');if(!activeCategory)node('span',s.key==='zodiac'?s.ui_text.subtitle:s.status==='ok'?'천천히 읽어 보세요':'판단 보류',$('topic-title'));$('panel').setAttribute('aria-labelledby',buttons[index].id);if(s.kind==='newyear')renderNewyear($('topic-body'),s);else if(s.key==='report')renderReport($('topic-body'),s);else if(s.key==='zodiac'){renderZodiac($('topic-body'),s);$('status').textContent=s.ui_text.select_hint;}else prose($('topic-body'),s.body,['year','next_year','month'].includes(s.key));$('disclaimer').hidden=s.key==='zodiac'||(s.key==='report'&&!activeCategory);if(focus)buttons[index].focus();}
 function makeTabs(){sections.forEach((s,i)=>{const b=node('button',s.tab_label,$('tabs'));b.type='button';b.id='tab-'+s.key;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.addEventListener('click',()=>activate(i));b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%sections.length;if(e.key==='ArrowLeft')next=(i+sections.length-1)%sections.length;if(e.key==='Home')next=0;if(e.key==='End')next=sections.length-1;if(next!==undefined){e.preventDefault();activate(next,true);}});});activate(0);$('empty').hidden=true;$('results').hidden=false;}
-function show(result){cachedReading=result;if(activeCategory){showCategory(result);return;}clearResults();$('summary-section').hidden=false;$('base-section').hidden=false;renderSummary(result.summary);prose($('base'),result.base.body);sections=result.sections.concat(result.report?[result.report]:[],result.zodiac?[result.zodiac]:[]);$('disclaimer').textContent=result.disclaimer;makeTabs();$('status').textContent=result.status==='empty'?'현재 정보로 풀이를 판단하기 어려워요. 입력을 확인해 주세요.':'풀이를 펼쳤어요. 주제 탭에서 이어서 읽어 보세요.';}
+function show(result){cachedReading=result;if(activeCategory){showCategory(result);return;}clearResults();$('summary-section').hidden=true;$('base-section').hidden=false;prose($('base'),result.base.body);sections=result.sections.concat(result.report?[result.report]:[],result.zodiac?[result.zodiac]:[]);$('disclaimer').textContent=result.disclaimer;makeTabs();$('status').textContent=result.status==='empty'?'현재 정보로 풀이를 판단하기 어려워요. 입력을 확인해 주세요.':'풀이를 펼쳤어요. 주제 탭에서 이어서 읽어 보세요.';}
 function showZodiac(result){clearResults();$('summary-section').hidden=true;$('base-section').hidden=true;sections=[result];makeTabs();$('status').textContent=result.ui_text.select_hint;}
 async function loadZodiac(){const id=++requestId;if(controller)controller.abort();controller=new AbortController();retryZodiac=true;clearResults();$('empty').hidden=true;$('error').hidden=true;$('error-hint').hidden=true;errorButtons(ZODIAC_UI);$('status').textContent=ZODIAC_UI.loading;
  try{const response=await fetch('/api/zodiac',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json','X-Local-Token':'__TOKEN__'},body:'{}',signal:controller.signal});const result=await response.json();if(id!==requestId)return;if(!response.ok)throw new Error();showZodiac(result);}catch(error){if(id!==requestId||error.name==='AbortError')return;$('status').textContent='';$('error-message').textContent=ZODIAC_UI.error;$('error').hidden=false;}
@@ -188,7 +206,7 @@ function dedupeCategory(list){
 function previewFirst(list){const first=list[0];if(!first)return '';let target=first;if(first.key==='report')target=first.chapters.flatMap(c=>c.items).find(i=>i.body);if(!target||!target.body)return '';const paragraphs=target.body.split('\n\n');let preview=paragraphs.shift();if(preview.startsWith('**한 줄로:**')&&paragraphs.length)preview+='\n\n'+paragraphs.shift();target.body=paragraphs.join('\n\n');return preview;}
 function showCategory(result){clearResults();$('paid-preview').hidden=true;$('preview-body').replaceChildren();$('category-paywall').replaceChildren();$('summary-section').hidden=activeCategory!=='manse';$('base-section').hidden=activeCategory!=='me';$('tabs').hidden=false;$('panel').hidden=false;$('status').textContent='';const tile=MENU_UI.tiles.find(t=>t.id===activeCategory);$('category-title').textContent=tile.title;$('disclaimer').textContent=result.disclaimer;$('disclaimer').hidden=false;
  const select=keys=>JSON.parse(JSON.stringify(result.sections.filter(s=>keys.includes(s.key))));
- if(activeCategory==='manse'){renderSummary(result.summary);sections=[];$('results').hidden=false;$('tabs').hidden=true;$('panel').hidden=true;$('empty').hidden=true;return;}
+ if(activeCategory==='manse'){$('summary-title').textContent=MANSE_UI.labels.page_title;mountManse($('summary'),result.manse);$('disclaimer').hidden=true;sections=[];$('results').hidden=false;$('tabs').hidden=true;$('panel').hidden=true;$('empty').hidden=true;return;}
  if(activeCategory==='me'){$('base-section').hidden=true;$('tabs').hidden=true;$('topic-title').textContent=tile.title;$('panel').setAttribute('aria-labelledby','topic-title');renderMe($('topic-body'),result.me);$('results').hidden=false;$('empty').hidden=true;return;}
  else if(activeCategory==='month')sections=select(['month']);
  else if(activeCategory==='zodiac')sections=[result.zodiac];
@@ -206,6 +224,30 @@ function showMenu(){requestId++;if(controller)controller.abort();controller=null
 function openCategory(id){activeCategory=id;$('category-menu').hidden=true;$('category-nav').hidden=false;$('category-title').textContent=MENU_UI.tiles.find(t=>t.id===id).title;$('input-section').hidden=id==='zodiac';$('empty').hidden=id==='zodiac';$('error').hidden=true;$('status').textContent='';if(cachedReading)showCategory(cachedReading);else if(id==='zodiac')loadZodiac();else{clearResults();$('birth-date').focus();}}
 function renderMenu(){$('category-menu').replaceChildren();for(const tile of MENU_UI.tiles){const button=node('button',undefined,$('category-menu'),'paper menu-tile');button.type='button';let title=tile.title;const selected=cachedReading?.newyear?.tabs.find(t=>t.key===cachedReading.newyear.default);const year=selected?.year||MENU_UI.newyear_year;if(tile.id==='newyear'&&year)title=year+' · '+title;node('strong',title,button);node('span',MENU_UI.ui['badge_'+tile.access],button,'badge');node('span',tile.desc,button);button.addEventListener('click',()=>openCategory(tile.id));}$('menu-back').textContent=MENU_UI.ui.back;}
 $('menu-back').addEventListener('click',showMenu);
+function mountManse(parent,tree){
+ const tags=new Set('section h3 h4 p span small strong div table thead tbody tr th td button progress svg title defs marker path line g circle text tspan'.split(' '));
+ const attributes=new Set('class id scope colspan type hidden disabled max value role viewbox refx refy markerwidth markerheight orient d x1 y1 x2 y2 marker-end transform r text-anchor y'.split(' '));
+ const svgNames={viewbox:'viewBox',refx:'refX',refy:'refY',markerwidth:'markerWidth',markerheight:'markerHeight'};
+ function build(item,svg=false){
+  if(typeof item==='string')return document.createTextNode(item);
+  if(!item||!tags.has(item.tag)||!Array.isArray(item.children))throw new Error('Invalid display tree');
+  svg=svg||item.tag==='svg';const e=svg?document.createElementNS('http://www.w3.org/2000/svg',item.tag):document.createElement(item.tag);
+  for(const [key,value] of Object.entries(item.attrs||{})){if(!attributes.has(key)&&!key.startsWith('aria-')&&!key.startsWith('data-'))throw new Error('Invalid display attribute');if(key==='marker-end'&&value!=='url(#manse-arrow)')throw new Error('Invalid marker');e.setAttribute(svgNames[key]||key,value===null?'':String(value));}
+  for(const child of item.children)e.append(build(child,svg));return e;
+ }
+ const nodes=tree.map(item=>build(item));parent.replaceChildren();for(const e of nodes)parent.append(e);
+}
+let calendarRequest=0;
+$('summary').addEventListener('click',async e=>{
+ const yearButton=e.target.closest('[data-manse-year]');
+ if(yearButton){const key=yearButton.dataset.manseYear;$('summary').querySelectorAll('[data-manse-panel]').forEach(p=>p.hidden=p.dataset.mansePanel!==key);$('summary').querySelectorAll('[data-manse-year]').forEach(b=>b.setAttribute('aria-pressed',String(b===yearButton)));return;}
+ const button=e.target.closest('[data-calendar]');if(!button||button.disabled||!button.dataset.calendar)return;
+ const box=$('manse-calendar'),id=++calendarRequest,reading=cachedReading;const [year,month]=button.dataset.calendar.split('-').map(Number);
+ box.setAttribute('aria-busy','true');box.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{const response=await fetch('/api/manse-calendar',{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json','X-Local-Token':'__TOKEN__'},body:JSON.stringify({year,month})});const result=await response.json();if(!response.ok)throw new Error();if(id!==calendarRequest||reading!==cachedReading||!box.isConnected||activeCategory!=='manse')return;mountManse(box,result.tree);}
+ catch(error){if(id===calendarRequest&&box.isConnected){let message=box.querySelector('[role="alert"]');if(!message){message=node('p',undefined,box);message.setAttribute('role','alert');}message.textContent=MANSE_UI.status.calc_abstain;box.querySelectorAll('button').forEach(b=>b.disabled=!b.dataset.calendar);}}
+ finally{if(box.isConnected)box.removeAttribute('aria-busy');}
+});
 window.addEventListener('DOMContentLoaded',showMenu);
 form.addEventListener('submit',async e=>{e.preventDefault();normalizeBirth();if(!form.reportValidity())return;const id=++requestId;if(controller)controller.abort();controller=new AbortController();resetFieldErrors();clearResults();$('error').hidden=true;$('empty').hidden=true;$('submit').disabled=true;$('status').textContent='태어난 순간을 계산하고 문장을 고르고 있어요. 잠시 기다려 주세요.';
  retryZodiac=false;$('error-hint').hidden=false;errorButtons(commonErrorUi);const input={date:$('birth-date').value,time:$('birth-time').value,unknown_time:$('unknown-time').checked,calendar:$('calendar').value,leap:$('leap').value,gender:$('gender').value,city:$('city').value,longitude:$('longitude').value,reference_date:$('reference-date').value};

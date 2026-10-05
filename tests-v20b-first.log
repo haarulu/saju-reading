@@ -1,0 +1,13 @@
+test_calendar_range_and_24_hour_term (test_v20b.ManseTests.test_calendar_range_and_24_hour_term) ... ok
+test_candidate_disagreement_and_no_representative (test_v20b.ManseTests.test_candidate_disagreement_and_no_representative) ... ok
+test_counts_incomplete_and_no_category (test_v20b.ManseTests.test_counts_incomplete_and_no_category) ... ok
+test_known_counts_chart_and_strength (test_v20b.ManseTests.test_known_counts_chart_and_strength) ... ok
+test_parent_and_input_immutable (test_v20b.ManseTests.test_parent_and_input_immutable) ... ok
+test_pin (test_v20b.ManseTests.test_pin) ... ok
+test_render_copy_trace_and_no_score (test_v20b.ManseTests.test_render_copy_trace_and_no_score) ... ok
+test_year_month_values_and_boundaries (test_v20b.ManseTests.test_year_month_values_and_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.805s
+
+OK

@@ -1,0 +1,28 @@
+test_all_display_text_sources_even_when_held (test_v20b.ManseTests.test_all_display_text_sources_even_when_held) ... ok
+test_birth_rounding_date_rollover_offset_and_lunar (test_v20b.ManseTests.test_birth_rounding_date_rollover_offset_and_lunar) ... ok
+test_calendar_endpoint_security_no_input_logs (test_v20b.ManseTests.test_calendar_endpoint_security_no_input_logs) ... ok
+test_calendar_range_and_24_hour_term (test_v20b.ManseTests.test_calendar_range_and_24_hour_term) ... ok
+test_candidate_disagreement_and_no_representative (test_v20b.ManseTests.test_candidate_disagreement_and_no_representative) ... ok
+test_counts_incomplete_and_no_category (test_v20b.ManseTests.test_counts_incomplete_and_no_category) ... ok
+test_current_luck_disagreement_not_forced_and_age_is_start_only (test_v20b.ManseTests.test_current_luck_disagreement_not_forced_and_age_is_start_only) ... ok
+test_kasi_failure_preserves_natal_and_never_reports_boundary (test_v20b.ManseTests.test_kasi_failure_preserves_natal_and_never_reports_boundary) ... ok
+test_known_counts_chart_and_strength (test_v20b.ManseTests.test_known_counts_chart_and_strength) ... ok
+test_main_qi_requires_unique_active_match (test_v20b.ManseTests.test_main_qi_requires_unique_active_match) ... ok
+test_parent_and_input_immutable (test_v20b.ManseTests.test_parent_and_input_immutable) ... ok
+test_pin (test_v20b.ManseTests.test_pin) ... ok
+test_reference_range_and_non_boundary_source_failure_messages (test_v20b.ManseTests.test_reference_range_and_non_boundary_source_failure_messages) ... ok
+test_render_copy_trace_and_no_score (test_v20b.ManseTests.test_render_copy_trace_and_no_score) ... ok
+test_render_malicious_city_is_escaped (test_v20b.ManseTests.test_render_malicious_city_is_escaped) ... ok
+test_three_combination_payload_contract_and_inactive_filter (test_v20b.ManseTests.test_three_combination_payload_contract_and_inactive_filter) ... ok
+test_unknown_thirteen_candidates_common_cells (test_v20b.ManseTests.test_unknown_thirteen_candidates_common_cells) ... ok
+test_year_month_values_and_boundaries (test_v20b.ManseTests.test_year_month_values_and_boundaries) ... ok
+test_actual_page_script_dom_render_switch_and_clear (test_v15.ReportTests.test_actual_page_script_dom_render_switch_and_clear) ... ok
+test_report_tab_gothic_and_safe_dom (test_v15.ReportTests.test_report_tab_gothic_and_safe_dom) ... ok
+test_actual_dom_manual_switching_prefill_clear_and_disclaimer (test_v17b.ZodiacTests.test_actual_dom_manual_switching_prefill_clear_and_disclaimer) ... ok
+test_actual_menu_dom_and_category_mapping (test_v18.NewyearTests.test_actual_menu_dom_and_category_mapping) ... ok
+test_actual_page_dedupe_and_mapping (test_v19c.V19cTests.test_actual_page_dedupe_and_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 3.519s
+
+OK

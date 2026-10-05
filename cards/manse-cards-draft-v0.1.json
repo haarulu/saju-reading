@@ -1,0 +1,186 @@
+{
+  "schema": "saju-manse-cards",
+  "version": "0.1.0",
+  "created": "2026-10-05",
+  "review_status": "draft",
+  "category": "manse",
+  "access": "free",
+  "purpose": "만세력 표 화면의 모든 고정 문구. 값(간지·십성 이름·개수·퍼센트·날짜·시각·분)은 엔진/기존 함수 결과를 그대로 표시하고, 문장은 이 카드에서만 가져온다.",
+  "style_rules": [
+    "만세력은 표 화면이라 라벨에 명리 용어를 그대로 쓴다. 용어 수 제한은 help·note·status 문장에만 적용(문장당 최대 두 개).",
+    "help·note·status 문장은 기존 금지어·어미·숫자·질문 검사를 그대로 적용한다. 라벨과 표 값은 숫자 검사 대상이 아니다.",
+    "점수·길흉·좋다/나쁘다 표현 금지. 신강약은 네 단계 이름만 쓰고 점수는 표시하지 않는다."
+  ],
+  "labels": {
+    "page_title": "만세력",
+    "sections": {
+      "birth": "출생 정보",
+      "chart": "사주표",
+      "elements": "오행",
+      "ten_gods": "십성",
+      "strength": "신강·신약",
+      "relations": "합·충·형",
+      "daeun": "대운",
+      "year_month": "연운·월운",
+      "calendar": "일진 달력"
+    },
+    "birth": {
+      "solar": "양력",
+      "lunar": "음력",
+      "lunar_leap": "윤달",
+      "time": "태어난 시각",
+      "time_unknown": "모름",
+      "place": "태어난 곳",
+      "solar_time": "계산에 쓴 시각",
+      "correction": "보정"
+    },
+    "columns": {
+      "hour": "시주",
+      "day": "일주",
+      "month": "월주",
+      "year": "년주"
+    },
+    "palace": {
+      "year": "초년",
+      "month": "청년",
+      "day": "중년",
+      "hour": "말년"
+    },
+    "rows": {
+      "stem_ten_god": "십성",
+      "stem": "천간",
+      "branch": "지지",
+      "branch_ten_god": "십성",
+      "hidden_stems": "지장간",
+      "hidden_ten_gods": "지장간 십성"
+    },
+    "day_master": "일간(나)",
+    "hour_unknown_cell": "모름",
+    "differs_cell": "시각에 따라 달라요",
+    "yin": "음",
+    "yang": "양",
+    "elements": {
+      "wood": "목",
+      "fire": "화",
+      "earth": "토",
+      "metal": "금",
+      "water": "수"
+    },
+    "element_words": {
+      "wood": "나무",
+      "fire": "불",
+      "earth": "흙",
+      "metal": "쇠",
+      "water": "물"
+    },
+    "families": {
+      "peer": "비겁",
+      "output": "식상",
+      "wealth": "재성",
+      "power": "관성",
+      "resource": "인성"
+    },
+    "diagram": {
+      "me": "나",
+      "generate": "생",
+      "control": "극"
+    },
+    "strength_scale": {
+      "sin_yak": "신약",
+      "junghwa_sin_yak": "중화신약",
+      "junghwa_sin_gang": "중화신강",
+      "sin_gang": "신강"
+    },
+    "relations": {
+      "stem_combination": "천간합",
+      "branch_clash": "지지충",
+      "branch_punishment": "지지형",
+      "six_combination": "육합",
+      "three_combination": "삼합"
+    },
+    "daeun": {
+      "start_age": "대운 시작 나이",
+      "start_age_value": "약 {start_age_label}~{end_age_label}세",
+      "start_year": "{year}년부터",
+      "start_year_approx": "{year}년 무렵부터",
+      "current": "지금"
+    },
+    "year_month": {
+      "this_year": "올해",
+      "next_year": "내년",
+      "year_title": "{year}년 {ganzhi_ko}년",
+      "month_col_term": "절기",
+      "month_col_start": "시작",
+      "month_col_ganzhi": "월간지",
+      "month_col_stem": "천간 십성",
+      "month_col_branch": "지지 십성"
+    },
+    "calendar": {
+      "prev": "이전 달",
+      "next": "다음 달",
+      "today": "오늘",
+      "month_title": "{year}년 {month}월",
+      "weekdays": ["일", "월", "화", "수", "목", "금", "토"]
+    }
+  },
+  "help": {
+    "birth": "태어난 곳의 경도와 그날 해의 움직임에 맞춰 시각을 고친 뒤 계산했어요.",
+    "chart": "위쪽 천간은 겉으로 드러나는 기운이고, 아래쪽 지지는 바탕에 깔린 기운이에요.",
+    "palace": "흔히 년주는 어린 시절, 월주는 청년기, 일주는 중년, 시주는 말년의 자리로 봐요.",
+    "ten_god": "십성은 나를 뜻하는 일간과 다른 글자의 관계를 열 가지 이름으로 나눈 거예요.",
+    "hidden_stems": "지장간은 지지 안에 함께 들어 있는 천간이에요. 지지 십성은 그중 대표 글자를 기준으로 했어요.",
+    "elements": "네 기둥 여덟 글자에서 각 오행이 몇 개인지 센 거예요. 지장간은 넣지 않았어요.",
+    "diagram": "화살표 하나는 살려 주는 흐름이고, 별 모양 선은 누르는 흐름이에요. 가운데 이름은 나를 기준으로 본 관계예요.",
+    "ten_gods": "일간을 뺀 일곱 자리에서 십성을 센 거예요. 그래서 오행 개수와 합계가 달라요.",
+    "strength": "일간을 돕는 기운과 빼는 기운이 얼마나 되는지 네 단계로 나눴어요. 어느 쪽이 더 낫다는 뜻은 아니에요.",
+    "relations": "글자끼리 끌어당기거나 부딪치는 짝을 표시했어요. 짝이 있다고 일이 정해지는 건 아니에요.",
+    "daeun": "대운은 열 해마다 바뀌는 큰 흐름이에요. 시작 나이는 계산 방식에 따라 조금 넓게 잡았어요.",
+    "year_month": "한 해는 입춘부터, 한 달은 절기가 시작하는 날부터 바뀌어요.",
+    "calendar": "날짜마다 그날의 간지를 적었어요. 달력 날짜를 기준으로 한 간지예요."
+  },
+  "notes": {
+    "time_unknown": "태어난 시각을 모르면 시주는 비워 두고, 시각에 따라 달라지는 칸은 따로 표시해요.",
+    "offset_not_standard": "그 시기의 한국 표준시와 서머타임을 반영해 계산했어요.",
+    "lunar_input": "음력으로 넣은 날짜를 양력으로 바꿔 계산했어요."
+  },
+  "status": {
+    "calc_abstain": "이 날짜와 시각으로는 만세력을 정확히 계산하기 어려워요. 날짜와 시각을 다시 확인해 주세요.",
+    "out_of_range": "이 날짜는 아직 계산할 수 있는 범위 밖이에요.",
+    "lunar_abstain": "이 음력 날짜는 평달인지 윤달인지에 따라 양력이 달라져요. 윤달 여부를 골라 주세요.",
+    "counts_time_unknown": "태어난 시각을 넣으면 개수까지 정확히 보여 드려요.",
+    "strength_abstain": "지금 정보로는 신강과 신약 중 한쪽으로 나누기 어려운 사주예요.",
+    "strength_time_unknown": "태어난 시각을 넣으면 신강·신약을 알려 드려요.",
+    "relations_none": "서로 합이나 충을 이루는 짝이 없어요.",
+    "daeun_category_missing": "대운은 남녀 구분이 있어야 순서를 정할 수 있어요. 입력 화면에서 골라 주세요.",
+    "daeun_abstain": "태어난 시각에 따라 대운이 달라져서 하나로 정하기 어려워요.",
+    "year_unavailable": "오늘은 입춘이라 해가 바뀌는 날이에요. 내일부터 다시 보여 드려요.",
+    "month_unavailable": "오늘은 절기가 바뀌는 날이라 이 달 줄은 내일부터 보여 드려요.",
+    "flow_day_master_differs": "태어난 시각에 따라 일간이 달라져서 연운·월운의 십성은 시각을 넣어야 알려 드려요."
+  },
+  "display_rules": {
+    "order": "birth → chart → elements(+diagram) → ten_gods → strength → relations → daeun → year_month → calendar. 각 섹션 제목 아래 help 한 줄.",
+    "chart": "열 순서는 시주·일주·월주·년주(왼쪽부터). 열 머리에 columns 라벨과 그 아래 palace 라벨. 행 순서: 천간 십성 → 천간 → 지지 → 지지 십성(본기) → 지장간 → 지장간 십성. 일간 칸 십성 자리에는 day_master 라벨. 각 글자는 한자+한글, 오행 색, 음/양 표시. 지장간은 엔진 목록 순서 그대로, 본기·중기·여기 등급이나 비율 표시 금지.",
+    "element_colors": "목 초록, 화 빨강, 토 노랑, 금 회색, 수 남색 계열. 색 토큰으로 정의하고 다크 모드에서도 구분되게.",
+    "elements": "다섯 오행마다 이름(라벨+element_words), 개수, 퍼센트(개수÷8, 정수 반올림, 표시 합계가 100이 아닐 수 있음). 막대 하나씩.",
+    "diagram": "오각형 다섯 꼭짓점(목·화·토·금·수 순서, 시계 방향). 바깥 화살표 = 생(목→화→토→금→수→목), 안쪽 별 = 극(목→토→수→화→금→목). 꼭짓점마다 오행 이름·개수, 그 아래 일간 기준 갈래 이름(families). 일간 오행 꼭짓점에 diagram.me 표시. 갈래는 기존 오행 관계 함수로 계산하고 새 표를 만들지 않는다. SVG 인라인, 글자는 카드 라벨만.",
+    "ten_gods": "main_qi.count_candidate 결과 그대로(일간 제외, 일지 포함). 다섯 갈래 묶음 아래 십성 열 개 이름과 개수, 퍼센트(개수÷집계 합계). complete=false면 개수 대신 counts_time_unknown.",
+    "strength": "네 단계 가로 막대(strength_scale 순서), 판정 칸만 강조. 점수·점수 범위·백분율 표시 금지. status≠ok면 막대 없이 status 문장.",
+    "relations": "종류별 묶음. 각 줄은 관련 위치 라벨 두세 개와 글자(예: 월지 午 — 일지 子). 형은 방향이 있으면 화살표로. active·eligible만. 하나도 없으면 relations_none.",
+    "daeun": "가로 스크롤 열 여덟 개, 왼쪽이 가장 늦은 대운이 되도록 오른쪽부터 순서대로(사주표와 같은 방향). 열마다 시작 연도(transition_bounds의 하한·상한 연도가 같으면 start_year, 다르면 start_year_approx), 천간 십성, 간지(한자+한글, 오행 색), 지지 본기 십성. 현재 대운 열 강조와 current 라벨. 섹션 머리에 start_age + start_age_value(report.daeun_rows의 라벨 재사용).",
+    "year_month": "올해/내년 탭. 탭 제목 year_title. 연 간지와 천간·지지 본기 십성 한 줄, 그 아래 열두 절월 표(절기 이름, KASI 공표 시작 날짜·시각, 월간지, 천간 십성, 지지 본기 십성). 기준일이 속한 절월 행 강조. 입춘·절 당일 보류는 기존 kasi_flow 규칙 그대로.",
+    "calendar": "기준일이 속한 달의 일~토 격자. 칸마다 날짜와 calendar_math.gregorian_to_jdn → ganzhi.day_ganzhi_from_jdn 간지(한자+한글). 그날 시작하는 24절기는 이름과 공표 시각을 함께. 음력·공휴일·개인 십성 표시 안 함. 이전/다음 달 이동은 1940-01~2050-12 안에서만.",
+    "time_unknown": "모든 후보에서 같은 값만 표시. 시주 열은 hour_unknown_cell. 후보마다 다른 칸은 differs_cell. 진태양시·보정 행 숨김. 개수가 후보마다 다르면 counts_time_unknown. 시각 하나를 대입하거나 대표 후보를 고르지 않는다. notes.time_unknown을 사주표 위에 한 번.",
+    "correction": "보정 = 같은 순간의 민간시각과 진태양시 차이를 분 단위 반올림(+/− 부호). 날짜가 바뀌면 계산에 쓴 시각에 날짜도 함께. offset_seconds가 32400이 아니면 notes.offset_not_standard를 출생 정보 아래 한 번.",
+    "omit": "값이 없거나 보류인 칸은 빈칸이 아니라 위 status 문장 또는 differs_cell. 0개와 보류를 구분한다."
+  },
+  "later": [
+    "12운성·12신살·공망·원진·파·해·방합: 출처를 확인한 표를 정한 뒤 별도 카드 버전으로 추가",
+    "득령·득지·득시·득세: 판정 정의 문서화 후 추가",
+    "신강약 분포 그래프: 계산 방식·통계청 출생아 수 가중치 결정 후 추가",
+    "일진 달력의 개인 십성, 음력 날짜, 공휴일"
+  ],
+  "required_disclaimer": "전통 명리 계산 방식을 따른 표이며 성격이나 미래를 증명하지 않습니다.",
+  "changelog": [
+    "v0.1.0: 만세력 표 화면 첫 카드. 출생 정보·사주표·오행 생극도·십성·신강약 네 단계·합충형·대운·연운월운·일진 달력"
+  ]
+}

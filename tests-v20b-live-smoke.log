@@ -1,0 +1,3 @@
+GET /: 200, no-store, new manse UI bootstrap present = True
+POST /api/reading: 200, no-store, synthetic only, nine manse sections
+POST /api/manse-calendar: 200, last supported month, safe element tree
