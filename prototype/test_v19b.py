@@ -19,7 +19,7 @@ class MeRefreshTests(unittest.TestCase):
         return json.loads((MATERIALS/'me-cards-draft-v0.1.json').read_text(encoding='utf-8'))
 
     def test_approved_pin(self):
-        self.assertEqual(me.load_me_cards()['version'],'0.1.1')
+        self.assertEqual(me.load_me_cards()['version'],'0.1.2')
 
     def test_unknown_note_once_before_portrait_without_changing_reading(self):
         payload=fixtures()['unknown_classified']; before=assemble(payload)

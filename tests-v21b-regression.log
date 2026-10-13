@@ -1,0 +1,8 @@
+test_actual_menu_dom_and_category_mapping (test_v18.NewyearTests.test_actual_menu_dom_and_category_mapping) ... ok
+test_actual_page_dedupe_and_mapping (test_v19c.V19cTests.test_actual_page_dedupe_and_mapping) ... ok
+test_actual_dom_scroll_mapping_and_timeline_absence (test_v21.V21Tests.test_actual_dom_scroll_mapping_and_timeline_absence) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.661s
+
+OK

@@ -1,0 +1,34 @@
+test_loopback_cache_headers_and_no_query_input (test_v14_web.WebTests.test_loopback_cache_headers_and_no_query_input) ... ERROR
+
+======================================================================
+ERROR: test_loopback_cache_headers_and_no_query_input (test_v14_web.WebTests.test_loopback_cache_headers_and_no_query_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\work\saju-reading\prototype\test_v14_web.py", line 91, in test_loopback_cache_headers_and_no_query_input
+    status,headers,body=request(server)
+                        ^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\work\saju-reading\prototype\test_v14_web.py", line 38, in request
+    conn.request(method,path,json.dumps(FORM if body is None else body).encode(),base)
+  File "C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\http\client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\http\client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\http\client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\http\client.py", line 1141, in _send_output
+    self.send(msg)
+  File "C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\http\client.py", line 1085, in send
+    self.connect()
+  File "C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\http\client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\socket.py", line 850, in create_connection
+    sock.connect(sa)
+PermissionError: [WinError 10013] 액세스 권한에 의해 숨겨진 소켓에 액세스를 시도했습니다
+
+----------------------------------------------------------------------
+Ran 1 test in 0.547s
+
+FAILED (errors=1)

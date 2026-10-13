@@ -1,6 +1,6 @@
 {
   "schema": "saju-me-cards",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "created": "2026-10-05",
   "review_status": "draft",
   "category": "me",
@@ -21,14 +21,15 @@
     "strength": "이재승(2019) 판정, 보류면 생략",
     "relation_extra": "기존 relations 선택 그대로. shine/tangle 키가 있는 것만 해당 섹션에 1문장. 꼬여요 섹션의 추가 문장은 최대 1개, 우선순위 stem_combination_day_master → branch_clash → branch_punishment → branch_six_combination → branch_three_combination",
     "flow": "현재 대운 천간 갈래(기존 flow.rule의 A). 대운 없으면 섹션 생략",
-    "variant_rule": "tangle_variants는 기존 assembly.variant_rule과 같은 결정적 선택"
+    "variant_rule": "tangle_variants는 기존 assembly.variant_rule과 같은 결정적 선택",
+    "lack": "기존 lack 조립 결과 본문 그대로(lack-cards v0.1.1 rules·checker·time_unknown 적용). lack-cards의 section_title은 쓰지 않고 이 카드의 소제목을 쓴다. 보류·생략이면 소제목까지 생략."
   },
-  "layout": "**한 줄로:** {first.headline}\n\n### 타고난 바탕\n{day_master} {element_balance}\n\n### 이런 사람이에요\n{first.light} 그러면서도 {second.also}\n\n### 이럴 때 빛나요\n{first.shine} {relation_shine} {strength}\n\n### 이럴 때 꼬여요\n{first.tangle} {relation_tangle}\n\n### 지금 지나는 10년\n{flow}\n\n### 해 볼 것\n{first.practice}",
+  "layout": "**한 줄로:** {first.headline}\n\n### 타고난 바탕\n{day_master} {element_balance}\n\n### 이런 사람이에요\n{first.light} 그러면서도 {second.also}\n\n### 이럴 때 빛나요\n{first.shine} {relation_shine} {strength}\n\n### 이럴 때 꼬여요\n{first.tangle} {relation_tangle}\n\n### 지금 지나는 10년\n{flow}\n\n### 나에게 적은 것\n{lack}\n\n### 해 볼 것\n{first.practice}",
   "rules": {
     "omit": "값이 없거나 보류된 조각은 문장째 생략하고 빈 섹션은 제목까지 생략. 단 '타고난 바탕'과 '이런 사람이에요'가 모두 없으면 페이지 전체를 기존 보류 문구로.",
     "time_unknown": "기존 reading-cards assembly.time_unknown_layout 원칙 적용: 일간이 후보마다 다르면 후보 구간별 '타고난 바탕' 문단만 따로 보여 주고, 나머지 섹션은 모든 후보에 같은 값일 때만 표시. 이 경우 '타고난 바탕' 위에 time_unknown_note를 한 번 표시한다.",
-    "length": "본문(헤드라인·소제목 제외) 450~1100자, Python len. 시각 미상은 하한 250.",
-    "check_unit": "섹션 하나가 검사 단위. 헤드라인은 금지어·숫자 검사만. 승인된 '10년'만 숫자 예외.",
+    "length": "본문(헤드라인·소제목 제외) 450~1550자, Python len. 시각 미상은 하한 250. '나에게 적은 것' 섹션은 lack-cards 자체 길이(150~450)도 함께 지킨다.",
+    "check_unit": "섹션 하나가 검사 단위. 헤드라인은 금지어·숫자 검사만. 승인된 '10년'만 숫자 예외. '나에게 적은 것'은 lack-cards checker로 검사.",
     "time_label": "후보 구간 라벨의 0시는 '오전 12시' 대신 '자정'으로 표시한다(예: '자정부터 오전 12시 44분 무렵 사이에 태어났다면,'). 이 카테고리 화면에만 적용, 기존 reading-cards 라벨 규칙과 골든은 그대로."
   },
   "day_master": {
@@ -191,6 +192,7 @@
   },
   "required_disclaimer": "전통 명리 해석을 바탕으로 한 자기 성찰용 풀이이며 성격이나 미래를 증명하지 않습니다.",
   "changelog": [
+    "v0.1.2: 빈자리 메뉴를 없애고 '나는 어떤 사람' 안에 '나에게 적은 것' 섹션으로 합침(기존 lack 조립 그대로)",
     "v0.1.1: 시각 미상일 때 안내 문장(time_unknown_note), 0시 라벨을 '자정'으로",
     "v0.1.0: '나는 어떤 사람' 카테고리 전용 카드. 비유 뒤 뜻풀이, '결' 금지, 생활 장면, 한 줄로→타고난 바탕→이런 사람→빛날 때→꼬일 때→지금 10년→해 볼 것 구조"
   ],

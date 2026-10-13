@@ -1,0 +1,61 @@
+{
+  "get": 200,
+  "post": 200,
+  "cache": "no-store",
+  "observed": [
+    {
+      "category": "love",
+      "width": 1440,
+      "years": [
+        2026,
+        2027
+      ],
+      "ids": [
+        "year.topic.love.wealth",
+        "year.topic.love.wealth.alt"
+      ]
+    },
+    {
+      "category": "money_work",
+      "width": 1440,
+      "years": [
+        2026,
+        2027
+      ],
+      "ids": [
+        "year.topic.money.wealth",
+        "year.topic.work.wealth",
+        "year.topic.money.wealth.alt",
+        "year.topic.work.wealth.alt"
+      ]
+    },
+    {
+      "category": "love",
+      "width": 390,
+      "years": [
+        2026,
+        2027
+      ],
+      "ids": [
+        "year.topic.love.wealth",
+        "year.topic.love.wealth.alt"
+      ]
+    },
+    {
+      "category": "money_work",
+      "width": 390,
+      "years": [
+        2026,
+        2027
+      ],
+      "ids": [
+        "year.topic.money.wealth",
+        "year.topic.work.wealth",
+        "year.topic.money.wealth.alt",
+        "year.topic.work.wealth.alt"
+      ]
+    }
+  ],
+  "newyearTabs": 2,
+  "browserErrors": []
+}

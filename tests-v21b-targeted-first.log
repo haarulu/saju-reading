@@ -1,0 +1,22 @@
+test_all_existing_checks_apply_to_alt_assembly (test_v21b.V21bTests.test_all_existing_checks_apply_to_alt_assembly) ... ok
+test_held_excluded_missing_and_nonadjacent_reset (test_v21b.V21bTests.test_held_excluded_missing_and_nonadjacent_reset) ... ok
+test_held_ipchun_then_valid_year_uses_original (test_v21b.V21bTests.test_held_ipchun_then_valid_year_uses_original) ... ok
+test_new_golden_and_no_unapproved_legacy_delta (test_v21b.V21bTests.test_new_golden_and_no_unapproved_legacy_delta) ... C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "taiutc" yielded 1 of "dubious year (Note 4)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "d2dtf" yielded 1 of "dubious year (Note 5)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "dtf2d" yielded 1 of "dubious year (Note 6)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\portable-runtime\Lib\site-packages\erfa\core.py:133: ErfaWarning: ERFA function "utctai" yielded 1 of "dubious year (Note 3)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+ok
+test_newyear_preserves_own_cards_and_shared_summary_alternation (test_v21b.V21bTests.test_newyear_preserves_own_cards_and_shared_summary_alternation) ... ok
+test_pair_actual_flow_and_cli_share_selection (test_v21b.V21bTests.test_pair_actual_flow_and_cli_share_selection) ... ok
+test_pin_and_all_fifteen_alternates (test_v21b.V21bTests.test_pin_and_all_fifteen_alternates) ... ok
+test_same_family_three_years_alternate (test_v21b.V21bTests.test_same_family_three_years_alternate) ... ok
+test_topics_are_independent_and_different_family_uses_original (test_v21b.V21bTests.test_topics_are_independent_and_different_family_uses_original) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 106.522s
+
+OK

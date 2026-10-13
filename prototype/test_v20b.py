@@ -48,9 +48,9 @@ class ManseTests(unittest.TestCase):
                            city='서울',periods=self.periods)
 
     def test_pin(self):
-        self.assertEqual(self.cards['version'],'0.1.0')
+        self.assertEqual(self.cards['version'],'0.1.1')
         self.assertEqual(hashlib.sha256((MATERIALS/'manse-cards-draft-v0.1.json').read_bytes()).hexdigest(),
-                         '25b39cd44691a4cf3bb889fdea7a74a0cca44411cb7905bb18120ca88e57ff88')
+                         '73ac5d057aecdd24dfcbc719e07478a0f7fda158448d6faff205fd39417d0c82')
         with patch('manse.MANSE_HASH','bad'),self.assertRaises(ValueError): load_manse_cards()
 
     def test_known_counts_chart_and_strength(self):
@@ -199,8 +199,8 @@ class ManseTests(unittest.TestCase):
             r=build_manse(REQUEST,p)
         self.assertEqual(p,before);self.assertEqual(r['status'],'ok')
         self.assertEqual(r['elements']['fire'],5)
-        self.assertTrue(all(y['status']=='calc_abstain' for y in r['years']))
-        self.assertIsNone(r['calendar']);self.assertEqual(r['calendar_status'],'calc_abstain')
+        self.assertTrue(all(y['status']=='flow_data_error' for y in r['years']))
+        self.assertIsNone(r['calendar']);self.assertEqual(r['calendar_status'],'calendar_error')
 
     def test_current_luck_disagreement_not_forced_and_age_is_start_only(self):
         p=copy.deepcopy(fixtures()['ordinary'])
@@ -208,7 +208,7 @@ class ManseTests(unittest.TestCase):
         r=self.build(p)
         self.assertTrue(all(x['current'] is None for x in r['daeun']))
         self.assertEqual(r['daeun_age'],['6.60','6.61'])
-        self.assertIn('약 6.60~6.61세',render_manse(r))
+        self.assertIn('약 7세',render_manse(r))
         p['luck_calculation']['status']='abstain'
         self.assertEqual(self.build(p)['daeun_status'],'daeun_abstain')
 
@@ -218,7 +218,7 @@ class ManseTests(unittest.TestCase):
         self.assertIsNotNone(r['calendar'])  # Date-label calendar is separately approved through December.
         with patch('manse.assemble_flow',return_value=dict(status='abstain',reasons=['relation_candidates_differ'])):
             r=self.build()
-        self.assertTrue(all(y['status']=='calc_abstain' for y in r['years']))
+        self.assertTrue(all(y['status']=='flow_data_error' for y in r['years']))
 
     def test_all_display_text_sources_even_when_held(self):
         payloads=[fixtures()[k] for k in ('ordinary','unknown_classified','unknown_abstain','lunar_1940')]

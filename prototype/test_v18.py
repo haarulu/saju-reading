@@ -27,7 +27,7 @@ class NewyearTests(unittest.TestCase):
 
     def test_hash_pins(self):
         self.assertEqual(load_newyear_cards()['version'],'0.1.1')
-        self.assertEqual(len(load_menu_cards()['tiles']),9)
+        self.assertEqual(len(load_menu_cards()['tiles']),7)
         with patch('newyear.NEWYEAR_HASH','bad'), self.assertRaises(ValueError): load_newyear_cards()
         with patch('category_menu.MENU_HASH','bad'), self.assertRaises(ValueError): load_menu_cards()
 
@@ -152,7 +152,7 @@ class NewyearTests(unittest.TestCase):
             self.assertEqual(status,200)
             menu=json.loads(re.search(r'const MENU_UI=(.*?);\n',body.decode()).group(1))
             self.assertEqual(menu,menu_ui())
-            self.assertEqual(len(menu['tiles']),9)
+            self.assertEqual(len(menu['tiles']),7)
 
     def test_summary_alt_and_24_hour_month_boundaries(self):
         from saju_kr_engine.solar_boundary_review import KasiTerm

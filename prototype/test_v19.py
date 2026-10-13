@@ -15,15 +15,16 @@ class MeTests(unittest.TestCase):
         self.cards=load_me_cards()
 
     def test_pin_and_existing_nine(self):
-        self.assertEqual(self.cards['version'],'0.1.1')
+        self.assertEqual(self.cards['version'],'0.1.2')
         with patch('me.ME_HASH','bad'),self.assertRaises(ValueError): load_me_cards()
         import subprocess
         names=['reading-cards-draft-v0.3','topic-cards-draft-v0.1','life-topic-cards-draft-v0.1',
                'lack-cards-draft-v0.1','flow-cards-draft-v0.1','report-cards-draft-v0.1',
                'zodiac-cards-draft-v0.1','newyear-cards-draft-v0.1','menu-cards-draft-v0.1']
         approved_v19c={
+            'flow-cards-draft-v0.1':'75b05ef9a317117d85d0bf5ddad34a0c3665d79dd40b5a059c5dd46c19548ef9',
             'life-topic-cards-draft-v0.1':'c23335068fecee24814c8b7d0ff68eeec07da3a5485cb62dd85df35912cdd846',
-            'menu-cards-draft-v0.1':'b3554e7e8ef0ee5564dacdec31e3646f89a71dd8f5e85ef890d330ec46c9abe7'}
+            'menu-cards-draft-v0.1':'71faad23fd014e8f0ba01cf7a0aece1b1385ea53bdc0625d964e3f487cf0ee6e'}
         for name in names:
             if name in approved_v19c:
                 self.assertEqual(hashlib.sha256((MATERIALS/(name+'.json')).read_bytes()).hexdigest(),approved_v19c[name])
@@ -84,7 +85,7 @@ class MeTests(unittest.TestCase):
 
     def test_length_boundaries_and_unit_checks(self):
         for unknown,minimum in [(False,450),(True,250)]:
-            for count,want in [(minimum-1,False),(minimum,True),(1100,True),(1101,False)]:
+            for count,want in [(minimum-1,False),(minimum,True),(1550,True),(1551,False)]:
                 self.assertEqual(check_me([dict(label='',body='가'*count)],'',unknown)['length_passed'],want)
         sections=[dict(label='',body='가'*450)]
         self.assertFalse(check_me(sections,'반드시',False)['passed'])

@@ -20,7 +20,7 @@ class V16Tests(unittest.TestCase):
 
     def test_approved_versions(self):
         self.assertEqual(load_life_cards()['version'],'0.2.2')
-        self.assertEqual(load_flow_cards()['version'],'0.5.1')
+        self.assertEqual(load_flow_cards()['version'],'0.5.2')
         self.assertEqual(load_report_cards()['version'],'0.3.3')
 
     def test_life_goldens_only_allow_headline_and_status_pair(self):

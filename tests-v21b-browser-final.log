@@ -1,0 +1,12 @@
+locator.click: Error: strict mode violation: locator('#category-menu button').filter({ hasText: '돈·일' }) resolved to 2 elements:
+    1) <button type="button" class="paper menu-tile">…</button> aka getByRole('button', { name: '2027' })
+    2) <button type="button" class="paper menu-tile">…</button> aka getByRole('button', { name: '돈·일 유료 돈 버는 방식과 일하는 방식, 올해와 내년 돈과 일의 흐름을 알려 드려요' })
+
+Call log:
+  - waiting for locator('#category-menu button').filter({ hasText: '돈·일' })
+
+    at C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\work\saju-reading\prototype\check_v21b_browser.js:32:109 {
+  log: [
+    "  - waiting for locator('#category-menu button').filter({ hasText: '돈·일' })"
+  ]
+}

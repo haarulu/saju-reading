@@ -1,0 +1,56 @@
+test_actual_dom_scroll_mapping_and_timeline_absence (test_v21.V21Tests.test_actual_dom_scroll_mapping_and_timeline_absence) ... FAIL
+test_age_half_up_same_and_different (test_v21.V21Tests.test_age_half_up_same_and_different) ... ok
+test_error_ownership (test_v21.V21Tests.test_error_ownership) ... ok
+test_held_year_has_no_draft_or_invented_year (test_v21.V21Tests.test_held_year_has_no_draft_or_invented_year) ... FAIL
+test_lack_checker_and_extended_length (test_v21.V21Tests.test_lack_checker_and_extended_length) ... ok
+test_me_reuses_lack_and_omits_held_heading (test_v21.V21Tests.test_me_reuses_lack_and_omits_held_heading) ... ok
+test_old_goldens_unchanged (test_v21.V21Tests.test_old_goldens_unchanged) ... ok
+test_pins (test_v21.V21Tests.test_pins) ... ok
+test_render_grid_bars_row_and_diagram (test_v21.V21Tests.test_render_grid_bars_row_and_diagram) ... ok
+test_seven_tiles_and_two_year_projection (test_v21.V21Tests.test_seven_tiles_and_two_year_projection) ... ok
+
+======================================================================
+FAIL: test_actual_dom_scroll_mapping_and_timeline_absence (test_v21.V21Tests.test_actual_dom_scroll_mapping_and_timeline_absence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v21.py", line 113, in test_actual_dom_scroll_mapping_and_timeline_absence
+    self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
+AssertionError: 1 != 0 : node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+7 !== 9
+
+    at Object.<anonymous> (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18_dom.js:20:8)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 7,
+  expected: 9,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+
+
+======================================================================
+FAIL: test_held_year_has_no_draft_or_invented_year (test_v21.V21Tests.test_held_year_has_no_draft_or_invented_year)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v21.py", line 107, in test_held_year_has_no_draft_or_invented_year
+    self.assertTrue(all('입춘' in s['body'] for s in rows))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.970s
+
+FAILED (failures=2)

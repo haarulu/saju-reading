@@ -7,7 +7,7 @@ from reading import MATERIALS, STEMS, active_ten
 from main_qi import MAIN_STEMS
 from topics import check_topic, load_topic_cards
 
-FLOW_HASH='310a61044b7a2d4204027a8e8c9bb294d527a403fd0f7b709fd558f71f018b2c'
+FLOW_HASH='75b05ef9a317117d85d0bf5ddad34a0c3665d79dd40b5a059c5dd46c19548ef9'
 LABELS={'year':'올해','next_year':'내년','month':'이번 달'}
 TOPICS={'love':'연애','money':'돈','work':'일'}
 # Reading-only topology, not transformation: 통용 표, 원문 출처 확인 필요.
@@ -52,6 +52,19 @@ def summary_choice(cards,key,year,previous=None):
              and previous.get('summary_key')==key and not previous.get('summary_alt',False))
     card=cards['year']['summary'][key]; suffix='_alt' if alt else ''
     return dict(headline=card['headline'+suffix],text=card['text'+suffix],summary_alt=alt)
+
+
+def topic_choice(cards,topic,family,year,previous=None):
+    """Alternate only a topic actually shown as original in the adjacent year."""
+    previous=previous or {}
+    prior_year=previous.get('year',(previous.get('period') or {}).get('solar_year'))
+    card_id='year.topic.'+topic+'.'+family
+    alt=bool(type(year) is int and prior_year==year-1 and previous.get('status')=='ok'
+             and any(f.get('card_id')==card_id and f.get('text')
+                     and f['text'] in previous.get('body','')
+                     for f in previous.get('fragments',[])))
+    return dict(card_id=card_id+('.alt' if alt else ''),
+                text=cards['year']['topic_alt' if alt else 'topic'][topic][family])
 
 
 def assemble_flow(payload, mode, period=None, topics=(), *, annual_monthly=None, include_all_relations=False,
@@ -192,7 +205,9 @@ def assemble_flow(payload, mode, period=None, topics=(), *, annual_monthly=None,
             parts.append('**눈여겨볼 점**\n'+'\n'.join('- '+fragment('year.relations.'+n) for n in relation_names))
         general='\n\n'.join(parts+['**이렇게 해 보세요**\n'+practice])
         for topic in accepted:
-            parts.append('**'+TOPICS[topic]+'**\n'+fragment('year.topic.'+topic+'.'+stem))
+            choice=topic_choice(cards,topic,stem,(period or {}).get('solar_year'),previous_year)
+            r['fragments'].append(choice)
+            parts.append('**'+TOPICS[topic]+'**\n'+choice['text'])
         parts.append('**이렇게 해 보세요**\n'+fragment('year.practice.'+stem))
         body='\n\n'.join(parts)
         r['general_validation']=check_flow(general,mode,False)

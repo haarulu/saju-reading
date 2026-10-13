@@ -12,7 +12,7 @@ class V16bTests(unittest.TestCase):
         self.assertEqual(load_life_cards()['version'],'0.2.2')
 
     def test_flow_pin_and_version(self):
-        self.assertEqual(load_flow_cards()['version'],'0.5.1')
+        self.assertEqual(load_flow_cards()['version'],'0.5.2')
 
     def test_report_pin_and_version(self):
         self.assertEqual(load_report_cards()['version'],'0.3.3')

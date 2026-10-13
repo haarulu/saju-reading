@@ -1,0 +1,15 @@
+test_actual_dom_scroll_mapping_and_timeline_absence (test_v21.V21Tests.test_actual_dom_scroll_mapping_and_timeline_absence) ... ok
+test_age_half_up_same_and_different (test_v21.V21Tests.test_age_half_up_same_and_different) ... ok
+test_error_ownership (test_v21.V21Tests.test_error_ownership) ... ok
+test_held_year_has_no_draft_or_invented_year (test_v21.V21Tests.test_held_year_has_no_draft_or_invented_year) ... ok
+test_lack_checker_and_extended_length (test_v21.V21Tests.test_lack_checker_and_extended_length) ... ok
+test_me_reuses_lack_and_omits_held_heading (test_v21.V21Tests.test_me_reuses_lack_and_omits_held_heading) ... ok
+test_old_goldens_unchanged (test_v21.V21Tests.test_old_goldens_unchanged) ... ok
+test_pins (test_v21.V21Tests.test_pins) ... ok
+test_render_grid_bars_row_and_diagram (test_v21.V21Tests.test_render_grid_bars_row_and_diagram) ... ok
+test_seven_tiles_and_two_year_projection (test_v21.V21Tests.test_seven_tiles_and_two_year_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.149s
+
+OK

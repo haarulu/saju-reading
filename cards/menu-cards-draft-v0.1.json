@@ -1,6 +1,6 @@
 {
   "schema": "saju-menu-cards",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-10-05",
   "review_status": "draft",
   "tiles": [
@@ -13,7 +13,7 @@
     {
       "id": "me",
       "title": "나는 어떤 사람",
-      "desc": "타고난 성격과 강점, 꼬이기 쉬운 점을 알려 드려요.",
+      "desc": "타고난 성격과 강점, 꼬이기 쉬운 점, 나에게 적은 기운까지 알려 드려요.",
       "access": "free"
     },
     {
@@ -37,25 +37,13 @@
     {
       "id": "love",
       "title": "연애·결혼",
-      "desc": "나의 연애 방식과 잘 맞는 사람, 관계를 깊게 생각하는 해를 알려 드려요.",
+      "desc": "나의 연애 방식과 잘 맞는 사람, 올해와 내년 연애 흐름을 알려 드려요.",
       "access": "paid"
     },
     {
       "id": "money_work",
       "title": "돈·일",
-      "desc": "돈 버는 방식과 일하는 방식, 돈에 관심이 모이는 해를 알려 드려요.",
-      "access": "paid"
-    },
-    {
-      "id": "lack",
-      "title": "빈자리",
-      "desc": "내 사주에 적은 기운과 그 자리를 채우는 법을 알려 드려요.",
-      "access": "paid"
-    },
-    {
-      "id": "report",
-      "title": "평생 리포트",
-      "desc": "열 해마다 바뀌는 큰 흐름과 앞으로 열 해를 정리해 드려요.",
+      "desc": "돈 버는 방식과 일하는 방식, 올해와 내년 돈과 일의 흐름을 알려 드려요.",
       "access": "paid"
     }
   ],
@@ -67,11 +55,17 @@
     "paywall": "여기부터는 유료 내용이에요.",
     "local_test_note": "테스트 화면이라 유료 내용도 모두 보여 드려요."
   },
-  "mapping_rule": "newyear는 newyear-cards. 나머지 유료 카테고리는 보강 전까지 기존 조립 결과를 쓰되 무료 미리보기는 '한 줄로'(있으면)와 첫 문단, 나머지는 paywall 아래. love=생활 연애+리포트 ch3(match·charm·love_years·serious_years), money_work=생활 돈·일+리포트 ch4의 money_years와 move_years만(work_style·money_style은 생활 돈·일과 같은 문장이라 제외), lack=빈자리, report=리포트 전체, me=기본 풀이+기질, month=이번 달 흐름, manse=만세력 표.",
+  "mapping_rule": "newyear는 newyear-cards. me=me-cards(나에게 적은 것 포함). manse=manse-cards. month=이번 달 흐름. love=생활 연애 + 리포트 ch3의 match·charm + 올해·내년 연애 흐름(flow year.topic의 love를 올해·내년 두 해만). money_work=생활 돈·일 + 올해·내년 돈·일 흐름(flow year.topic의 money·work를 올해·내년 두 해만). 리포트의 love_years·serious_years·money_years·move_years·work_style·money_style과 열 해 목록은 카테고리 화면에 쓰지 않는다. 유료 카테고리 무료 미리보기는 '한 줄로'(있으면)와 첫 문단, 나머지는 paywall 아래.",
   "paid_rule": "실제 결제·잠금은 아직 없음. 로컬 화면은 유료 섹션에 badge와 paywall 문구를 보이고, local_test_note를 한 번 표시한 뒤 전체를 보여 준다.",
   "changelog": [
+    "v0.2.0: 타일 7개로 정리(빈자리는 나는 어떤 사람에 합침, 평생 리포트 제외). 연애·결혼, 돈·일은 올해·내년 흐름만",
     "v0.1.1: 돈·일 페이지에서 생활 일·돈 문장이 리포트 ch4로 한 번 더 나오던 중복 제거, 같은 조각 중복 표시 금지 규칙",
     "v0.1.0: 카테고리 타일 9개, 무료/유료 표시"
   ],
-  "dedupe_rule": "한 카테고리 페이지 안에서 같은 카드 조각(같은 card_id)이 두 번 나오면 두 번째는 표시하지 않는다."
+  "dedupe_rule": "한 카테고리 페이지 안에서 같은 카드 조각(같은 card_id)이 두 번 나오면 두 번째는 표시하지 않는다.",
+  "scope_rule": "카테고리 화면의 연도는 올해와 내년만. 입춘 당일 등 기존 보류 규칙 그대로. 평생 리포트·빈자리 타일은 없앴고, 기존 report/lack 조립과 CLI는 지우지 않고 그대로 둔다.",
+  "year_label": {
+    "this_year": "올해 {year}년",
+    "next_year": "내년 {year}년"
+  }
 }

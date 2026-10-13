@@ -1,0 +1,19 @@
+test_v21 (unittest.loader._FailedTest.test_v21) ... ERROR
+
+======================================================================
+ERROR: test_v21 (unittest.loader._FailedTest.test_v21)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_v21
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\portable-runtime\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v21.py", line 13, in <module>
+    from manse import load_manse_cards, build_manse, render_manse, Display, age_text
+ImportError: cannot import name 'age_text' from 'manse' (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\manse.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

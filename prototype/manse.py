@@ -6,6 +6,7 @@ import hashlib
 import html
 from html.parser import HTMLParser
 import json
+import math
 import re
 
 from reading import MATERIALS, STEMS, LEE_METHOD, active_ten
@@ -16,7 +17,7 @@ from kasi_flow import KasiPeriods, FlowUnavailable
 from flow_topics import assemble_flow
 from newyear import month_rows
 
-MANSE_HASH='25b39cd44691a4cf3bb889fdea7a74a0cca44411cb7905bb18120ca88e57ff88'
+MANSE_HASH='73ac5d057aecdd24dfcbc719e07478a0f7fda158448d6faff205fd39417d0c82'
 POSITIONS=('hour','day','month','year')
 ELEMENTS=('wood','fire','earth','metal','water')
 RELATIONS={'visible_stem_combination_candidate':'stem_combination',
@@ -171,14 +172,14 @@ def flow_status(reason):
     if reason=='jie_boundary_day': return 'month_unavailable'
     if reason=='natal_day_stem_candidates_differ': return 'flow_day_master_differs'
     if reason in ('reference_outside_supported_range','next_reference_outside_engine_range'): return 'out_of_range'
-    return 'calc_abstain'
+    return 'flow_data_error'
 
 
 def annual_rows(request,payload,periods):
     from saju_kr_engine.solar_boundary_review import NAMES
     output=[]; reference=request.get('reference_date')
     for mode in ('year','next_year'):
-        row=dict(mode=mode,status='calc_abstain',months=[])
+        row=dict(mode=mode,status='flow_data_error',months=[])
         try:
             period=periods.period(reference,mode); source=periods.inputs(payload,mode,period)
             flow=assemble_flow(payload,mode,period,annual_monthly=source)
@@ -196,7 +197,7 @@ def annual_rows(request,payload,periods):
                     m['current']=datetime.fromisoformat(meta['start'])<=ref<datetime.fromisoformat(meta['end_exclusive'])
                 row['months'].append(m)
         except FlowUnavailable as exc: row['status']=flow_status(str(exc))
-        except (KeyError,ValueError,TypeError,IndexError): row['status']='calc_abstain'
+        except (KeyError,ValueError,TypeError,IndexError): row['status']='flow_data_error'
         output.append(row)
     return output
 
@@ -259,7 +260,7 @@ def build_manse(request,payload,*,city=None,periods=None):
         return result
     try: periods=periods or KasiPeriods()
     except (OSError,ValueError,KeyError,TypeError): periods=None
-    if periods is None: result['calendar_status']='calc_abstain'
+    if periods is None: result['calendar_status']='calendar_error'
     if periods is not None: foundation=periods.foundation
     else:
         # Missing annual/monthly source must not erase valid natal facts.
@@ -302,7 +303,7 @@ def build_manse(request,payload,*,city=None,periods=None):
     result['relations_differ']=(any(rs!=relations[0] for rs in relations[1:]) or len(agreed)!=len(result['relations']))
     result['daeun'],result['daeun_age'],result['daeun_status']=luck_rows(request,payload,candidates,foundation,mapping)
     result['years']=(annual_rows(request,payload,periods) if periods is not None else
-                     [dict(mode=m,status='calc_abstain',months=[]) for m in ('year','next_year')])
+                     [dict(mode=m,status='flow_data_error',months=[]) for m in ('year','next_year')])
     try:
         reference=date.fromisoformat(request['reference_date'])
         if periods is not None: result['calendar']=calendar_data(reference.year,reference.month,periods)
@@ -330,11 +331,17 @@ class Display:
         return (f'<span class="manse-glyph el-{esc(g["element"])}">'+self.value(g['hanja']+' '+g['ko'])+
                 self.text('labels.'+g['polarity'],'small')+'</span>')
 
-    def table(self,headers,rows):
+    def table(self,headers,rows,current_rows=()):
         return ('<div class="table-wrap"><table class="manse-table"><thead><tr>'+''.join('<th scope="col">'+h+'</th>' for h in headers)+
-                '</tr></thead><tbody>'+''.join('<tr>'+''.join(
+                '</tr></thead><tbody>'+''.join(('<tr class="current" aria-current="true">' if n in current_rows else '<tr>')+''.join(
                     ('<td colspan="'+str(len(headers)-len(row)+1)+'">' if i==len(row)-1 and len(row)<len(headers) else '<td>')+c+'</td>'
-                    for i,c in enumerate(row))+'</tr>' for row in rows)+'</tbody></table></div>')
+                    for i,c in enumerate(row))+'</tr>' for n,row in enumerate(rows))+'</tbody></table></div>')
+
+
+def age_text(bounds,d):
+    low,high=map(rounded,bounds)
+    return (d.text('labels.daeun.start_age_single','p',age=low) if low==high else
+            d.text('labels.daeun.start_age_range','p',age_low=low,age_high=high))
 
 
 def render_calendar(data,cards=None):
@@ -363,17 +370,19 @@ def render_diagram(data,d):
     if not data['elements'] or not data['diagram']: return d.text('status.counts_time_unknown','p')
     # Coordinates are presentation only; relationship families come from FoundationEngine.
     points=[(200,55),(338,155),(286,320),(114,320),(62,155)]
-    out='<svg class="manse-diagram" viewBox="0 0 400 380" role="img" aria-labelledby="manse-diagram-title">'
+    out='<svg class="manse-diagram" viewBox="0 -16 400 400" role="img" aria-labelledby="manse-diagram-title">'
     out+=d.text('labels.sections.elements','title').replace('<title ','<title id="manse-diagram-title" ',1)
     out+='<defs><marker id="manse-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs>'
     for step,cls in ((1,'generates'),(2,'controls')):
         for i,(x,y) in enumerate(points):
             a,b=points[(i+step)%5];dx,dy=a-x,b-y
-            out+=f'<line class="{cls}" x1="{x+dx*.24}" y1="{y+dy*.24}" x2="{x+dx*.76}" y2="{y+dy*.76}" marker-end="url(#manse-arrow)"></line>'
+            inset=42/math.hypot(dx,dy)
+            out+=f'<line class="{cls}" x1="{x+dx*inset}" y1="{y+dy*inset}" x2="{a-dx*inset}" y2="{b-dy*inset}" marker-end="url(#manse-arrow)"></line>'
     for element,(x,y) in zip(ELEMENTS,points):
         out+=f'<g class="el-{element}" transform="translate({x} {y})"><circle r="42"></circle>'
         text=d.text('labels.elements.'+element)+d.value(' '+str(data['elements'][element]))
-        if element==data['diagram']['master']: text+=d.text('labels.diagram.me')
+        if element==data['diagram']['master']:
+            out+='<text class="diagram-me" text-anchor="middle" y="-48">'+d.text('labels.diagram.me','tspan')+'</text>'
         # HTML spans become SVG tspans; all copy/value attribution remains explicit.
         out+='<text text-anchor="middle" y="-4">'+text.replace('<span','<tspan').replace('</span>','</tspan>')+'</text>'
         text=d.text('labels.families.'+data['diagram']['families'][element])
@@ -387,13 +396,15 @@ def render_manse(data,cards=None):
         out.append(f'<section class="manse-block" data-manse-section="{key}">'+d.text('labels.sections.'+key,'h3')+
                    d.text('help.'+key,'p')+body+'</section>')
     b=data['birth'];unknown=data['unknown']
-    birth=d.text('labels.birth.'+b['calendar'])+d.value(b['date'],'p')
-    if b['leap']: birth+=d.text('labels.birth.lunar_leap','p')
-    if b['calendar']=='lunar': birth+=d.text('labels.birth.solar')+d.value(b['converted'],'p')+d.text('notes.lunar_input','p')
-    birth+=d.text('labels.birth.time')+(d.text('labels.birth.time_unknown','p') if unknown else d.value(b['time'],'p'))
-    birth+=d.text('labels.birth.place')+d.value(b['city'],'p')
+    def pair(label,value): return '<div>'+d.text('labels.birth.'+label)+value+'</div>'
+    birth='<div class="manse-birth-grid">'+pair(b['calendar'],d.value(b['date'],'p')+(d.text('labels.birth.lunar_leap') if b['leap'] else ''))
+    if b['calendar']=='lunar': birth+=pair('solar',d.value(b['converted'],'p'))
+    birth+=pair('time',d.text('labels.birth.time_unknown','p') if unknown else d.value(b['time'],'p'))
+    birth+=pair('place',d.value(b['city'],'p'))
     if not unknown and data['status']=='ok':
-        birth+=d.text('labels.birth.solar_time')+d.value(b['solar_time'],'p')+d.text('labels.birth.correction')+d.value(b['correction'],'p')
+        birth+=pair('solar_time',d.value(b['solar_time'],'p'))+pair('correction',d.value(b['correction'],'p'))
+    birth+='</div>'
+    if b['calendar']=='lunar': birth+=d.text('notes.lunar_input','p')
     if b['offset_note']: birth+=d.text('notes.offset_not_standard','p')
     section('birth',birth)
     if data['status']!='ok': return ''.join(out)+d.text('status.'+data['status'],'p')+d.text('required_disclaimer','p')
@@ -422,8 +433,9 @@ def render_manse(data,cards=None):
     counts=data['counts'];body=''
     if counts:
         total=sum(counts['ten_gods'].values())
-        for key,count in counts['families'].items(): body+=d.text('labels.families.'+key)+d.value(f'{count}개 · {rounded(count*100/total)}%','p')
-        body+=d.table([d.text('labels.sections.ten_gods'),d.text('labels.sections.ten_gods')],
+        for key,count in counts['families'].items():
+            body+='<div class="manse-meter">'+d.text('labels.families.'+key)+d.value(f'{count}개 · {rounded(count*100/total)}%')+f'<progress max="{total}" value="{count}" aria-label="{esc(cards["labels"]["families"][key])}"></progress></div>'
+        body+=d.table([d.text('labels.ten_gods_table.name'),d.text('labels.ten_gods_table.count')],
                       [[d.value(data['ten_names'].get(key)),d.value(f'{count}개 · {rounded(count*100/total)}%')] for key,count in counts['ten_gods'].items()])
     else: body=d.text('status.counts_time_unknown','p')
     section('ten_gods',body)
@@ -445,7 +457,7 @@ def render_manse(data,cards=None):
     section('relations',body)
     body=''
     if data['daeun_status']=='ok':
-        age=data['daeun_age'];body=d.text('labels.daeun.start_age')+d.text('labels.daeun.start_age_value','p',start_age_label=age[0],end_age_label=age[1])
+        body=d.text('labels.daeun.start_age')+age_text(data['daeun_age'],d)
         body+='<div class="table-wrap"><div class="manse-daeun">'
         for r in reversed(data['daeun']):
             body+='<div'+(' class="current" aria-current="true"' if r['current'] else '')+'>'
@@ -471,9 +483,8 @@ def render_manse(data,cards=None):
                 values=[d.value(m['term']),d.value(m['start'])]
                 if m['status']!='ok': values+=[d.text('status.'+m['status'])]
                 else: values+=[d.value(m['pillar']['hanja']+' '+m['pillar']['ko']),d.value(m['stem_ten_god']),d.value(m['branch_ten_god'])]
-                if m['current']: values=[f'<strong class="current" aria-current="true">{v}</strong>' for v in values]
                 rows.append(values)
-            body+=d.table(headers,rows)
+            body+=d.table(headers,rows,[n for n,m in enumerate(y['months']) if m['current']])
         body+='</div>'
     section('year_month',body)
     section('calendar','<div id="manse-calendar">'+(render_calendar(data['calendar'],cards) if data['calendar'] else d.text('status.'+data['calendar_status'],'p'))+'</div>')

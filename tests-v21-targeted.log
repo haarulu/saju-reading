@@ -1,0 +1,134 @@
+test_actual_dom_scroll_mapping_and_timeline_absence (test_v21.V21Tests.test_actual_dom_scroll_mapping_and_timeline_absence) ... FAIL
+test_age_half_up_same_and_different (test_v21.V21Tests.test_age_half_up_same_and_different) ... ok
+test_error_ownership (test_v21.V21Tests.test_error_ownership) ... ok
+test_held_year_has_no_draft_or_invented_year (test_v21.V21Tests.test_held_year_has_no_draft_or_invented_year) ... ok
+test_lack_checker_and_extended_length (test_v21.V21Tests.test_lack_checker_and_extended_length) ... ok
+test_me_reuses_lack_and_omits_held_heading (test_v21.V21Tests.test_me_reuses_lack_and_omits_held_heading) ... ok
+test_old_goldens_unchanged (test_v21.V21Tests.test_old_goldens_unchanged) ... ok
+test_pins (test_v21.V21Tests.test_pins) ... ok
+test_render_grid_bars_row_and_diagram (test_v21.V21Tests.test_render_grid_bars_row_and_diagram) ... ok
+test_seven_tiles_and_two_year_projection (test_v21.V21Tests.test_seven_tiles_and_two_year_projection) ... ok
+test_all_ten_days_and_ten_gods (test_v19.MeTests.test_all_ten_days_and_ten_gods) ... ok
+test_existing_selection_and_immutable_cli (test_v19.MeTests.test_existing_selection_and_immutable_cli) ... ok
+test_length_boundaries_and_unit_checks (test_v19.MeTests.test_length_boundaries_and_unit_checks) ... ok
+test_newyear_display_dates_preserve_metadata (test_v19.MeTests.test_newyear_display_dates_preserve_metadata) ... ok
+test_no_current_luck_and_abstained_strength (test_v19.MeTests.test_no_current_luck_and_abstained_strength) ... ok
+test_only_existing_selected_relations_and_candidate_agreement (test_v19.MeTests.test_only_existing_selected_relations_and_candidate_agreement) ... ok
+test_parent_and_projection (test_v19.MeTests.test_parent_and_projection) ... ok
+test_pin_and_existing_nine (test_v19.MeTests.test_pin_and_existing_nine) ... ok
+test_same_second_omitted_and_relation_priority (test_v19.MeTests.test_same_second_omitted_and_relation_priority) ... ok
+test_unknown_same_and_different_days (test_v19.MeTests.test_unknown_same_and_different_days) ... ok
+test_approved_pin (test_v19b.MeRefreshTests.test_approved_pin) ... ok
+test_card_mismatch_is_not_input_error_and_is_private (test_v19b.MeRefreshTests.test_card_mismatch_is_not_input_error_and_is_private) ... ok
+test_internal_errors_are_not_input_errors (test_v19b.MeRefreshTests.test_internal_errors_are_not_input_errors) ... ok
+test_invalid_input_still_has_field_error (test_v19b.MeRefreshTests.test_invalid_input_still_has_field_error) ... ok
+test_known_and_unknown_same_day_have_no_note (test_v19b.MeRefreshTests.test_known_and_unknown_same_day_have_no_note) ... ok
+test_malformed_json_is_input_error_without_rendering (test_v19b.MeRefreshTests.test_malformed_json_is_input_error_without_rendering) ... ok
+test_midnight_label_only_changes_exact_zero (test_v19b.MeRefreshTests.test_midnight_label_only_changes_exact_zero) ... ok
+test_notice_is_checked_and_counted (test_v19b.MeRefreshTests.test_notice_is_checked_and_counted) ... ok
+test_synthetic_endpoint_success (test_v19b.MeRefreshTests.test_synthetic_endpoint_success) ... ok
+test_unknown_note_once_before_portrait_without_changing_reading (test_v19b.MeRefreshTests.test_unknown_note_once_before_portrait_without_changing_reading) ... ok
+test_actual_page_dedupe_and_mapping (test_v19c.V19cTests.test_actual_page_dedupe_and_mapping) ... FAIL
+test_all_ten_flow_fragments_pass_without_changing_other_fragments (test_v19c.V19cTests.test_all_ten_flow_fragments_pass_without_changing_other_fragments) ... ok
+test_approved_pins (test_v19c.V19cTests.test_approved_pins) ... ok
+test_card_diff_is_only_ten_flow_strings_and_revision_metadata (test_v19c.V19cTests.test_card_diff_is_only_ten_flow_strings_and_revision_metadata) ... ok
+test_new_goldens_only_change_flow_prose (test_v19c.V19cTests.test_new_goldens_only_change_flow_prose) ... ok
+test_old_goldens_and_other_cards_unchanged (test_v19c.V19cTests.test_old_goldens_and_other_cards_unchanged) ... ok
+test_unapproved_fragment_change_fails (test_v19c.V19cTests.test_unapproved_fragment_change_fails) ... ok
+test_all_display_text_sources_even_when_held (test_v20b.ManseTests.test_all_display_text_sources_even_when_held) ... ok
+test_birth_rounding_date_rollover_offset_and_lunar (test_v20b.ManseTests.test_birth_rounding_date_rollover_offset_and_lunar) ... ok
+test_calendar_endpoint_security_no_input_logs (test_v20b.ManseTests.test_calendar_endpoint_security_no_input_logs) ... ok
+test_calendar_range_and_24_hour_term (test_v20b.ManseTests.test_calendar_range_and_24_hour_term) ... ok
+test_candidate_disagreement_and_no_representative (test_v20b.ManseTests.test_candidate_disagreement_and_no_representative) ... ok
+test_counts_incomplete_and_no_category (test_v20b.ManseTests.test_counts_incomplete_and_no_category) ... ok
+test_current_luck_disagreement_not_forced_and_age_is_start_only (test_v20b.ManseTests.test_current_luck_disagreement_not_forced_and_age_is_start_only) ... ok
+test_kasi_failure_preserves_natal_and_never_reports_boundary (test_v20b.ManseTests.test_kasi_failure_preserves_natal_and_never_reports_boundary) ... ok
+test_known_counts_chart_and_strength (test_v20b.ManseTests.test_known_counts_chart_and_strength) ... ok
+test_main_qi_requires_unique_active_match (test_v20b.ManseTests.test_main_qi_requires_unique_active_match) ... ok
+test_parent_and_input_immutable (test_v20b.ManseTests.test_parent_and_input_immutable) ... ok
+test_pin (test_v20b.ManseTests.test_pin) ... ok
+test_reference_range_and_non_boundary_source_failure_messages (test_v20b.ManseTests.test_reference_range_and_non_boundary_source_failure_messages) ... ok
+test_render_copy_trace_and_no_score (test_v20b.ManseTests.test_render_copy_trace_and_no_score) ... ok
+test_render_malicious_city_is_escaped (test_v20b.ManseTests.test_render_malicious_city_is_escaped) ... ok
+test_three_combination_payload_contract_and_inactive_filter (test_v20b.ManseTests.test_three_combination_payload_contract_and_inactive_filter) ... ok
+test_unknown_thirteen_candidates_common_cells (test_v20b.ManseTests.test_unknown_thirteen_candidates_common_cells) ... ok
+test_year_month_values_and_boundaries (test_v20b.ManseTests.test_year_month_values_and_boundaries) ... ok
+
+======================================================================
+FAIL: test_actual_dom_scroll_mapping_and_timeline_absence (test_v21.V21Tests.test_actual_dom_scroll_mapping_and_timeline_absence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v21.py", line 113, in test_actual_dom_scroll_mapping_and_timeline_absence
+    self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
+AssertionError: 1 != 0 : node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    2026,
+-   2027
+  ]
+
+    at Object.<anonymous> (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18_dom.js:79:10)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 2026 ],
+  expected: [ 2026, 2027 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+
+
+======================================================================
+FAIL: test_actual_page_dedupe_and_mapping (test_v19c.V19cTests.test_actual_page_dedupe_and_mapping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v19c.py", line 32, in test_actual_page_dedupe_and_mapping
+    self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
+AssertionError: 1 != 0 : node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    2026,
+-   2027
+  ]
+
+    at Object.<anonymous> (C:\Users\user\Documents\Codex\2026-09-09\files-mentioned-by-the-user-saju\work\saju-reading\prototype\test_v18_dom.js:79:10)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 2026 ],
+  expected: [ 2026, 2027 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+
+
+----------------------------------------------------------------------
+Ran 55 tests in 6.956s
+
+FAILED (failures=2)

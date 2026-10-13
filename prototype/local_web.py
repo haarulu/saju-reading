@@ -18,7 +18,7 @@ import math
 import run_reading as cli
 from reading import active_ten, LEE_METHOD, load_cards
 from zodiac_topics import build_zodiac, load_zodiac_ui
-from category_menu import menu_ui, display_fragments
+from category_menu import menu_ui, display_fragments, category_years
 from newyear import build_newyear, project_newyear
 from me import build_me, project_me, MeCardError
 from manse import (build_manse, render_manse, calendar_data, render_calendar,
@@ -199,6 +199,7 @@ def build_response(form,calculate=None):
                                body=sections[k]['body'] if sections.get(k,{}).get('status')=='ok'
                                else hold_message(sections.get(k,{})))
                           for k in TOPICS+FLOWS],report=report,zodiac=zodiac,newyear=newyear,me=me,manse=manse,
+                category_years=category_years(sections,hold_message),
                 disclaimer=load_cards()['required_disclaimer'])
 
 

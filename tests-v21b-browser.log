@@ -1,0 +1,15 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'no-store, max-age=0'
+- 'no-store'
+           ^
+
+    at C:\Users\user\Documents\Codex\saju-private-windows-x64\saju\work\saju-reading\prototype\check_v21b_browser.js:14:41 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'no-store, max-age=0',
+  expected: 'no-store',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

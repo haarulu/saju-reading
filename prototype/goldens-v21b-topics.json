@@ -1,0 +1,42 @@
+{
+  "basis": "synthetic_implementation_regression_not_independent_truth",
+  "version": "0.5.2",
+  "cases": [
+    {
+      "year": 2026,
+      "status": "ok",
+      "fragments": [
+        {
+          "card_id": "year.topic.love.wealth",
+          "text": "만나는 사람이 있다면 마음만큼 생활과 돈 문제를 맞추는 데 신경이 가요. 혼자라면 설렘보다 현실적인 조건이 먼저 눈에 들어와요."
+        },
+        {
+          "card_id": "year.topic.money.wealth",
+          "text": "돈에서는 매달 빠져나가는 돈을 다시 들여다보고 싶어져요."
+        },
+        {
+          "card_id": "year.topic.work.wealth",
+          "text": "회사에 다닌다면 해 둔 일의 결과를 정리하고 인정받는 데 힘을 쏟아요. 내 일을 하거나 준비 중이라면 새로 벌이기보다 수입이 되는 일부터 챙기는 게 좋아요."
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "status": "ok",
+      "fragments": [
+        {
+          "card_id": "year.topic.love.wealth.alt",
+          "text": "만나는 사람이 있다면 데이트 비용이나 함께 쓰는 돈을 어떻게 나눌지 이야기해 보게 돼요. 혼자라면 상대의 직업이나 생활 방식 같은 현실적인 면이 눈에 들어와요."
+        },
+        {
+          "card_id": "year.topic.money.wealth.alt",
+          "text": "돈에서는 들어오고 나가는 흐름을 꼼꼼히 살피게 돼요. 고정으로 나가는 돈부터 정리해 보세요."
+        },
+        {
+          "card_id": "year.topic.work.wealth.alt",
+          "text": "회사에 다닌다면 해낸 성과를 기록으로 남겨 두고 싶어져요. 내 일을 하거나 준비 중이라면 꾸준히 들어오는 수입을 만드는 쪽으로 마음이 가요."
+        }
+      ]
+    }
+  ]
+}

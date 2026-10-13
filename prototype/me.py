@@ -6,8 +6,9 @@ import re
 from reading import MATERIALS, STEMS, assemble, first_sentence, variant
 from topics import check_topic
 from report import HOLD, FLOW_FORBIDDEN
+from lack_topics import assemble_lack, check_lack
 
-ME_HASH='0b8a29aa54aa4bc0bf99a2565de4f0f98b1a82b6a9e53a336c0fbe70d5e33699'
+ME_HASH='70b4e747c275dce8e57b19ab06e276fff83846fadb1fac9027b37fba71e8261e'
 RELATIONS=('stem_combination_day_master','branch_clash','branch_punishment')
 
 
@@ -70,7 +71,7 @@ def check_me(sections,headline,unknown,*,cards=None):
         # Only this exact, pinned flow fragment gets the approved numeric exception.
         if s.get('id')=='flow' and body in cards['flow'].values(): body=body.replace('10년','열 해')
         body='\n\n'.join(filter(None,[s.get('notice',''),body]))
-        check=check_topic(body,0,10000)
+        check=check_lack(body) if s.get('id')=='lack' else check_topic(body,0,10000)
         label=s['label']
         if s.get('id')=='flow' and label=='지금 지나는 10년': label=label.replace('10년','열 해')
         label_check=check_topic(label,0,10000)
@@ -81,10 +82,10 @@ def check_me(sections,headline,unknown,*,cards=None):
         units.append(check)
     head=check_topic(headline,0,10000)
     minimum=250 if unknown else 450
-    length=minimum<=count<=1100
+    length=minimum<=count<=1550
     headline_ok=head['forbidden_passed'] and head['no_numeric_score'] and not any(w in headline for w in FLOW_FORBIDDEN)
     return dict(passed=length and headline_ok and all(c['passed'] for c in units),
-                length_passed=length,character_count=count,minimum=minimum,maximum=1100,
+                length_passed=length,character_count=count,minimum=minimum,maximum=1550,
                 headline_passed=headline_ok,units=units)
 
 
@@ -108,7 +109,11 @@ def assemble_me(selection,cards=None):
     portraits=[]
     for p in s['portraits']:
         portraits.append(dict(label=p['label'],body=' '.join(filter(None,[text('day_master.'+p['day']),balance]))))
-    values=dict(day_master='',element_balance='',relation_shine='',relation_tangle='',strength='',flow='')
+    values=dict(day_master='',element_balance='',relation_shine='',relation_tangle='',strength='',flow='',lack='')
+    lack=s.get('lack') or {}
+    if lack.get('status')=='ok' and check_lack(lack.get('body',''))['passed']:
+        values['lack']=lack['body']
+        fragments.extend('lack:'+f['card_id'] for f in lack.get('fragments',[]))
     relation=next((k for k in RELATIONS if k in s['relations']),None)
     if relation:
         card=cards['relations'][relation]
@@ -133,8 +138,8 @@ def assemble_me(selection,cards=None):
             continue
         if not values['second.also']: template=template.replace(' 그러면서도 {second.also}','')
         body=re.sub(r'\{([^}]+)\}',lambda m:values[m[1]],template)
-        body=' '.join(body.split())
-        if body: sections.append(dict(id=('person','shine','tangle','flow','practice')[index-1],label=label,body=body))
+        body=values['lack'] if template=='{lack}' else ' '.join(body.split())
+        if body: sections.append(dict(id=('person','shine','tangle','flow','lack','practice')[index-1],label=label,body=body))
     if s['unknown'] and len({p['day'] for p in s['portraits']})>1:
         sections[0]['notice']=text('time_unknown_note')
     check=check_me(sections,headline,s['unknown'],cards=cards)
@@ -151,7 +156,7 @@ def assemble_me(selection,cards=None):
 
 
 def build_me(payload):
-    return assemble_me(select_me(payload))
+    return assemble_me(dict(select_me(payload),lack=assemble_lack(payload)))
 
 
 def project_me(result):

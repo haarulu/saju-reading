@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 LIFE='c23335068fecee24814c8b7d0ff68eeec07da3a5485cb62dd85df35912cdd846'
-MENU='b3554e7e8ef0ee5564dacdec31e3646f89a71dd8f5e85ef890d330ec46c9abe7'
+MENU='71faad23fd014e8f0ba01cf7a0aece1b1385ea53bdc0625d964e3f487cf0ee6e'
 
 
 class V19cTests(unittest.TestCase):
@@ -17,7 +17,7 @@ class V19cTests(unittest.TestCase):
         from category_menu import MENU_HASH,load_menu_cards
         self.assertEqual((LIFE_HASH,MENU_HASH),(LIFE,MENU))
         self.assertEqual(load_life_cards()['version'],'0.2.2')
-        self.assertEqual(load_menu_cards()['version'],'0.1.1')
+        self.assertEqual(load_menu_cards()['version'],'0.2.0')
 
     def test_actual_page_dedupe_and_mapping(self):
         import run_reading as cli
@@ -83,7 +83,12 @@ class V19cTests(unittest.TestCase):
         root=Path(__file__).resolve().parent.parent
         names=subprocess.check_output(['git','ls-tree','-r','--name-only','bbd0ac8'],cwd=root,text=True).splitlines()
         changed={'cards/life-topic-cards-draft-v0.1.json','cards/menu-cards-draft-v0.1.json'}
+        approved_v21={
+            'cards/me-cards-draft-v0.1.json':'70b4e747c275dce8e57b19ab06e276fff83846fadb1fac9027b37fba71e8261e',
+            'cards/flow-cards-draft-v0.1.json':'75b05ef9a317117d85d0bf5ddad34a0c3665d79dd40b5a059c5dd46c19548ef9'}
         for name in names:
+            if name in approved_v21:
+                self.assertEqual(hashlib.sha256((root/name).read_bytes()).hexdigest(),approved_v21[name]);continue
             if name.endswith('.json') and ('golden' in Path(name).name or name.startswith('cards/')) and name not in changed:
                 self.assertEqual((root/name).read_bytes(),subprocess.check_output(['git','show','bbd0ac8:'+name],cwd=root),name)
         for name,want in zip(sorted(changed),(LIFE,MENU)):
