@@ -80,6 +80,7 @@ thead th{font-weight:var(--medium);color:var(--muted)}th:first-child{width:20%}
 .category-nav{display:flex;align-items:center;gap:var(--s4);margin:var(--s5) 0}.category-nav h2{margin:0}
 .paywall{border-top:var(--stroke) solid var(--paper-line);padding-top:var(--s5);margin-top:var(--s5)}
 .manse-block{margin-bottom:var(--s7)}.manse-block>p{font-size:var(--small);line-height:var(--leading)}
+[data-copy^="alias.help."],.alias-help{display:block;font-size:var(--fine);line-height:var(--leading)}
 .manse-birth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
 .manse-birth-grid>div>span:first-child{font-size:var(--small);color:var(--muted)}
 .manse-birth-grid p{margin-bottom:var(--s2)}
@@ -192,7 +193,9 @@ async function loadZodiac(){const id=++requestId;if(controller)controller.abort(
 }
 function paywall(parent){node('span',MENU_UI.ui.badge_paid,parent,'badge');node('p',MENU_UI.ui.paywall,parent);node('p',MENU_UI.ui.local_test_note,parent,'hint');}
 function renderNewyear(parent,tab){parent.replaceChildren();if(tab.status!=='ok'){node('p',tab.body,parent);return;}for(const s of tab.sections){const box=node('section',undefined,parent);if(s.id==='paywall'){box.className='paywall';paywall(box);continue;}if(s.label)node('h4',s.label,box);if(s.id==='title')prose(box,s.body,true);else if(s.id==='months'){const table=node('table',undefined,node('div',undefined,box,'table-wrap'));node('caption',s.label,table);const tbody=node('tbody',undefined,table);for(const row of tab.months){const tr=node('tr',undefined,tbody);node('th',row.period_label,tr).scope='row';node('td',row.headline,tr);node('td',row.body,tr);}}else node('p',s.body,box);}}
-function renderMe(parent,me){parent.replaceChildren();if(me.status!=='ok'){node('p',me.body,parent);return;}if(me.headline){const lead=node('p',undefined,parent);node('strong','한 줄로:',lead);node('span',' '+me.headline,lead);}for(const s of me.sections){const box=node('section',undefined,parent);if(s.notice)node('p',s.notice,box);node('h3',s.label,box);if(s.paragraphs){for(const p of s.paragraphs){if(p.label)node('p',p.label,box);node('p',p.body,box);}}else node('p',s.body,box);}}
+function renderMe(parent,me){parent.replaceChildren();if(me.status!=='ok'){node('p',me.body,parent);return;}if(me.headline){const lead=node('p',undefined,parent);node('strong','한 줄로:',lead);node('span',' '+me.headline,lead);}
+ if(me.alias){const lead=node('p',undefined,parent);const parts=me.alias.line.match(/^\*\*([^*]+)\*\*(.*)$/);if(parts){node('strong',parts[1],lead);node('span',parts[2],lead);}else lead.textContent=me.alias.line;node('small',me.alias.help,parent,'alias-help');}
+ for(const s of me.sections){const box=node('section',undefined,parent);if(s.notice)node('p',s.notice,box);node('h3',s.label,box);if(s.paragraphs){for(const p of s.paragraphs){if(p.label)node('p',p.label,box);node('p',p.body,box);}}else node('p',s.body,box);}}
 function reportPart(report,chapterIds,itemIds){const r=JSON.parse(JSON.stringify(report));r.chapters=r.chapters.filter(c=>chapterIds.includes(c.id));if(itemIds){for(const c of r.chapters)c.items=c.items.filter(i=>itemIds.includes(i.id));}r.disclaimer='';return r;}
 function mergeCategoryYears(list){
  const result=[];

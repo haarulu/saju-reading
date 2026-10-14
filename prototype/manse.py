@@ -16,6 +16,7 @@ from report import common, daeun_rows, load_report_cards
 from kasi_flow import KasiPeriods, FlowUnavailable
 from flow_topics import assemble_flow
 from newyear import month_rows
+from day_alias import day_alias, load_alias_cards
 
 MANSE_HASH='73ac5d057aecdd24dfcbc719e07478a0f7fda158448d6faff205fd39417d0c82'
 POSITIONS=('hour','day','month','year')
@@ -269,6 +270,7 @@ def build_manse(request,payload,*,city=None,periods=None):
         foundation=FoundationEngine(FoundationRegistry.from_paths(
             birth.ROOT/'rules/J-foundation-registry.json',birth.ROOT/'C-source-registry.json'))
     result['status']='ok'
+    result['alias']=day_alias(payload)
     for pos in POSITIONS:
         rows=[chart_column(c,pos,foundation) for c in candidates]
         result['chart'].append(dict(position=pos,**{k:None if result['unknown'] and pos=='hour'
@@ -422,7 +424,12 @@ def render_manse(data,cards=None):
             else: cell=d.value(v)
             row.append(cell)
         rows.append(row)
-    chart=(d.text('notes.time_unknown','p') if unknown else '')+d.text('help.palace','p')+d.table(headers,rows)+d.text('help.ten_god','p')+d.text('help.hidden_stems','p')
+    alias=''
+    if data.get('alias'):
+        a=Display({'alias':load_alias_cards()})
+        alias=(a.text('alias.labels.manse_line','p',alias=data['alias'])+
+               a.text('alias.help.what','small')+a.text('alias.help.vs_zodiac','small'))
+    chart=(d.text('notes.time_unknown','p') if unknown else '')+d.text('help.palace','p')+d.table(headers,rows)+alias+d.text('help.ten_god','p')+d.text('help.hidden_stems','p')
     section('chart',chart)
     counts=data['elements'];body=''
     if counts:

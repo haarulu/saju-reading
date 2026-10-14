@@ -1,0 +1,4 @@
+fresh_make_kernel_seconds 12.658339199999318
+{"civil_date": "1990-03-03", "civil_time": "00:10", "longitude": 126.978, "civil_day": "丁卯", "candidates": [{"day": "丙寅", "solar_date": "1990-03-02", "solar_seconds": 84344.12686228752, "warnings": []}]}
+{"civil_date": "1990-05-17", "civil_time": "23:50", "longitude": 126.978, "civil_day": "壬午", "candidates": [{"day": "壬午", "solar_date": "1990-05-17", "solar_seconds": 84094.60932612419, "warnings": []}]}
+{"civil_date": "1990-11-01", "civil_time": "23:59", "longitude": 131.87, "civil_day": "庚午", "candidates": [{"day": "辛未", "solar_date": "1990-11-02", "solar_seconds": 171.71731442213058, "warnings": []}]}

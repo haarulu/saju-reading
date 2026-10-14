@@ -1,0 +1,22 @@
+{
+  "get": 200,
+  "post": 200,
+  "postSeconds": 48.741,
+  "cache": "no-store",
+  "observed": [
+    {
+      "width": 1440,
+      "manse": "after_table_before_elements",
+      "me": "after_headline_before_sections",
+      "helpSmaller": true
+    },
+    {
+      "width": 390,
+      "manse": "after_table_before_elements",
+      "me": "after_headline_before_sections",
+      "helpSmaller": true
+    }
+  ],
+  "otherCategories": "alias_and_help_absent",
+  "browserErrors": []
+}

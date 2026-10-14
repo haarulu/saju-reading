@@ -10,6 +10,7 @@ from reading import MATERIALS
 from test_reading import fixtures
 from kasi_flow import KasiPeriods
 from manse import load_manse_cards, build_manse, calendar_data, render_manse, render_calendar
+from day_alias import load_alias_cards
 
 
 REQUEST=dict(birth_date='1990-05-17',birth_time='12:00',longitude=126.978,
@@ -18,7 +19,7 @@ REQUEST=dict(birth_date='1990-05-17',birth_time='12:00',longitude=126.978,
 
 class CopyAudit(HTMLParser):
     def __init__(self,cards):
-        super().__init__(); self.cards=cards; self.stack=[]; self.errors=[]
+        super().__init__(); self.cards=dict(cards,alias=load_alias_cards()); self.stack=[]; self.errors=[]
 
     def handle_starttag(self,tag,attrs):
         attrs=dict(attrs); self.stack.append((tag,attrs))

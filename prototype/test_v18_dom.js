@@ -19,6 +19,7 @@ vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1].
 context.result=JSON.parse(fs.readFileSync(0,'utf8'));
 const run=code=>vm.runInContext(code,context),walk=e=>[e,...e.children.flatMap(walk)];
 const text=id=>nodes.get(id).textContent;
+const aliasCards=JSON.parse(fs.readFileSync(__dirname+'/../cards/alias-cards-draft-v0.1.json','utf8'));
 run('showMenu()');
 assert.equal(nodes.get('category-menu').children.length,7);
 assert.equal(nodes.get('input-section').hidden,true);
@@ -50,6 +51,7 @@ for(const id of menu.tiles.map(t=>t.id)){
  assert.equal(nodes.get('category-menu').hidden,true);
  assert.equal(nodes.get('category-nav').hidden,false);
  const tile=menu.tiles.find(t=>t.id===id);
+ if(!['manse','me'].includes(id))assert.ok(!text('topic-body').includes(aliasCards.labels.alias));
  if(id==='newyear'){
   assert.equal(nodes.get('tabs').children.length,2);
   assert.equal(nodes.get('tabs').children[1].attrs['aria-selected'],'true');
@@ -90,6 +92,13 @@ for(const id of menu.tiles.map(t=>t.id)){
  if(id==='me'){
   assert.equal(nodes.get('base-section').hidden,true);assert.equal(nodes.get('tabs').hidden,true);
   assert.ok(text('topic-body').includes(context.result.me.headline));
+  if(context.result.me.alias){
+   const children=nodes.get('topic-body').children;
+   assert.ok(children[0].textContent.includes(context.result.me.headline));
+   assert.equal(children[1].textContent,context.result.me.alias.line.replaceAll('**',''));
+   assert.equal(children[2].tagName,'small');assert.equal(children[2].textContent,aliasCards.help.vs_zodiac);
+   assert.equal(children[3].tagName,'section');
+  }
   for(const s of context.result.me.sections){assert.ok(text('topic-body').includes(s.label));assert.ok(text('topic-body').includes(s.body));}
   assert.ok(!text('topic-body').includes('###'));assert.ok(!text('topic-body').includes(menu.ui.paywall));
  }

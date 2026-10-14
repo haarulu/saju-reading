@@ -21,6 +21,7 @@ from zodiac_topics import build_zodiac, load_zodiac_ui
 from category_menu import menu_ui, display_fragments, category_years
 from newyear import build_newyear, project_newyear
 from me import build_me, project_me, MeCardError
+from day_alias import AliasCardError
 from manse import (build_manse, render_manse, calendar_data, render_calendar,
                    load_manse_cards, ManseCardError, CalendarRangeError, project_markup)
 
@@ -321,7 +322,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(400,json.dumps(dict(error=FIELD_ERRORS[error.field],field=error.field),ensure_ascii=False).encode())
         except cli.InputError:
             self.send_error(400)
-        except (MeCardError,ManseCardError):
+        except (MeCardError,ManseCardError,AliasCardError):
             self.send_error(503)
         except Exception:
             self.send_error(500)

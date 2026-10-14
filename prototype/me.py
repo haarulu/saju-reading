@@ -7,6 +7,7 @@ from reading import MATERIALS, STEMS, assemble, first_sentence, variant
 from topics import check_topic
 from report import HOLD, FLOW_FORBIDDEN
 from lack_topics import assemble_lack, check_lack
+from day_alias import day_alias, load_alias_cards
 
 ME_HASH='70b4e747c275dce8e57b19ab06e276fff83846fadb1fac9027b37fba71e8261e'
 RELATIONS=('stem_combination_day_master','branch_clash','branch_punishment')
@@ -156,10 +157,17 @@ def assemble_me(selection,cards=None):
 
 
 def build_me(payload):
-    return assemble_me(dict(select_me(payload),lack=assemble_lack(payload)))
+    result=assemble_me(dict(select_me(payload),lack=assemble_lack(payload)))
+    alias=day_alias(payload)
+    cards=load_alias_cards()
+    result['alias']=(dict(line=cards['labels']['me_line'].format(alias=alias),help=cards['help']['vs_zodiac'])
+                     if alias and result['status']=='ok' else None)
+    return result
 
 
 def project_me(result):
     ready=result['status']=='ok'
-    return dict(status=result['status'],body=result['body'],headline=result['headline'] if ready else '',
+    public=dict(status=result['status'],body=result['body'],headline=result['headline'] if ready else '',
                 sections=result['sections'] if ready else [])
+    if ready and result.get('alias'): public['alias']=result['alias']
+    return public
